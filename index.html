@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pusat Pengurusan Kewangan - Status Bonus</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #eef2f7; color: #1e293b; min-height: 100vh; display: flex; flex-direction: column; }
+
+    .topbar {
+      height: 64px;
+      background: #ffffff;
+      border-bottom: 1px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .brand-left { display: flex; align-items: center; gap: 12px; }
+    .brand-emblem {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0f3d73, #1d63b8);
+      color: #fbbf24;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      border: 1px solid #e2e8f0;
+    }
+    .brand-title { font-size: 16px; font-weight: 800; color: #0f294a; line-height: 1.2; }
+    .brand-sub { font-size: 11px; color: #475569; font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 16px; color: #334155; font-size: 13px; font-weight: 600; }
+    .admin-badge { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 6px; background: #f8fafc; border: 1px solid #e2e8f0; }
+
+    .shell { display: flex; flex: 1; min-height: calc(100vh - 64px); }
+    .sidebar {
+      width: 210px;
+      background: linear-gradient(180deg, #0b223d 0%, #102e52 100%);
+      color: #e2e8f0;
+      flex-shrink: 0;
+      padding-top: 8px;
+    }
+    .menu-item {
+      padding: 12px 18px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      border-left: 3px solid transparent;
+      transition: 0.15s;
+    }
+    .menu-item:hover { background: rgba(255, 255, 255, 0.07); }
+    .menu-item.active-parent { background: #174375; border-left-color: #38bdf8; font-weight: 700; color: #ffffff; }
+    .sub-menu { background: #091b30; padding: 4px 0 8px 0; }
+    .sub-item {
+      padding: 9px 18px 9px 38px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      cursor: pointer;
+      display: block;
+    }
+    .sub-item:hover { color: #ffffff; background: rgba(255, 255, 255, 0.05); }
+    .sub-item.active { color: #ffffff; font-weight: 700; background: #1e5696; }
+
+    .content-wrap { flex: 1; padding: 18px 22px; min-width: 0; }
+    .page-view { display: none; }
+    .page-view.active { display: block; }
+
+    .banner-header {
+      background: linear-gradient(90deg, #0e3a6d 0%, #1a5ca8 55%, #2473cc 100%);
+      color: #ffffff;
+      border-radius: 6px 6px 0 0;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .banner-left { display: flex; align-items: center; gap: 14px; }
+    .banner-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .banner-title { font-size: 20px; font-weight: 800; letter-spacing: 0.2px; }
+    .guarantee-seal {
+      background: #0b2c52;
+      border: 2px solid #93c5fd;
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 6px 12px;
+      text-align: center;
+      line-height: 1.15;
+      flex-shrink: 0;
+    }
+    .guarantee-seal strong { display: block; font-size: 14px; color: #fde047; }
+    .guarantee-seal span { font-size: 9px; letter-spacing: 1px; font-weight: 700; }
+
+    .table-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-top: none;
+      border-radius: 0 0 6px 6px;
+      overflow-x: auto;
+      box-shadow: 0 4px 14px rgba(15, 41, 74, 0.08);
+    }
+    table.bonus-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table.bonus-table thead th {
+      background: linear-gradient(180deg, #1b589e 0%, #124078 100%);
+      color: #ffffff;
+      padding: 11px 14px;
+      font-size: 11.5px;
+      letter-spacing: 0.6px;
+      font-weight: 700;
+      text-align: center;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    table.bonus-table thead th:nth-child(2) { text-align: left; }
+    table.bonus-table tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+    table.bonus-table tbody tr:nth-child(odd) { background: #f8fbff; }
+    table.bonus-table tbody tr:nth-child(even) { background: #ffffff; }
+    table.bonus-table tbody tr.highlight-row {
+      background: #fff1f2 !important;
+      outline: 1px solid #fda4af;
+    }
+    .col-no { text-align: center; width: 65px; color: #475569; font-weight: 600; }
+    .col-nama { text-align: left; font-weight: 600; color: #1e293b; }
+    .col-id { text-align: center; width: 130px; font-weight: 700; color: #0f172a; }
+    .col-status { text-align: center; width: 170px; }
+
+    .status-select {
+      border-radius: 5px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      outline: none;
+      min-width: 126px;
+    }
+    .st-withdrawal { background: #dcfce7; color: #15803d; border: 1px solid #4ade80; }
+    .st-keep { background: #fef3c7; color: #b45309; border: 1px solid #fbbf24; }
+    .st-process { background: #dbeafe; color: #1d4ed8; border: 1px solid #60a5fa; }
+
+    .editor-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(15, 41, 74, 0.06);
+    }
+    .editor-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+    .editor-row input, .editor-row select {
+      padding: 8px 10px;
+      border: 1px solid #94a3b8;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+    .btn-blue { background: #15539c; color: #ffffff; border: none; padding: 8px 14px; border-radius: 5px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .btn-red { background: #dc2626; color: #ffffff; border: none; padding: 5px 10px; border-radius: 4px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-left">
+      <div class="brand-emblem">PPK</div>
+      <div>
+        <div class="brand-title">Pusat Pengurusan Kewangan</div>
+        <div class="brand-sub">Integriti &bull; Amanah &bull; Profesional</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span title="Notifikasi">&#128276;</span>
+      <div class="admin-badge">
+        <span>&#128100;</span>
+        <span id="topAdminName">admin</span>
+        <span>&#9662;</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="menu-item" onclick="openTab('ringkasan')"><span>&#127968; Laman Utama</span></div>
+      <div class="menu-item" onclick="openTab('ringkasan')"><span>&#128196; Pengurusan Kewangan</span><span>&#8964;</span></div>
+      <div class="menu-item active-parent" onclick="toggleBonusSub()"><span>&#11088; Bonus &amp; Insentif</span><span>&#8963;</span></div>
+      <div class="sub-menu" id="bonusSubMenu">
+        <div class="sub-item active" id="sub-status-bonus" onclick="openTab('status-bonus')">Status Bonus</div>
+        <div class="sub-item" id="sub-rekod" onclick="openTab('ringkasan')">Rekod Transaksi</div>
+        <div class="sub-item" id="sub-laporan" onclick="openTab('ringkasan')">Laporan</div>
+      </div>
+      <div class="menu-item" onclick="openTab('ringkasan')"><span>&#128203; Penyata Akaun</span><span>&#8964;</span></div>
+      <div class="menu-item" id="nav-tetapan" onclick="openTab('tetapan')"><span>&#9881; Tetapan</span></div>
+      <div class="menu-item" onclick="alert('Log keluar berjaya.')"><span>&#10162; Log Keluar</span></div>
+    </aside>
+
+    <main class="content-wrap">
+      <section id="view-status-bonus" class="page-view active">
+        <div class="banner-header">
+          <div class="banner-left">
+            <div class="banner-icon">&#128101;&#9881;</div>
+            <div class="banner-title" id="bannerHeading">Status Bonus Special RM 1,157</div>
+          </div>
+          <div class="guarantee-seal">
+            <strong>100%</strong>
+            <span>GUARANTEE</span>
+          </div>
+        </div>
+        <div class="table-card">
+          <table class="bonus-table">
+            <thead>
+              <tr>
+                <th>NO</th>
+                <th>NAMA</th>
+                <th>NO ID</th>
+                <th>STATUS</th>
+              </tr>
+            </thead>
+            <tbody id="bonusRowsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="view-tetapan" class="page-view">
+        <div class="editor-box">
+          <h3 style="margin-bottom:12px; color:#0f294a;">Tetapan Data Status Bonus</h3>
+          <div class="editor-row">
+            <label style="font-size:12.5px; font-weight:700;">Tajuk Banner:</label>
+            <input type="text" id="inputBannerTitle" style="flex:1; min-width:220px;">
+            <button class="btn-blue" onclick="saveBannerTitle()">Simpan Tajuk</button>
+          </div>
+          <div class="editor-row">
+            <input type="text" id="addNama" placeholder="Nama penuh" style="flex:1; min-width:180px;">
+            <input type="text" id="addNoId" placeholder="No ID" style="width:120px;">
+            <select id="addStatus">
+              <option value="WITHDRAWAL">WITHDRAWAL</option>
+              <option value="KEEP">KEEP</option>
+              <option value="PROCESS">PROCESS</option>
+            </select>
+            <label style="font-size:12px;"><input type="checkbox" id="addHighlight"> Sorot Merah</label>
+            <button class="btn-blue" onclick="addBonusRow()">+ Tambah Baris</button>
+          </div>
+          <div id="manageListArea" style="font-size:12.5px;"></div>
+        </div>
+      </section>
+
+      <section id="view-ringkasan" class="page-view">
+        <div class="editor-box">
+          <h3 style="margin-bottom:8px; color:#0f294a;">Ringkasan Status Bonus Special</h3>
+          <p id="summaryText" style="font-size:13px; color:#475569;"></p>
+          <button class="btn-blue" style="margin-top:12px;" onclick="openTab('status-bonus')">Kembali ke Status Bonus</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "ppkBonusSpecialV1";
+    const DEFAULT_DATA = {
+      bannerTitle: "Status Bonus Special RM 1,157",
+      rows: [
+        { nama: "Mohd Rashid Hasmi", noId: "571235", status: "WITHDRAWAL", highlight: false },
+        { nama: "Pius Anak Jelai", noId: "565710", status: "KEEP", highlight: true },
+        { nama: "Santi Binti Ibrahim", noId: "574322", status: "PROCESS", highlight: false },
+        { nama: "Mohd Snaki Ammar Shah", noId: "578950", status: "KEEP", highlight: false },
+        { nama: "Siti Sofia Hani Binti Mohamad Hamid", noId: "570960", status: "WITHDRAWAL", highlight: false },
+        { nama: "Firdaus Bin Ahmad Zul", noId: "571987", status: "WITHDRAWAL", highlight: false },
+        { nama: "Mohd Aziz Bin Md Johan", noId: "574789", status: "WITHDRAWAL", highlight: false },
+        { nama: "Mohd Rashid Faizal", noId: "570900", status: "WITHDRAWAL", highlight: false },
+        { nama: "Saiful Fazli Bin Ramli", noId: "578889", status: "WITHDRAWAL", highlight: false },
+        { nama: "Aravind Raj A/L Anbunathan", noId: "574877", status: "PROCESS", highlight: false }
+      ]
+    };
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_DATA));
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function statusClass(st) {
+      if (st === "WITHDRAWAL") return "st-withdrawal";
+      if (st === "KEEP") return "st-keep";
+      return "st-process";
+    }
+
+    function statusIcon(st) {
+      if (st === "WITHDRAWAL") return "&#10004;";
+      if (st === "KEEP") return "&#8987;";
+      return "&#9201;";
+    }
+
+    function renderAll() {
+      document.getElementById("bannerHeading").textContent = state.bannerTitle;
+      document.getElementById("inputBannerTitle").value = state.bannerTitle;
+
+      const tbody = document.getElementById("bonusRowsBody");
+      tbody.innerHTML = state.rows.map((r, idx) => `
+        <tr class="${r.highlight ? "highlight-row" : ""}">
+          <td class="col-no">${idx + 1}</td>
+          <td class="col-nama">${r.nama}</td>
+          <td class="col-id">${r.noId}</td>
+          <td class="col-status">
+            <select class="status-select ${statusClass(r.status)}" onchange="changeRowStatus(${idx}, this.value)">
+              <option value="WITHDRAWAL" ${r.status === "WITHDRAWAL" ? "selected" : ""}>&#10004; WITHDRAWAL</option>
+              <option value="KEEP" ${r.status === "KEEP" ? "selected" : ""}>&#8987; KEEP</option>
+              <option value="PROCESS" ${r.status === "PROCESS" ? "selected" : ""}>&#9201; PROCESS</option>
+            </select>
+          </td>
+        </tr>
+      `).join("");
+
+      const wCount = state.rows.filter(r => r.status === "WITHDRAWAL").length;
+      const kCount = state.rows.filter(r => r.status === "KEEP").length;
+      const pCount = state.rows.filter(r => r.status === "PROCESS").length;
+      document.getElementById("summaryText").textContent =
+        `Jumlah rekod: ${state.rows.length} | WITHDRAWAL: ${wCount} | KEEP: ${kCount} | PROCESS: ${pCount}`;
+
+      document.getElementById("manageListArea").innerHTML = state.rows.map((r, idx) => `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid #e2e8f0;">
+          <span><strong>${idx + 1}.</strong> ${r.nama} (${r.noId}) &mdash; <strong>${r.status}</strong></span>
+          <button class="btn-red" onclick="deleteRow(${idx})">Padam</button>
+        </div>
+      `).join("");
+    }
+
+    function changeRowStatus(idx, val) {
+      state.rows[idx].status = val;
+      saveState();
+    }
+
+    function saveBannerTitle() {
+      const val = document.getElementById("inputBannerTitle").value.trim();
+      if (val) {
+        state.bannerTitle = val;
+        saveState();
+      }
+    }
+
+    function addBonusRow() {
+      const nama = document.getElementById("addNama").value.trim();
+      const noId = document.getElementById("addNoId").value.trim();
+      const status = document.getElementById("addStatus").value;
+      const highlight = document.getElementById("addHighlight").checked;
+      if (!nama || !noId) return;
+      state.rows.push({ nama, noId, status, highlight });
+      document.getElementById("addNama").value = "";
+      document.getElementById("addNoId").value = "";
+      document.getElementById("addHighlight").checked = false;
+      saveState();
+    }
+
+    function deleteRow(idx) {
+      state.rows.splice(idx, 1);
+      saveState();
+    }
+
+    function openTab(tabName) {
+      document.querySelectorAll(".page-view").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".sub-item").forEach(el => el.classList.remove("active"));
+      document.getElementById("nav-tetapan").classList.remove("active-parent");
+
+      if (tabName === "status-bonus") {
+        document.getElementById("view-status-bonus").classList.add("active");
+        document.getElementById("sub-status-bonus").classList.add("active");
+      } else if (tabName === "tetapan") {
+        document.getElementById("view-tetapan").classList.add("active");
+        document.getElementById("nav-tetapan").classList.add("active-parent");
+      } else {
+        document.getElementById("view-ringkasan").classList.add("active");
+      }
+    }
+
+    function toggleBonusSub() {
+      const sub = document.getElementById("bonusSubMenu");
+      sub.style.display = sub.style.display === "none" ? "block" : "none";
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
