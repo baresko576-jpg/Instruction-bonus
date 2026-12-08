@@ -156,7 +156,7 @@
     .guarantee-seal span { font-size: 9px; letter-spacing: 1px; font-weight: 700; }
 
     .table-card {
-      background: rgba(255, 255, 255, 0.94);
+      background: #ffffff;
       border: 1px solid rgba(74, 20, 99, 0.22);
       border-top: none;
       border-radius: 0 0 10px 10px;
@@ -172,23 +172,23 @@
       letter-spacing: 0.6px;
       font-weight: 700;
       text-align: center;
-      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      border-right: 1px solid rgba(255, 255, 255, 0.22);
     }
+    table.bonus-table thead th:last-child { border-right: none; }
     table.bonus-table.amber-table thead th {
       background: linear-gradient(180deg, #4a1463 0%, #3b0e52 55%, #2c093e 100%);
     }
     table.bonus-table thead th:nth-child(2) { text-align: left; }
     table.bonus-table tbody td {
       padding: 10px 14px;
-      border-bottom: 1px solid #f3e8ff;
+      border-bottom: 1px solid #e9d5ff;
+      border-right: 1px solid #e9d5ff;
       vertical-align: middle;
+      background: #ffffff;
     }
-    table.bonus-table tbody tr:nth-child(odd) { background: rgba(250, 245, 255, 0.85); }
-    table.bonus-table tbody tr:nth-child(even) { background: #ffffff; }
-    table.bonus-table tbody tr.highlight-row {
-      background: #fff1f2 !important;
-      outline: 1px solid #fda4af;
-    }
+    table.bonus-table tbody td:last-child { border-right: none; }
+    table.bonus-table tbody tr:last-child td { border-bottom: none; }
+
     .col-no { text-align: center; width: 65px; color: #3b0e52; font-weight: 700; }
     .col-nama { text-align: left; font-weight: 600; color: #1e1b4b; }
     .col-id { text-align: center; width: 130px; font-weight: 700; color: #1e1b4b; }
@@ -856,7 +856,7 @@
         </div>
       </section>
 
-      <!-- 4. KEEP & LOCK (5 NAMA) -->
+      <!-- 4. KEEP & LOCK (5 NAMA, POLOS & BATAS KOLOM PEMISAH) -->
       <section id="view-keep-lock" class="page-view">
         <div class="vip-settings-panel" id="keepLockSettingsPanel" style="display:none;">
           <div class="vip-settings-header">
@@ -877,7 +877,6 @@
               <option value="UNAVAILABLE">UNAVAILABLE</option>
               <option value="WITHDRAWAL">WITHDRAWAL</option>
             </select>
-            <label style="font-size:12px;"><input type="checkbox" id="klAddHighlight"> Sorot Merah</label>
             <button class="btn-amber" onclick="addKeepLockRow()">+ Tambah Baris</button>
           </div>
           <div id="klManageListArea" style="font-size:12.5px;"></div>
@@ -930,7 +929,6 @@
               <option value="UNAVAILABLE">UNAVAILABLE</option>
               <option value="PROCESS">PROCESS</option>
             </select>
-            <label style="font-size:12px;"><input type="checkbox" id="addHighlight"> Sorot Merah</label>
             <button class="btn-purple" onclick="addBonusRow()">+ Tambah Baris</button>
           </div>
           <div id="manageListArea" style="font-size:12.5px;"></div>
@@ -952,13 +950,13 @@
     const STORAGE_KEY = "ppkBonusSpecialV1";
     const VIP2_STORAGE_KEY = "ppkVip2InstructionV1";
     const VIP3_STORAGE_KEY = "ppkVip3InstructionV1";
-    const KEEPLOCK_STORAGE_KEY = "ppkKeepLockV2";
+    const KEEPLOCK_STORAGE_KEY = "ppkKeepLockV3";
 
     const DEFAULT_DATA = {
       bannerTitle: "Status Bonus Special RM 1,157",
       rows: [
         { nama: "Mohd Rashid Hasmi", noId: "571235", status: "WITHDRAWAL", highlight: false },
-        { nama: "Pius Anak Jelai", noId: "565710", status: "KEEP", highlight: true },
+        { nama: "Pius Anak Jelai", noId: "565710", status: "KEEP", highlight: false },
         { nama: "Santi Binti Ibrahim", noId: "574322", status: "PROCESS", highlight: false },
         { nama: "Mohd Snaki Ammar Shah", noId: "578950", status: "KEEP", highlight: false },
         { nama: "Siti Sofia Hani Binti Mohamad Hamid", noId: "570960", status: "WITHDRAWAL", highlight: false },
@@ -1015,7 +1013,7 @@
     const DEFAULT_KEEPLOCK = {
       bannerTitle: "Instruction Keep & Lock",
       rows: [
-        { nama: "Pius Anak Jelai", noId: "565710", amount: "RM 1,500", status: "KEEP", highlight: true },
+        { nama: "Pius Anak Jelai", noId: "565710", amount: "RM 1,500", status: "KEEP", highlight: false },
         { nama: "Mohd Snaki Ammar Shah", noId: "578950", amount: "RM 2,500", status: "UNAVAILABLE", highlight: false },
         { nama: "Santi Binti Ibrahim", noId: "574322", amount: "RM 3,500", status: "KEEP", highlight: false },
         { nama: "Nurul Huda Binti Osman", noId: "572104", amount: "RM 1,800", status: "KEEP", highlight: false },
@@ -1029,8 +1027,10 @@
     }
 
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_DATA));
+    state.rows = state.rows.map(r => ({ ...r, highlight: false, status: normalizeUnavailableStatus(r.status) }));
+
     let keepLockState = JSON.parse(localStorage.getItem(KEEPLOCK_STORAGE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_KEEPLOCK));
-    keepLockState.rows = keepLockState.rows.map(r => ({ ...r, status: normalizeUnavailableStatus(r.status) }));
+    keepLockState.rows = keepLockState.rows.map(r => ({ ...r, highlight: false, status: normalizeUnavailableStatus(r.status) }));
 
     const vipConfigs = {
       vip2: {
@@ -1144,7 +1144,7 @@
       tbody.innerHTML = state.rows.map((r, idx) => {
         const curSt = normalizeUnavailableStatus(r.status);
         return `
-        <tr class="${r.highlight ? "highlight-row" : ""}">
+        <tr>
           <td class="col-no">${idx + 1}</td>
           <td class="col-nama">${r.nama}</td>
           <td class="col-id">${r.noId}</td>
@@ -1325,7 +1325,7 @@
       document.getElementById("keepLockRowsBody").innerHTML = keepLockState.rows.map((r, idx) => {
         const curSt = normalizeUnavailableStatus(r.status);
         return `
-        <tr class="${r.highlight ? "highlight-row" : ""}">
+        <tr>
           <td class="col-no">${idx + 1}</td>
           <td class="col-nama">${r.nama}</td>
           <td class="col-id">${r.noId}</td>
@@ -1372,13 +1372,11 @@
       const noId = document.getElementById("klAddNoId").value.trim();
       const amount = document.getElementById("klAddAmount").value.trim() || "RM 0";
       const status = normalizeUnavailableStatus(document.getElementById("klAddStatus").value);
-      const highlight = document.getElementById("klAddHighlight").checked;
       if (!nama || !noId) return;
-      keepLockState.rows.push({ nama, noId, amount, status, highlight });
+      keepLockState.rows.push({ nama, noId, amount, status, highlight: false });
       document.getElementById("klAddNama").value = "";
       document.getElementById("klAddNoId").value = "";
       document.getElementById("klAddAmount").value = "";
-      document.getElementById("klAddHighlight").checked = false;
       saveKeepLockState();
     }
 
@@ -1399,12 +1397,10 @@
       const nama = document.getElementById("addNama").value.trim();
       const noId = document.getElementById("addNoId").value.trim();
       const status = normalizeUnavailableStatus(document.getElementById("addStatus").value);
-      const highlight = document.getElementById("addHighlight").checked;
       if (!nama || !noId) return;
-      state.rows.push({ nama, noId, status, highlight });
+      state.rows.push({ nama, noId, status, highlight: false });
       document.getElementById("addNama").value = "";
       document.getElementById("addNoId").value = "";
-      document.getElementById("addHighlight").checked = false;
       saveState();
     }
 
