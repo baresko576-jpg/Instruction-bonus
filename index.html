@@ -18,6 +18,112 @@
       flex-direction: column;
     }
 
+    /* LOGIN SCREEN */
+    .login-screen {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 80% 18%, rgba(217, 70, 239, 0.26), transparent 40%),
+        radial-gradient(circle at 20% 85%, rgba(74, 20, 99, 0.22), transparent 45%),
+        linear-gradient(135deg, #f3e8ff 0%, #fae8ff 50%, #ede9fe 100%);
+    }
+    .login-card {
+      width: 100%;
+      max-width: 410px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(74, 20, 99, 0.24);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 16px 38px rgba(44, 9, 62, 0.18);
+    }
+    .login-header {
+      background: linear-gradient(180deg, #4a1463 0%, #3b0e52 55%, #2c093e 100%);
+      color: #ffffff;
+      padding: 22px 24px;
+      text-align: center;
+    }
+    .login-header-badge {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .login-title { font-size: 19px; font-weight: 900; letter-spacing: 0.4px; }
+    .login-sub { font-size: 11.5px; color: #f5d0fe; margin-top: 4px; font-weight: 600; }
+    .login-body { padding: 22px 24px 24px; }
+    .login-group { margin-bottom: 14px; }
+    .login-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #2c093e;
+      margin-bottom: 6px;
+    }
+    .login-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #c4b5fd;
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: #1e1b4b;
+      background: #ffffff;
+      outline: none;
+      transition: 0.15s;
+    }
+    .login-group input:focus {
+      border-color: #4a1463;
+      box-shadow: 0 0 0 3px rgba(74, 20, 99, 0.12);
+    }
+    .login-error {
+      display: none;
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+      border-radius: 7px;
+      padding: 8px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .login-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #4a1463 0%, #3b0e52 60%, #2c093e 100%);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      transition: 0.15s;
+      box-shadow: 0 4px 12px rgba(44, 9, 62, 0.25);
+    }
+    .login-btn:hover { filter: brightness(1.1); }
+    .login-hint {
+      margin-top: 14px;
+      font-size: 11.5px;
+      color: #52435c;
+      text-align: center;
+      background: #faf5ff;
+      border: 1px dashed #d8b4fe;
+      border-radius: 7px;
+      padding: 8px 10px;
+    }
+
+    .app-container { display: none; flex: 1; flex-direction: column; }
+    .app-container.authenticated { display: flex; }
+
     /* TOPBAR */
     .topbar {
       height: 64px;
@@ -506,470 +612,522 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand-left">
-      <div class="brand-emblem">&#127963;</div>
-      <div class="brand-divider"></div>
-      <div>
-        <div class="brand-title">INSTRUCTIONS CENTER</div>
-        <div class="brand-sub">Integriti &bull; Amanah &bull; Profesional</div>
+  <!-- AKSES LOG IN (USERNAME & PASSWORD) -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="login-header-badge">&#128272;</div>
+        <div class="login-title">INSTRUCTIONS CENTER</div>
+        <div class="login-sub">Log Masuk menggunakan Username &amp; Password</div>
       </div>
+      <form class="login-body" id="loginForm" onsubmit="handleLogin(event)">
+        <div class="login-error" id="loginError">Username atau password salah. Sila cuba lagi.</div>
+        <div class="login-group">
+          <label for="loginUsername">Username</label>
+          <input type="text" id="loginUsername" placeholder="Masukkan username" autocomplete="username" required>
+        </div>
+        <div class="login-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Masukkan password" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="login-btn">Log In</button>
+        <div class="login-hint">
+          Default Akses: <strong>admin</strong> / <strong>123456</strong>
+        </div>
+      </form>
     </div>
-    <div class="topbar-right">
-      <span title="Notifikasi" style="cursor:pointer;">&#128276;</span>
-      <div class="top-sep"></div>
-      <div class="admin-badge">
-        <span>&#128100;</span>
-        <span id="topAdminName">admin</span>
-        <span>&#8964;</span>
-      </div>
-    </div>
-  </header>
+  </div>
 
-  <div class="shell">
-    <aside class="sidebar">
-      <div class="menu-item" onclick="openTab('ringkasan')">
-        <span class="menu-item-left"><span>&#127968;</span><span>Laman Utama</span></span>
-      </div>
-
-      <!-- MENU UTAMA INSTRUCTIONS DENGAN 3 SUBMENU -->
-      <div class="menu-item active-parent" id="nav-instructions" onclick="toggleInstructionsSub()">
-        <span class="menu-item-left"><span>&#128196;</span><span>Instructions</span></span>
-        <span id="arrow-instructions">&#8963;</span>
-      </div>
-      <div class="sub-menu" id="instructionsSubMenu">
-        <div class="sub-item" id="sub-instruction-vip2" onclick="openTab('instruction-vip2')">
-          <span class="sub-dot"></span><span>Instruction VIP2</span>
-        </div>
-        <div class="sub-item active" id="sub-instruction-vip3" onclick="openTab('instruction-vip3')">
-          <span class="sub-dot"></span><span>Instruction VIP3</span>
-        </div>
-        <div class="sub-item" id="sub-keep-lock" onclick="openTab('keep-lock')">
-          <span>&#128274;</span><span>Keep &amp; Lock</span>
+  <!-- APLIKASI UTAMA -->
+  <div class="app-container" id="appContainer">
+    <header class="topbar">
+      <div class="brand-left">
+        <div class="brand-emblem">&#127963;</div>
+        <div class="brand-divider"></div>
+        <div>
+          <div class="brand-title">INSTRUCTIONS CENTER</div>
+          <div class="brand-sub">Integriti &bull; Amanah &bull; Profesional</div>
         </div>
       </div>
-
-      <div class="menu-item" onclick="openTab('ringkasan')">
-        <span class="menu-item-left"><span>&#128188;</span><span>Pengurusan Kewangan</span></span>
-        <span>&#8964;</span>
-      </div>
-
-      <!-- MENU BONUS & INSENTIF -->
-      <div class="menu-item" id="nav-bonus" onclick="toggleBonusSub()">
-        <span class="menu-item-left"><span>&#127873;</span><span>Bonus &amp; Insentif</span></span>
-        <span id="arrow-bonus">&#8963;</span>
-      </div>
-      <div class="sub-menu" id="bonusSubMenu">
-        <div class="sub-item" id="sub-status-bonus" onclick="openTab('status-bonus')">
-          <span>&#128196;</span><span>Status Bonus</span>
-        </div>
-        <div class="sub-item" id="sub-rekod" onclick="openTab('ringkasan')">
-          <span>&#128196;</span><span>Rekod Transaksi</span>
-        </div>
-        <div class="sub-item" id="sub-laporan" onclick="openTab('ringkasan')">
-          <span>&#128202;</span><span>Laporan</span>
+      <div class="topbar-right">
+        <span title="Notifikasi" style="cursor:pointer;">&#128276;</span>
+        <div class="top-sep"></div>
+        <div class="admin-badge">
+          <span>&#128100;</span>
+          <span id="topAdminName">admin</span>
+          <span>&#8964;</span>
         </div>
       </div>
+    </header>
 
-      <div class="menu-item" onclick="openTab('ringkasan')">
-        <span class="menu-item-left"><span>&#128196;</span><span>Penyata Akaun</span></span>
-        <span>&#8964;</span>
-      </div>
-      <div class="menu-item" id="nav-tetapan" onclick="openTab('tetapan')">
-        <span class="menu-item-left"><span>&#9881;</span><span>Tetapan</span></span>
-      </div>
-      <div class="menu-item" onclick="alert('Log keluar berjaya.')">
-        <span class="menu-item-left"><span>&#10162;</span><span>Log Keluar</span></span>
-      </div>
-    </aside>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="menu-item" onclick="openTab('ringkasan')">
+          <span class="menu-item-left"><span>&#127968;</span><span>Laman Utama</span></span>
+        </div>
 
-    <main class="content-wrap">
-      <!-- 1. STATUS BONUS -->
-      <section id="view-status-bonus" class="page-view">
-        <div class="banner-header">
-          <div class="banner-left">
-            <div class="banner-icon">&#128101;</div>
-            <div class="banner-title" id="bannerHeading">Status Bonus Special RM 1,157</div>
+        <!-- MENU UTAMA INSTRUCTIONS DENGAN 3 SUBMENU -->
+        <div class="menu-item active-parent" id="nav-instructions" onclick="toggleInstructionsSub()">
+          <span class="menu-item-left"><span>&#128196;</span><span>Instructions</span></span>
+          <span id="arrow-instructions">&#8963;</span>
+        </div>
+        <div class="sub-menu" id="instructionsSubMenu">
+          <div class="sub-item" id="sub-instruction-vip2" onclick="openTab('instruction-vip2')">
+            <span class="sub-dot"></span><span>Instruction VIP2</span>
           </div>
-          <div class="guarantee-seal">
-            <strong>100%</strong>
-            <span>GUARANTEE</span>
+          <div class="sub-item active" id="sub-instruction-vip3" onclick="openTab('instruction-vip3')">
+            <span class="sub-dot"></span><span>Instruction VIP3</span>
+          </div>
+          <div class="sub-item" id="sub-keep-lock" onclick="openTab('keep-lock')">
+            <span>&#128274;</span><span>Keep &amp; Lock</span>
           </div>
         </div>
-        <div class="table-card">
-          <table class="bonus-table">
-            <thead>
-              <tr>
-                <th>NO</th>
-                <th>NAMA</th>
-                <th>NO ID</th>
-                <th>STATUS</th>
-              </tr>
-            </thead>
-            <tbody id="bonusRowsBody"></tbody>
-          </table>
-        </div>
-      </section>
 
-      <!-- 2. INSTRUCTION VIP2 -->
-      <section id="view-instruction-vip2" class="page-view">
-        <div class="vip-poster">
-          <div class="vip-top">
-            <div class="vip-left-block">
-              <div class="vip-heading" id="viewVip2Title">INSTRUCTION VIP2</div>
-              <div class="vip-requested">
-                <div class="vip-avatar-circle">&#128100;</div>
+        <div class="menu-item" onclick="openTab('ringkasan')">
+          <span class="menu-item-left"><span>&#128188;</span><span>Pengurusan Kewangan</span></span>
+          <span>&#8964;</span>
+        </div>
+
+        <!-- MENU BONUS & INSENTIF -->
+        <div class="menu-item" id="nav-bonus" onclick="toggleBonusSub()">
+          <span class="menu-item-left"><span>&#127873;</span><span>Bonus &amp; Insentif</span></span>
+          <span id="arrow-bonus">&#8963;</span>
+        </div>
+        <div class="sub-menu" id="bonusSubMenu">
+          <div class="sub-item" id="sub-status-bonus" onclick="openTab('status-bonus')">
+            <span>&#128196;</span><span>Status Bonus</span>
+          </div>
+          <div class="sub-item" id="sub-rekod" onclick="openTab('ringkasan')">
+            <span>&#128196;</span><span>Rekod Transaksi</span>
+          </div>
+          <div class="sub-item" id="sub-laporan" onclick="openTab('ringkasan')">
+            <span>&#128202;</span><span>Laporan</span>
+          </div>
+        </div>
+
+        <div class="menu-item" onclick="openTab('ringkasan')">
+          <span class="menu-item-left"><span>&#128196;</span><span>Penyata Akaun</span></span>
+          <span>&#8964;</span>
+        </div>
+        <div class="menu-item" id="nav-tetapan" onclick="openTab('tetapan')">
+          <span class="menu-item-left"><span>&#9881;</span><span>Tetapan</span></span>
+        </div>
+        <div class="menu-item" onclick="handleLogout()">
+          <span class="menu-item-left"><span>&#10162;</span><span>Log Keluar</span></span>
+        </div>
+      </aside>
+
+      <main class="content-wrap">
+        <!-- 1. STATUS BONUS -->
+        <section id="view-status-bonus" class="page-view">
+          <div class="banner-header">
+            <div class="banner-left">
+              <div class="banner-icon">&#128101;</div>
+              <div class="banner-title" id="bannerHeading">Status Bonus Special RM 1,157</div>
+            </div>
+            <div class="guarantee-seal">
+              <strong>100%</strong>
+              <span>GUARANTEE</span>
+            </div>
+          </div>
+          <div class="table-card">
+            <table class="bonus-table">
+              <thead>
+                <tr>
+                  <th>NO</th>
+                  <th>NAMA</th>
+                  <th>NO ID</th>
+                  <th>STATUS</th>
+                </tr>
+              </thead>
+              <tbody id="bonusRowsBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 2. INSTRUCTION VIP2 -->
+        <section id="view-instruction-vip2" class="page-view">
+          <div class="vip-poster">
+            <div class="vip-top">
+              <div class="vip-left-block">
+                <div class="vip-heading" id="viewVip2Title">INSTRUCTION VIP2</div>
+                <div class="vip-requested">
+                  <div class="vip-avatar-circle">&#128100;</div>
+                  <div>
+                    <div style="font-size:10.5px; font-weight:800; color:#2c093e;">INSTRUCTION REQUESTED BY:</div>
+                    <div id="viewVip2RequestedBy" style="font-size:12.5px; font-weight:600; color:#1e1b4b;">Siti Maryam</div>
+                  </div>
+                </div>
+              </div>
+              <div class="vip-center-brand">
+                <div class="vip-logo" id="viewVip2Brand">vivo</div>
+              </div>
+              <div class="vip-id-card">
+                <div class="vip-id-icon-box">&#128196;</div>
                 <div>
-                  <div style="font-size:10.5px; font-weight:800; color:#2c093e;">INSTRUCTION REQUESTED BY:</div>
-                  <div id="viewVip2RequestedBy" style="font-size:12.5px; font-weight:600; color:#1e1b4b;">Siti Maryam</div>
+                  <div class="vip-id-label">Instruction ID:</div>
+                  <div class="vip-id-code" id="viewVip2Id">INS-245-168-A</div>
                 </div>
               </div>
             </div>
-            <div class="vip-center-brand">
-              <div class="vip-logo" id="viewVip2Brand">vivo</div>
+
+            <div class="vip-table-wrap">
+              <table class="vip-table">
+                <thead>
+                  <tr>
+                    <th><div class="vip-th-inner"><span class="vip-th-ico">&#9776;</span><span>OPTION</span></div></th>
+                    <th><div class="vip-th-inner"><span class="vip-th-ico">&#128176;</span><span>CAPITAL (RM) - MODAL</span></div></th>
+                    <th><div class="vip-th-inner"><span class="vip-th-ico">&#128178;</span><span>COMMISSION (%)</span></div></th>
+                    <th><div class="vip-th-inner"><span class="vip-th-ico">&#128200;</span><span>PROFIT</span></div></th>
+                    <th><div class="vip-th-inner"><span class="vip-th-ico">&#127873;</span><span>BONUS</span></div></th>
+                    <th><div class="vip-th-inner"><span class="vip-th-ico">&#128179;</span><span>WITHDRAWAL (RM)</span></div></th>
+                    <th><div class="vip-th-inner"><span class="vip-th-ico">&#9989;</span><span>STATUS</span></div></th>
+                  </tr>
+                </thead>
+                <tbody id="viewVip2TableBody"></tbody>
+              </table>
             </div>
-            <div class="vip-id-card">
-              <div class="vip-id-icon-box">&#128196;</div>
-              <div>
-                <div class="vip-id-label">Instruction ID:</div>
-                <div class="vip-id-code" id="viewVip2Id">INS-245-168-A</div>
+
+            <div class="vip-meta-band">
+              <div class="vip-meta-cell">
+                <div class="vip-meta-title">INSTRUCTION STATUS</div>
+                <div class="vip-meta-val" id="viewVip2Status">AVAILABLE</div>
+                <div class="vip-stars" id="viewVip2Stars">&#9733;&#9733;</div>
+              </div>
+              <div class="vip-meta-cell">
+                <div class="vip-meta-icon">&#128100;</div>
+                <div class="vip-meta-title">ADMINISTRATION MENTOR</div>
+                <div class="vip-meta-val" id="viewVip2AdminMentor">Siti Maryam</div>
+              </div>
+              <div class="vip-meta-cell">
+                <div class="vip-meta-icon">&#128737;&#65039;</div>
+                <div class="vip-meta-title">MENTOR INSTRUCTOR</div>
+                <div class="vip-meta-val" id="viewVip2MentorInstructor">Mohd Faizul Fikri</div>
+              </div>
+              <div class="vip-meta-cell">
+                <div class="vip-meta-icon">&#128203;</div>
+                <div class="vip-meta-title">SELLER INSTRUCTION ID</div>
+                <div class="vip-meta-val" id="viewVip2SellerId">REQUESTED</div>
               </div>
             </div>
+
+            <div class="vip-bottom-info">
+              <div class="vip-note-bar">
+                <span class="vip-bar-ico">&#9200;</span>
+                <span id="viewVip2Noted">NOTED: COMPLETE YOUR INSTRUCTION AS SOON, AS POSSIBLE BECAUSE YOUR INSTRUCTION HAS A TIME</span>
+              </div>
+              <div class="vip-address-bar">
+                <span class="vip-bar-ico">&#128205;</span>
+                <div id="viewVip2Address">NO. 7F-1, 7TH FLOOR, TOWER 4 @ PFCC, JALAN PUTERI 1/2, BANDAR PUTERI, 47100 PUCHONG, SELANGOR, MALAYSIA</div>
+              </div>
+            </div>
+
+            <div class="vip-footer">&copy; 2026 VTALENT BUSINESS SDN. BHD. All Rights Reserved.</div>
           </div>
+        </section>
 
-          <div class="vip-table-wrap">
-            <table class="vip-table">
-              <thead>
-                <tr>
-                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#9776;</span><span>OPTION</span></div></th>
-                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#128176;</span><span>CAPITAL (RM) - MODAL</span></div></th>
-                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#128178;</span><span>COMMISSION (%)</span></div></th>
-                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#128200;</span><span>PROFIT</span></div></th>
-                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#127873;</span><span>BONUS</span></div></th>
-                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#128179;</span><span>WITHDRAWAL (RM)</span></div></th>
-                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#9989;</span><span>STATUS</span></div></th>
-                </tr>
-              </thead>
-              <tbody id="viewVip2TableBody"></tbody>
-            </table>
-          </div>
-
-          <div class="vip-meta-band">
-            <div class="vip-meta-cell">
-              <div class="vip-meta-title">INSTRUCTION STATUS</div>
-              <div class="vip-meta-val" id="viewVip2Status">AVAILABLE</div>
-              <div class="vip-stars" id="viewVip2Stars">&#9733;&#9733;</div>
-            </div>
-            <div class="vip-meta-cell">
-              <div class="vip-meta-icon">&#128100;</div>
-              <div class="vip-meta-title">ADMINISTRATION MENTOR</div>
-              <div class="vip-meta-val" id="viewVip2AdminMentor">Siti Maryam</div>
-            </div>
-            <div class="vip-meta-cell">
-              <div class="vip-meta-icon">&#128737;&#65039;</div>
-              <div class="vip-meta-title">MENTOR INSTRUCTOR</div>
-              <div class="vip-meta-val" id="viewVip2MentorInstructor">Mohd Faizul Fikri</div>
-            </div>
-            <div class="vip-meta-cell">
-              <div class="vip-meta-icon">&#128203;</div>
-              <div class="vip-meta-title">SELLER INSTRUCTION ID</div>
-              <div class="vip-meta-val" id="viewVip2SellerId">REQUESTED</div>
-            </div>
-          </div>
-
-          <div class="vip-bottom-info">
-            <div class="vip-note-bar">
-              <span class="vip-bar-ico">&#9200;</span>
-              <span id="viewVip2Noted">NOTED: COMPLETE YOUR INSTRUCTION AS SOON, AS POSSIBLE BECAUSE YOUR INSTRUCTION HAS A TIME</span>
-            </div>
-            <div class="vip-address-bar">
-              <span class="vip-bar-ico">&#128205;</span>
-              <div id="viewVip2Address">NO. 7F-1, 7TH FLOOR, TOWER 4 @ PFCC, JALAN PUTERI 1/2, BANDAR PUTERI, 47100 PUCHONG, SELANGOR, MALAYSIA</div>
-            </div>
-          </div>
-
-          <div class="vip-footer">&copy; 2026 VTALENT BUSINESS SDN. BHD. All Rights Reserved.</div>
-        </div>
-      </section>
-
-      <!-- 3. INSTRUCTION VIP3 -->
-      <section id="view-instruction-vip3" class="page-view active">
-        <div class="vip-poster">
-          <div class="vip-top">
-            <div class="vip-left-block">
-              <div class="vip-heading" id="viewVip3Title">INSTRUCTION VIP3</div>
-              <div class="vip-requested">
-                <div class="vip-avatar-circle">&#128100;</div>
+        <!-- 3. INSTRUCTION VIP3 -->
+        <section id="view-instruction-vip3" class="page-view active">
+          <div class="vip-poster">
+            <div class="vip-top">
+              <div class="vip-left-block">
+                <div class="vip-heading" id="viewVip3Title">INSTRUCTION VIP3</div>
+                <div class="vip-requested">
+                  <div class="vip-avatar-circle">&#128100;</div>
+                  <div>
+                    <div style="font-size:10.5px; font-weight:800; color:#2c093e;">INSTRUCTION REQUESTED BY:</div>
+                    <div id="viewVip3RequestedBy" style="font-size:12.5px; font-weight:600; color:#1e1b4b;">Siti Maryam</div>
+                  </div>
+                </div>
+              </div>
+              <div class="vip-center-brand">
+                <div class="vip-logo" id="viewVip3Brand">vivo</div>
+              </div>
+              <div class="vip-id-card">
+                <div class="vip-id-icon-box">&#128196;</div>
                 <div>
-                  <div style="font-size:10.5px; font-weight:800; color:#2c093e;">INSTRUCTION REQUESTED BY:</div>
-                  <div id="viewVip3RequestedBy" style="font-size:12.5px; font-weight:600; color:#1e1b4b;">Siti Maryam</div>
+                  <div class="vip-id-label">Instruction ID:</div>
+                  <div class="vip-id-code" id="viewVip3Id">INS-389-210-B</div>
                 </div>
               </div>
             </div>
-            <div class="vip-center-brand">
-              <div class="vip-logo" id="viewVip3Brand">vivo</div>
+
+            <div class="vip-table-wrap">
+              <table class="vip-table">
+                <thead>
+                  <tr>
+                    <th><div class="vip-th-inner"><span class="vip-th-ico">&#9776;</span><span>OPTION</span></div></th>
+                    <th><div class="vip-th-inner"><span class="vip-th-ico">&#128176;</span><span>CAPITAL (RM) - MODAL</span></div></th>
+                    <th><div class="vip-th-inner"><span class="vip-th-ico">&#128178;</span><span>COMMISSION (%)</span></div></th>
+                    <th><div class="vip-th-inner"><span class="vip-th-ico">&#128200;</span><span>PROFIT</span></div></th>
+                    <th><div class="vip-th-inner"><span class="vip-th-ico">&#127873;</span><span>BONUS</span></div></th>
+                    <th><div class="vip-th-inner"><span class="vip-th-ico">&#128179;</span><span>WITHDRAWAL (RM)</span></div></th>
+                    <th><div class="vip-th-inner"><span class="vip-th-ico">&#9989;</span><span>STATUS</span></div></th>
+                  </tr>
+                </thead>
+                <tbody id="viewVip3TableBody"></tbody>
+              </table>
             </div>
-            <div class="vip-id-card">
-              <div class="vip-id-icon-box">&#128196;</div>
-              <div>
-                <div class="vip-id-label">Instruction ID:</div>
-                <div class="vip-id-code" id="viewVip3Id">INS-389-210-B</div>
+
+            <div class="vip-meta-band">
+              <div class="vip-meta-cell">
+                <div class="vip-meta-title">INSTRUCTION STATUS</div>
+                <div class="vip-meta-val" id="viewVip3Status">AVAILABLE</div>
+                <div class="vip-stars" id="viewVip3Stars">&#9733;&#9733;&#9733;</div>
+              </div>
+              <div class="vip-meta-cell">
+                <div class="vip-meta-icon">&#128100;</div>
+                <div class="vip-meta-title">ADMINISTRATION MENTOR</div>
+                <div class="vip-meta-val" id="viewVip3AdminMentor">Siti Maryam</div>
+              </div>
+              <div class="vip-meta-cell">
+                <div class="vip-meta-icon">&#128737;&#65039;</div>
+                <div class="vip-meta-title">MENTOR INSTRUCTOR</div>
+                <div class="vip-meta-val" id="viewVip3MentorInstructor">Mohd Faizul Fikri</div>
+              </div>
+              <div class="vip-meta-cell">
+                <div class="vip-meta-icon">&#128203;</div>
+                <div class="vip-meta-title">SELLER INSTRUCTION ID</div>
+                <div class="vip-meta-val" id="viewVip3SellerId">REQUESTED</div>
               </div>
             </div>
-          </div>
 
-          <div class="vip-table-wrap">
-            <table class="vip-table">
+            <div class="vip-bottom-info">
+              <div class="vip-note-bar">
+                <span class="vip-bar-ico">&#9200;</span>
+                <span id="viewVip3Noted">NOTED: COMPLETE YOUR INSTRUCTION AS SOON, AS POSSIBLE BECAUSE YOUR INSTRUCTION HAS A TIME</span>
+              </div>
+              <div class="vip-address-bar">
+                <span class="vip-bar-ico">&#128205;</span>
+                <div id="viewVip3Address">NO. 7F-1, 7TH FLOOR, TOWER 4 @ PFCC, JALAN PUTERI 1/2, BANDAR PUTERI, 47100 PUCHONG, SELANGOR, MALAYSIA</div>
+              </div>
+            </div>
+
+            <div class="vip-footer">&copy; 2026 VTALENT BUSINESS SDN. BHD. All Rights Reserved.</div>
+          </div>
+        </section>
+
+        <!-- 4. KEEP & LOCK -->
+        <section id="view-keep-lock" class="page-view">
+          <div class="banner-header amber-theme">
+            <div class="banner-left">
+              <div class="banner-icon">&#128274;</div>
+              <div class="banner-title" id="keepLockBannerHeading">Instruction Keep &amp; Lock</div>
+            </div>
+            <div class="guarantee-seal">
+              <strong>SECURE</strong>
+              <span>KEEP &amp; LOCK</span>
+            </div>
+          </div>
+          <div class="table-card">
+            <table class="bonus-table amber-table">
               <thead>
                 <tr>
-                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#9776;</span><span>OPTION</span></div></th>
-                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#128176;</span><span>CAPITAL (RM) - MODAL</span></div></th>
-                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#128178;</span><span>COMMISSION (%)</span></div></th>
-                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#128200;</span><span>PROFIT</span></div></th>
-                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#127873;</span><span>BONUS</span></div></th>
-                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#128179;</span><span>WITHDRAWAL (RM)</span></div></th>
-                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#9989;</span><span>STATUS</span></div></th>
+                  <th>NO</th>
+                  <th>NAMA</th>
+                  <th>NO ID</th>
+                  <th>AMAUN</th>
+                  <th>STATUS</th>
                 </tr>
               </thead>
-              <tbody id="viewVip3TableBody"></tbody>
+              <tbody id="keepLockRowsBody"></tbody>
             </table>
           </div>
+        </section>
 
-          <div class="vip-meta-band">
-            <div class="vip-meta-cell">
-              <div class="vip-meta-title">INSTRUCTION STATUS</div>
-              <div class="vip-meta-val" id="viewVip3Status">AVAILABLE</div>
-              <div class="vip-stars" id="viewVip3Stars">&#9733;&#9733;&#9733;</div>
-            </div>
-            <div class="vip-meta-cell">
-              <div class="vip-meta-icon">&#128100;</div>
-              <div class="vip-meta-title">ADMINISTRATION MENTOR</div>
-              <div class="vip-meta-val" id="viewVip3AdminMentor">Siti Maryam</div>
-            </div>
-            <div class="vip-meta-cell">
-              <div class="vip-meta-icon">&#128737;&#65039;</div>
-              <div class="vip-meta-title">MENTOR INSTRUCTOR</div>
-              <div class="vip-meta-val" id="viewVip3MentorInstructor">Mohd Faizul Fikri</div>
-            </div>
-            <div class="vip-meta-cell">
-              <div class="vip-meta-icon">&#128203;</div>
-              <div class="vip-meta-title">SELLER INSTRUCTION ID</div>
-              <div class="vip-meta-val" id="viewVip3SellerId">REQUESTED</div>
-            </div>
-          </div>
+        <!-- 5. TETAPAN TERPUSAT DI SIDEBAR -->
+        <section id="view-tetapan" class="page-view">
+          <div class="editor-box">
+            <h3 style="margin-bottom:10px; color:#2c093e;">Pusat Tetapan (Sidebar)</h3>
 
-          <div class="vip-bottom-info">
-            <div class="vip-note-bar">
-              <span class="vip-bar-ico">&#9200;</span>
-              <span id="viewVip3Noted">NOTED: COMPLETE YOUR INSTRUCTION AS SOON, AS POSSIBLE BECAUSE YOUR INSTRUCTION HAS A TIME</span>
+            <div class="settings-tabs">
+              <button class="settings-tab-btn active" id="tabBtn-vip2" onclick="switchSettingsSection('vip2')">Setting VIP2</button>
+              <button class="settings-tab-btn" id="tabBtn-vip3" onclick="switchSettingsSection('vip3')">Setting VIP3</button>
+              <button class="settings-tab-btn" id="tabBtn-keeplock" onclick="switchSettingsSection('keeplock')">Setting Keep &amp; Lock</button>
+              <button class="settings-tab-btn" id="tabBtn-bonus" onclick="switchSettingsSection('bonus')">Setting Status Bonus</button>
+              <button class="settings-tab-btn" id="tabBtn-auth" onclick="switchSettingsSection('auth')">Akses Log In</button>
             </div>
-            <div class="vip-address-bar">
-              <span class="vip-bar-ico">&#128205;</span>
-              <div id="viewVip3Address">NO. 7F-1, 7TH FLOOR, TOWER 4 @ PFCC, JALAN PUTERI 1/2, BANDAR PUTERI, 47100 PUCHONG, SELANGOR, MALAYSIA</div>
-            </div>
-          </div>
 
-          <div class="vip-footer">&copy; 2026 VTALENT BUSINESS SDN. BHD. All Rights Reserved.</div>
-        </div>
-      </section>
-
-      <!-- 4. KEEP & LOCK -->
-      <section id="view-keep-lock" class="page-view">
-        <div class="banner-header amber-theme">
-          <div class="banner-left">
-            <div class="banner-icon">&#128274;</div>
-            <div class="banner-title" id="keepLockBannerHeading">Instruction Keep &amp; Lock</div>
-          </div>
-          <div class="guarantee-seal">
-            <strong>SECURE</strong>
-            <span>KEEP &amp; LOCK</span>
-          </div>
-        </div>
-        <div class="table-card">
-          <table class="bonus-table amber-table">
-            <thead>
-              <tr>
-                <th>NO</th>
-                <th>NAMA</th>
-                <th>NO ID</th>
-                <th>AMAUN</th>
-                <th>STATUS</th>
-              </tr>
-            </thead>
-            <tbody id="keepLockRowsBody"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- 5. TETAPAN TERPUSAT DI SIDEBAR -->
-      <section id="view-tetapan" class="page-view">
-        <div class="editor-box">
-          <h3 style="margin-bottom:10px; color:#2c093e;">Pusat Tetapan (Sidebar)</h3>
-
-          <div class="settings-tabs">
-            <button class="settings-tab-btn active" id="tabBtn-vip2" onclick="switchSettingsSection('vip2')">Setting VIP2</button>
-            <button class="settings-tab-btn" id="tabBtn-vip3" onclick="switchSettingsSection('vip3')">Setting VIP3</button>
-            <button class="settings-tab-btn" id="tabBtn-keeplock" onclick="switchSettingsSection('keeplock')">Setting Keep &amp; Lock</button>
-            <button class="settings-tab-btn" id="tabBtn-bonus" onclick="switchSettingsSection('bonus')">Setting Status Bonus</button>
-          </div>
-
-          <!-- SETTING VIP2 -->
-          <div class="settings-section active" id="sec-vip2">
-            <div class="vip-formula-hint">
-              Kira Automatik Aktif: <strong>PROFIT = CAPITAL (RM) - MODAL &times; COMMISSION (%)</strong> &nbsp;|&nbsp; <strong>WITHDRAWAL = CAPITAL (RM) - MODAL + PROFIT + BONUS</strong>
-            </div>
-            <div class="vip-settings-grid">
-              <div class="vip-field"><label>Tajuk Instruction</label><input type="text" id="cfgVip2Title"></div>
-              <div class="vip-field"><label>Brand Logo</label><input type="text" id="cfgVip2Brand"></div>
-              <div class="vip-field"><label>Instruction ID</label><input type="text" id="cfgVip2Id"></div>
-              <div class="vip-field"><label>Instruction Requested By</label><input type="text" id="cfgVip2RequestedBy"></div>
-              <div class="vip-field"><label>Instruction Status</label><input type="text" id="cfgVip2Status"></div>
-              <div class="vip-field">
-                <label>Jumlah Bintang (1 - 5)</label>
-                <select id="cfgVip2Stars">
-                  <option value="1">1 Bintang</option>
-                  <option value="2">2 Bintang</option>
-                  <option value="3">3 Bintang</option>
-                  <option value="4">4 Bintang</option>
-                  <option value="5">5 Bintang</option>
-                </select>
+            <!-- SETTING VIP2 -->
+            <div class="settings-section active" id="sec-vip2">
+              <div class="vip-formula-hint">
+                Kira Automatik Aktif: <strong>PROFIT = CAPITAL (RM) - MODAL &times; COMMISSION (%)</strong> &nbsp;|&nbsp; <strong>WITHDRAWAL = CAPITAL (RM) - MODAL + PROFIT + BONUS</strong>
               </div>
-              <div class="vip-field"><label>Administration Mentor</label><input type="text" id="cfgVip2AdminMentor"></div>
-              <div class="vip-field"><label>Mentor Instructor</label><input type="text" id="cfgVip2MentorInstructor"></div>
-              <div class="vip-field"><label>Seller Instruction ID</label><input type="text" id="cfgVip2SellerId"></div>
-              <div class="vip-field" style="grid-column: span 2;"><label>Teks Noted</label><input type="text" id="cfgVip2Noted"></div>
-              <div class="vip-field" style="grid-column: span 2;"><label>Alamat Syarikat</label><input type="text" id="cfgVip2Address"></div>
-            </div>
-            <div class="vip-edit-table-wrap">
-              <table class="vip-edit-table">
-                <thead>
-                  <tr>
-                    <th style="width:65px;">OPTION</th>
-                    <th>CAPITAL (RM) - MODAL</th>
-                    <th style="width:105px;">COMMISSION (%)</th>
-                    <th>PROFIT (Auto)</th>
-                    <th>BONUS (RM)</th>
-                    <th>WITHDRAWAL (Auto)</th>
-                    <th style="width:140px;">STATUS</th>
-                    <th style="width:75px;">AKSI</th>
-                  </tr>
-                </thead>
-                <tbody id="vip2EditRowsBody"></tbody>
-              </table>
-            </div>
-            <div class="vip-actions">
-              <button class="btn-purple" onclick="addVipOptionRow('vip2')">+ Tambah Baris Option</button>
-              <button class="btn-purple" onclick="applyVipSettings('vip2')">Simpan Semua Perubahan VIP2</button>
-              <button class="btn-gray" onclick="resetVipSettings('vip2')">Reset Asal</button>
-              <span class="vip-saved-msg" id="vip2SavedMsg"></span>
-            </div>
-          </div>
-
-          <!-- SETTING VIP3 -->
-          <div class="settings-section" id="sec-vip3">
-            <div class="vip-formula-hint">
-              Kira Automatik Aktif: <strong>PROFIT = CAPITAL (RM) - MODAL &times; COMMISSION (%)</strong> &nbsp;|&nbsp; <strong>WITHDRAWAL = CAPITAL (RM) - MODAL + PROFIT + BONUS</strong>
-            </div>
-            <div class="vip-settings-grid">
-              <div class="vip-field"><label>Tajuk Instruction</label><input type="text" id="cfgVip3Title"></div>
-              <div class="vip-field"><label>Brand Logo</label><input type="text" id="cfgVip3Brand"></div>
-              <div class="vip-field"><label>Instruction ID</label><input type="text" id="cfgVip3Id"></div>
-              <div class="vip-field"><label>Instruction Requested By</label><input type="text" id="cfgVip3RequestedBy"></div>
-              <div class="vip-field"><label>Instruction Status</label><input type="text" id="cfgVip3Status"></div>
-              <div class="vip-field">
-                <label>Jumlah Bintang (1 - 5)</label>
-                <select id="cfgVip3Stars">
-                  <option value="1">1 Bintang</option>
-                  <option value="2">2 Bintang</option>
-                  <option value="3">3 Bintang</option>
-                  <option value="4">4 Bintang</option>
-                  <option value="5">5 Bintang</option>
-                </select>
+              <div class="vip-settings-grid">
+                <div class="vip-field"><label>Tajuk Instruction</label><input type="text" id="cfgVip2Title"></div>
+                <div class="vip-field"><label>Brand Logo</label><input type="text" id="cfgVip2Brand"></div>
+                <div class="vip-field"><label>Instruction ID</label><input type="text" id="cfgVip2Id"></div>
+                <div class="vip-field"><label>Instruction Requested By</label><input type="text" id="cfgVip2RequestedBy"></div>
+                <div class="vip-field"><label>Instruction Status</label><input type="text" id="cfgVip2Status"></div>
+                <div class="vip-field">
+                  <label>Jumlah Bintang (1 - 5)</label>
+                  <select id="cfgVip2Stars">
+                    <option value="1">1 Bintang</option>
+                    <option value="2">2 Bintang</option>
+                    <option value="3">3 Bintang</option>
+                    <option value="4">4 Bintang</option>
+                    <option value="5">5 Bintang</option>
+                  </select>
+                </div>
+                <div class="vip-field"><label>Administration Mentor</label><input type="text" id="cfgVip2AdminMentor"></div>
+                <div class="vip-field"><label>Mentor Instructor</label><input type="text" id="cfgVip2MentorInstructor"></div>
+                <div class="vip-field"><label>Seller Instruction ID</label><input type="text" id="cfgVip2SellerId"></div>
+                <div class="vip-field" style="grid-column: span 2;"><label>Teks Noted</label><input type="text" id="cfgVip2Noted"></div>
+                <div class="vip-field" style="grid-column: span 2;"><label>Alamat Syarikat</label><input type="text" id="cfgVip2Address"></div>
               </div>
-              <div class="vip-field"><label>Administration Mentor</label><input type="text" id="cfgVip3AdminMentor"></div>
-              <div class="vip-field"><label>Mentor Instructor</label><input type="text" id="cfgVip3MentorInstructor"></div>
-              <div class="vip-field"><label>Seller Instruction ID</label><input type="text" id="cfgVip3SellerId"></div>
-              <div class="vip-field" style="grid-column: span 2;"><label>Teks Noted</label><input type="text" id="cfgVip3Noted"></div>
-              <div class="vip-field" style="grid-column: span 2;"><label>Alamat Syarikat</label><input type="text" id="cfgVip3Address"></div>
+              <div class="vip-edit-table-wrap">
+                <table class="vip-edit-table">
+                  <thead>
+                    <tr>
+                      <th style="width:65px;">OPTION</th>
+                      <th>CAPITAL (RM) - MODAL</th>
+                      <th style="width:105px;">COMMISSION (%)</th>
+                      <th>PROFIT (Auto)</th>
+                      <th>BONUS (RM)</th>
+                      <th>WITHDRAWAL (Auto)</th>
+                      <th style="width:140px;">STATUS</th>
+                      <th style="width:75px;">AKSI</th>
+                    </tr>
+                  </thead>
+                  <tbody id="vip2EditRowsBody"></tbody>
+                </table>
+              </div>
+              <div class="vip-actions">
+                <button class="btn-purple" onclick="addVipOptionRow('vip2')">+ Tambah Baris Option</button>
+                <button class="btn-purple" onclick="applyVipSettings('vip2')">Simpan Semua Perubahan VIP2</button>
+                <button class="btn-gray" onclick="resetVipSettings('vip2')">Reset Asal</button>
+                <span class="vip-saved-msg" id="vip2SavedMsg"></span>
+              </div>
             </div>
-            <div class="vip-edit-table-wrap">
-              <table class="vip-edit-table">
-                <thead>
-                  <tr>
-                    <th style="width:65px;">OPTION</th>
-                    <th>CAPITAL (RM) - MODAL</th>
-                    <th style="width:105px;">COMMISSION (%)</th>
-                    <th>PROFIT (Auto)</th>
-                    <th>BONUS (RM)</th>
-                    <th>WITHDRAWAL (Auto)</th>
-                    <th style="width:140px;">STATUS</th>
-                    <th style="width:75px;">AKSI</th>
-                  </tr>
-                </thead>
-                <tbody id="vip3EditRowsBody"></tbody>
-              </table>
+
+            <!-- SETTING VIP3 -->
+            <div class="settings-section" id="sec-vip3">
+              <div class="vip-formula-hint">
+                Kira Automatik Aktif: <strong>PROFIT = CAPITAL (RM) - MODAL &times; COMMISSION (%)</strong> &nbsp;|&nbsp; <strong>WITHDRAWAL = CAPITAL (RM) - MODAL + PROFIT + BONUS</strong>
+              </div>
+              <div class="vip-settings-grid">
+                <div class="vip-field"><label>Tajuk Instruction</label><input type="text" id="cfgVip3Title"></div>
+                <div class="vip-field"><label>Brand Logo</label><input type="text" id="cfgVip3Brand"></div>
+                <div class="vip-field"><label>Instruction ID</label><input type="text" id="cfgVip3Id"></div>
+                <div class="vip-field"><label>Instruction Requested By</label><input type="text" id="cfgVip3RequestedBy"></div>
+                <div class="vip-field"><label>Instruction Status</label><input type="text" id="cfgVip3Status"></div>
+                <div class="vip-field">
+                  <label>Jumlah Bintang (1 - 5)</label>
+                  <select id="cfgVip3Stars">
+                    <option value="1">1 Bintang</option>
+                    <option value="2">2 Bintang</option>
+                    <option value="3">3 Bintang</option>
+                    <option value="4">4 Bintang</option>
+                    <option value="5">5 Bintang</option>
+                  </select>
+                </div>
+                <div class="vip-field"><label>Administration Mentor</label><input type="text" id="cfgVip3AdminMentor"></div>
+                <div class="vip-field"><label>Mentor Instructor</label><input type="text" id="cfgVip3MentorInstructor"></div>
+                <div class="vip-field"><label>Seller Instruction ID</label><input type="text" id="cfgVip3SellerId"></div>
+                <div class="vip-field" style="grid-column: span 2;"><label>Teks Noted</label><input type="text" id="cfgVip3Noted"></div>
+                <div class="vip-field" style="grid-column: span 2;"><label>Alamat Syarikat</label><input type="text" id="cfgVip3Address"></div>
+              </div>
+              <div class="vip-edit-table-wrap">
+                <table class="vip-edit-table">
+                  <thead>
+                    <tr>
+                      <th style="width:65px;">OPTION</th>
+                      <th>CAPITAL (RM) - MODAL</th>
+                      <th style="width:105px;">COMMISSION (%)</th>
+                      <th>PROFIT (Auto)</th>
+                      <th>BONUS (RM)</th>
+                      <th>WITHDRAWAL (Auto)</th>
+                      <th style="width:140px;">STATUS</th>
+                      <th style="width:75px;">AKSI</th>
+                    </tr>
+                  </thead>
+                  <tbody id="vip3EditRowsBody"></tbody>
+                </table>
+              </div>
+              <div class="vip-actions">
+                <button class="btn-purple" onclick="addVipOptionRow('vip3')">+ Tambah Baris Option</button>
+                <button class="btn-purple" onclick="applyVipSettings('vip3')">Simpan Semua Perubahan VIP3</button>
+                <button class="btn-gray" onclick="resetVipSettings('vip3')">Reset Asal</button>
+                <span class="vip-saved-msg" id="vip3SavedMsg"></span>
+              </div>
             </div>
-            <div class="vip-actions">
-              <button class="btn-purple" onclick="addVipOptionRow('vip3')">+ Tambah Baris Option</button>
-              <button class="btn-purple" onclick="applyVipSettings('vip3')">Simpan Semua Perubahan VIP3</button>
-              <button class="btn-gray" onclick="resetVipSettings('vip3')">Reset Asal</button>
-              <span class="vip-saved-msg" id="vip3SavedMsg"></span>
+
+            <!-- SETTING KEEP & LOCK -->
+            <div class="settings-section" id="sec-keeplock">
+              <div class="editor-row">
+                <label style="font-size:12.5px; font-weight:700;">Tajuk Banner Keep &amp; Lock:</label>
+                <input type="text" id="inputKeepLockTitle" style="flex:1; min-width:220px;">
+                <button class="btn-purple" onclick="saveKeepLockTitle()">Simpan Tajuk</button>
+              </div>
+              <div class="editor-row">
+                <input type="text" id="klAddNama" placeholder="Nama penuh" style="flex:1; min-width:170px;">
+                <input type="text" id="klAddNoId" placeholder="No ID" style="width:110px;">
+                <input type="text" id="klAddAmount" placeholder="Jumlah (cth: RM 1,500)" style="width:150px;">
+                <select id="klAddStatus">
+                  <option value="KEEP">KEEP</option>
+                  <option value="UNAVAILABLE">UNAVAILABLE</option>
+                  <option value="WITHDRAWAL">WITHDRAWAL</option>
+                </select>
+                <button class="btn-purple" onclick="addKeepLockRow()">+ Tambah Baris</button>
+              </div>
+              <div id="klManageListArea" style="font-size:12.5px;"></div>
+            </div>
+
+            <!-- SETTING STATUS BONUS -->
+            <div class="settings-section" id="sec-bonus">
+              <div class="editor-row">
+                <label style="font-size:12.5px; font-weight:700;">Tajuk Banner Status Bonus:</label>
+                <input type="text" id="inputBannerTitle" style="flex:1; min-width:220px;">
+                <button class="btn-purple" onclick="saveBannerTitle()">Simpan Tajuk</button>
+              </div>
+              <div class="editor-row">
+                <input type="text" id="addNama" placeholder="Nama penuh" style="flex:1; min-width:180px;">
+                <input type="text" id="addNoId" placeholder="No ID" style="width:120px;">
+                <select id="addStatus">
+                  <option value="WITHDRAWAL">WITHDRAWAL</option>
+                  <option value="KEEP">KEEP</option>
+                  <option value="UNAVAILABLE">UNAVAILABLE</option>
+                  <option value="PROCESS">PROCESS</option>
+                </select>
+                <button class="btn-purple" onclick="addBonusRow()">+ Tambah Baris</button>
+              </div>
+              <div id="manageListArea" style="font-size:12.5px;"></div>
+            </div>
+
+            <!-- SETTING AKSES LOG IN -->
+            <div class="settings-section" id="sec-auth">
+              <div class="vip-formula-hint">
+                Ubah <strong>Username</strong> dan <strong>Password</strong> yang digunakan pada halaman Log In.
+              </div>
+              <div class="vip-settings-grid">
+                <div class="vip-field">
+                  <label for="cfgAuthUsername">Username Log In</label>
+                  <input type="text" id="cfgAuthUsername">
+                </div>
+                <div class="vip-field">
+                  <label for="cfgAuthPassword">Password Log In</label>
+                  <input type="text" id="cfgAuthPassword">
+                </div>
+              </div>
+              <div class="vip-actions">
+                <button class="btn-purple" onclick="saveAuthSettings()">Simpan Akses Log In</button>
+                <button class="btn-gray" onclick="resetAuthSettings()">Reset Default (admin / 123456)</button>
+                <span class="vip-saved-msg" id="authSavedMsg"></span>
+              </div>
             </div>
           </div>
+        </section>
 
-          <!-- SETTING KEEP & LOCK -->
-          <div class="settings-section" id="sec-keeplock">
-            <div class="editor-row">
-              <label style="font-size:12.5px; font-weight:700;">Tajuk Banner Keep &amp; Lock:</label>
-              <input type="text" id="inputKeepLockTitle" style="flex:1; min-width:220px;">
-              <button class="btn-purple" onclick="saveKeepLockTitle()">Simpan Tajuk</button>
-            </div>
-            <div class="editor-row">
-              <input type="text" id="klAddNama" placeholder="Nama penuh" style="flex:1; min-width:170px;">
-              <input type="text" id="klAddNoId" placeholder="No ID" style="width:110px;">
-              <input type="text" id="klAddAmount" placeholder="Jumlah (cth: RM 1,500)" style="width:150px;">
-              <select id="klAddStatus">
-                <option value="KEEP">KEEP</option>
-                <option value="UNAVAILABLE">UNAVAILABLE</option>
-                <option value="WITHDRAWAL">WITHDRAWAL</option>
-              </select>
-              <button class="btn-purple" onclick="addKeepLockRow()">+ Tambah Baris</button>
-            </div>
-            <div id="klManageListArea" style="font-size:12.5px;"></div>
+        <!-- 6. RINGKASAN -->
+        <section id="view-ringkasan" class="page-view">
+          <div class="editor-box">
+            <h3 style="margin-bottom:8px; color:#2c093e;">Ringkasan Status Bonus Special</h3>
+            <p id="summaryText" style="font-size:13px; color:#3b0e52;"></p>
+            <button class="btn-purple" style="margin-top:12px;" onclick="openTab('status-bonus')">Kembali ke Status Bonus</button>
           </div>
-
-          <!-- SETTING STATUS BONUS -->
-          <div class="settings-section" id="sec-bonus">
-            <div class="editor-row">
-              <label style="font-size:12.5px; font-weight:700;">Tajuk Banner Status Bonus:</label>
-              <input type="text" id="inputBannerTitle" style="flex:1; min-width:220px;">
-              <button class="btn-purple" onclick="saveBannerTitle()">Simpan Tajuk</button>
-            </div>
-            <div class="editor-row">
-              <input type="text" id="addNama" placeholder="Nama penuh" style="flex:1; min-width:180px;">
-              <input type="text" id="addNoId" placeholder="No ID" style="width:120px;">
-              <select id="addStatus">
-                <option value="WITHDRAWAL">WITHDRAWAL</option>
-                <option value="KEEP">KEEP</option>
-                <option value="UNAVAILABLE">UNAVAILABLE</option>
-                <option value="PROCESS">PROCESS</option>
-              </select>
-              <button class="btn-purple" onclick="addBonusRow()">+ Tambah Baris</button>
-            </div>
-            <div id="manageListArea" style="font-size:12.5px;"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. RINGKASAN -->
-      <section id="view-ringkasan" class="page-view">
-        <div class="editor-box">
-          <h3 style="margin-bottom:8px; color:#2c093e;">Ringkasan Status Bonus Special</h3>
-          <p id="summaryText" style="font-size:13px; color:#3b0e52;"></p>
-          <button class="btn-purple" style="margin-top:12px;" onclick="openTab('status-bonus')">Kembali ke Status Bonus</button>
-        </div>
-      </section>
-    </main>
+        </section>
+      </main>
+    </div>
   </div>
 
   <script>
@@ -977,6 +1135,13 @@
     const VIP2_STORAGE_KEY = "ppkVip2InstructionV1";
     const VIP3_STORAGE_KEY = "ppkVip3InstructionV1";
     const KEEPLOCK_STORAGE_KEY = "ppkKeepLockV3";
+    const AUTH_STORAGE_KEY = "ppkAuthCredsV1";
+    const SESSION_KEY = "ppkLoggedInUserV1";
+
+    const DEFAULT_AUTH = {
+      username: "admin",
+      password: "123456"
+    };
 
     const DEFAULT_DATA = {
       bannerTitle: "Status Bonus Special RM 1,157",
@@ -1061,6 +1226,7 @@
       return (upper === "LOCK" || upper === "LOCKED" || upper === "UNAVAILABLE") ? "UNAVAILABLE" : st;
     }
 
+    let authCreds = JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_AUTH));
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_DATA));
     state.rows = state.rows.map(r => ({ ...r, highlight: false, status: normalizeUnavailableStatus(r.status) }));
 
@@ -1091,6 +1257,72 @@
       }));
       vipConfigs[k].draftOptions = JSON.parse(JSON.stringify(vipConfigs[k].state.options));
     });
+
+    /* LOGIN & AUTH FUNCTIONS */
+    function handleLogin(event) {
+      event.preventDefault();
+      const inputUser = document.getElementById("loginUsername").value.trim();
+      const inputPass = document.getElementById("loginPassword").value;
+      const errorBox = document.getElementById("loginError");
+
+      if (inputUser === authCreds.username && inputPass === authCreds.password) {
+        sessionStorage.setItem(SESSION_KEY, inputUser);
+        errorBox.style.display = "none";
+        document.getElementById("loginPassword").value = "";
+        syncAuthView();
+      } else {
+        errorBox.style.display = "block";
+      }
+    }
+
+    function handleLogout() {
+      sessionStorage.removeItem(SESSION_KEY);
+      syncAuthView();
+    }
+
+    function syncAuthView() {
+      const loggedUser = sessionStorage.getItem(SESSION_KEY);
+      const loginScreen = document.getElementById("loginScreen");
+      const appContainer = document.getElementById("appContainer");
+
+      if (loggedUser) {
+        loginScreen.style.display = "none";
+        appContainer.classList.add("authenticated");
+        document.getElementById("topAdminName").textContent = loggedUser;
+      } else {
+        loginScreen.style.display = "flex";
+        appContainer.classList.remove("authenticated");
+      }
+    }
+
+    function populateAuthForm() {
+      document.getElementById("cfgAuthUsername").value = authCreds.username;
+      document.getElementById("cfgAuthPassword").value = authCreds.password;
+    }
+
+    function saveAuthSettings() {
+      const newUser = document.getElementById("cfgAuthUsername").value.trim();
+      const newPass = document.getElementById("cfgAuthPassword").value;
+      if (!newUser || !newPass) return;
+      authCreds = { username: newUser, password: newPass };
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(authCreds));
+      if (sessionStorage.getItem(SESSION_KEY)) {
+        sessionStorage.setItem(SESSION_KEY, newUser);
+        document.getElementById("topAdminName").textContent = newUser;
+      }
+      document.getElementById("authSavedMsg").textContent = "Akses Log In tersimpan!";
+    }
+
+    function resetAuthSettings() {
+      authCreds = JSON.parse(JSON.stringify(DEFAULT_AUTH));
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(authCreds));
+      populateAuthForm();
+      if (sessionStorage.getItem(SESSION_KEY)) {
+        sessionStorage.setItem(SESSION_KEY, authCreds.username);
+        document.getElementById("topAdminName").textContent = authCreds.username;
+      }
+      document.getElementById("authSavedMsg").textContent = "Direset ke default (admin / 123456).";
+    }
 
     function parseNum(str) {
       const cleaned = String(str || "").replace(/[^0-9.-]/g, "");
@@ -1178,6 +1410,10 @@
       document.getElementById(`sec-${secName}`).classList.add("active");
       if (secName === "vip2") populateVipForm("vip2");
       if (secName === "vip3") populateVipForm("vip3");
+      if (secName === "auth") {
+        populateAuthForm();
+        document.getElementById("authSavedMsg").textContent = "";
+      }
     }
 
     function renderBonusTableAndSummary() {
@@ -1242,6 +1478,7 @@
       renderVip("vip3");
       renderKeepLockTable();
       renderKeepLockManageList();
+      populateAuthForm();
     }
 
     function renderVip(vipKey) {
@@ -1532,6 +1769,7 @@
         populateVipForm("vip3");
         renderKeepLockManageList();
         renderBonusManageList();
+        populateAuthForm();
       } else {
         document.getElementById("view-ringkasan").classList.add("active");
       }
@@ -1556,6 +1794,7 @@
     renderAll();
     populateVipForm("vip2");
     populateVipForm("vip3");
+    syncAuthView();
   </script>
 </body>
 </html>
