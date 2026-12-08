@@ -131,6 +131,9 @@
       justify-content: space-between;
       gap: 14px;
     }
+    .banner-header.amber-theme {
+      background: linear-gradient(180deg, #4a1463 0%, #3b0e52 55%, #2c093e 100%);
+    }
     .banner-left { display: flex; align-items: center; gap: 14px; }
     .banner-icon {
       width: 44px; height: 44px; border-radius: 10px;
@@ -253,10 +256,29 @@
     .btn-gray { background: #52435c; color: #ffffff; border: none; padding: 8px 14px; border-radius: 6px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
     .btn-red { background: #dc2626; color: #ffffff; border: none; padding: 5px 10px; border-radius: 5px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
 
-    .vip-settings-header {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
+    .edit-row-card {
+      display: grid;
+      grid-template-columns: 36px minmax(180px, 1.5fr) 115px 135px 150px auto;
+      gap: 8px;
+      align-items: center;
+      padding: 8px;
+      border-bottom: 1px solid #f3e8ff;
+      background: #faf5ff;
+      border-radius: 6px;
+      margin-bottom: 6px;
     }
+    .edit-row-card.bonus-grid {
+      grid-template-columns: 36px minmax(200px, 1.8fr) 125px 155px auto;
+    }
+    .edit-row-card input, .edit-row-card select {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #c4b5fd;
+      border-radius: 5px;
+      font-size: 12.5px;
+      background: #ffffff;
+    }
+
     .vip-formula-hint {
       font-size: 11.5px; color: #3b0e52; background: #f3e8ff;
       border: 1px solid rgba(74, 20, 99, 0.25); padding: 7px 12px; border-radius: 6px;
@@ -472,6 +494,7 @@
       .vip-top { grid-template-columns: 1fr; }
       .vip-id-card { justify-self: start; width: 100%; }
       .vip-meta-band { grid-template-columns: repeat(2, minmax(140px, 1fr)); }
+      .edit-row-card, .edit-row-card.bonus-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 780px) {
       .sidebar { position: static; width: 100%; height: auto; }
@@ -619,7 +642,7 @@
               <thead>
                 <tr>
                   <th><div class="vip-th-inner"><span class="vip-th-ico">&#9776;</span><span>OPTION</span></div></th>
-                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#128176;</span><span>CAPITAL (RM)</span></div></th>
+                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#128176;</span><span>CAPITAL (RM) - MODAL</span></div></th>
                   <th><div class="vip-th-inner"><span class="vip-th-ico">&#128178;</span><span>COMMISSION (%)</span></div></th>
                   <th><div class="vip-th-inner"><span class="vip-th-ico">&#128200;</span><span>PROFIT</span></div></th>
                   <th><div class="vip-th-inner"><span class="vip-th-ico">&#127873;</span><span>BONUS</span></div></th>
@@ -700,7 +723,7 @@
               <thead>
                 <tr>
                   <th><div class="vip-th-inner"><span class="vip-th-ico">&#9776;</span><span>OPTION</span></div></th>
-                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#128176;</span><span>CAPITAL (RM)</span></div></th>
+                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#128176;</span><span>CAPITAL (RM) - MODAL</span></div></th>
                   <th><div class="vip-th-inner"><span class="vip-th-ico">&#128178;</span><span>COMMISSION (%)</span></div></th>
                   <th><div class="vip-th-inner"><span class="vip-th-ico">&#128200;</span><span>PROFIT</span></div></th>
                   <th><div class="vip-th-inner"><span class="vip-th-ico">&#127873;</span><span>BONUS</span></div></th>
@@ -793,7 +816,7 @@
           <!-- SETTING VIP2 -->
           <div class="settings-section active" id="sec-vip2">
             <div class="vip-formula-hint">
-              Kira Automatik Aktif: <strong>PROFIT = CAPITAL &times; COMMISSION (%)</strong> &nbsp;|&nbsp; <strong>WITHDRAWAL = CAPITAL + PROFIT + BONUS</strong>
+              Kira Automatik Aktif: <strong>PROFIT = CAPITAL (RM) - MODAL &times; COMMISSION (%)</strong> &nbsp;|&nbsp; <strong>WITHDRAWAL = CAPITAL (RM) - MODAL + PROFIT + BONUS</strong>
             </div>
             <div class="vip-settings-grid">
               <div class="vip-field"><label>Tajuk Instruction</label><input type="text" id="cfgVip2Title"></div>
@@ -822,7 +845,7 @@
                 <thead>
                   <tr>
                     <th style="width:65px;">OPTION</th>
-                    <th>CAPITAL (RM)</th>
+                    <th>CAPITAL (RM) - MODAL</th>
                     <th style="width:105px;">COMMISSION (%)</th>
                     <th>PROFIT (Auto)</th>
                     <th>BONUS (RM)</th>
@@ -845,7 +868,7 @@
           <!-- SETTING VIP3 -->
           <div class="settings-section" id="sec-vip3">
             <div class="vip-formula-hint">
-              Kira Automatik Aktif: <strong>PROFIT = CAPITAL &times; COMMISSION (%)</strong> &nbsp;|&nbsp; <strong>WITHDRAWAL = CAPITAL + PROFIT + BONUS</strong>
+              Kira Automatik Aktif: <strong>PROFIT = CAPITAL (RM) - MODAL &times; COMMISSION (%)</strong> &nbsp;|&nbsp; <strong>WITHDRAWAL = CAPITAL (RM) - MODAL + PROFIT + BONUS</strong>
             </div>
             <div class="vip-settings-grid">
               <div class="vip-field"><label>Tajuk Instruction</label><input type="text" id="cfgVip3Title"></div>
@@ -874,7 +897,7 @@
                 <thead>
                   <tr>
                     <th style="width:65px;">OPTION</th>
-                    <th>CAPITAL (RM)</th>
+                    <th>CAPITAL (RM) - MODAL</th>
                     <th style="width:105px;">COMMISSION (%)</th>
                     <th>PROFIT (Auto)</th>
                     <th>BONUS (RM)</th>
@@ -967,7 +990,8 @@
         { nama: "Mohd Aziz Bin Md Johan", noId: "574789", status: "WITHDRAWAL", highlight: false },
         { nama: "Mohd Rashid Faizal", noId: "570900", status: "WITHDRAWAL", highlight: false },
         { nama: "Saiful Fazli Bin Ramli", noId: "578889", status: "WITHDRAWAL", highlight: false },
-        { nama: "Aravind Raj A/L Anbunathan", noId: "574877", status: "PROCESS", highlight: false }
+        { nama: "Aravind Raj A/L Anbunathan", noId: "574877", status: "PROCESS", highlight: false },
+        { nama: "mungs anak kntl", noId: "436336", status: "KEEP", highlight: false }
       ]
     };
 
@@ -1023,6 +1047,14 @@
         { nama: "Zulkifli Bin Harun", noId: "579311", amount: "RM 4,200", status: "UNAVAILABLE", highlight: false }
       ]
     };
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
 
     function normalizeUnavailableStatus(st) {
       const upper = String(st || "").toUpperCase();
@@ -1112,12 +1144,12 @@
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      renderAll();
+      renderBonusTableAndSummary();
     }
 
     function saveKeepLockState() {
       localStorage.setItem(KEEPLOCK_STORAGE_KEY, JSON.stringify(keepLockState));
-      renderKeepLock();
+      renderKeepLockTable();
     }
 
     function statusClass(st) {
@@ -1148,18 +1180,16 @@
       if (secName === "vip3") populateVipForm("vip3");
     }
 
-    function renderAll() {
+    function renderBonusTableAndSummary() {
       document.getElementById("bannerHeading").textContent = state.bannerTitle;
-      document.getElementById("inputBannerTitle").value = state.bannerTitle;
-
       const tbody = document.getElementById("bonusRowsBody");
       tbody.innerHTML = state.rows.map((r, idx) => {
         const curSt = normalizeUnavailableStatus(r.status);
         return `
         <tr>
           <td class="col-no">${idx + 1}</td>
-          <td class="col-nama">${r.nama}</td>
-          <td class="col-id">${r.noId}</td>
+          <td class="col-nama">${escapeHtml(r.nama)}</td>
+          <td class="col-id">${escapeHtml(r.noId)}</td>
           <td class="col-status">
             <select class="status-select ${statusClass(curSt)}" onchange="changeRowStatus(${idx}, this.value)">
               <option value="WITHDRAWAL" ${curSt === "WITHDRAWAL" ? "selected" : ""}>&#10004; WITHDRAWAL</option>
@@ -1176,17 +1206,42 @@
       const kCount = state.rows.filter(r => r.status === "KEEP").length;
       const pCount = state.rows.filter(r => r.status === "PROCESS").length;
       document.getElementById("summaryText").textContent = `Jumlah rekod: ${state.rows.length} | WITHDRAWAL: ${wCount} | KEEP: ${kCount} | PROCESS: ${pCount}`;
+    }
 
-      document.getElementById("manageListArea").innerHTML = state.rows.map((r, idx) => `
-        <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid #f3e8ff;">
-          <span><strong>${idx + 1}.</strong> ${r.nama} (${r.noId}) &mdash; <strong>${normalizeUnavailableStatus(r.status)}</strong></span>
+    function renderBonusManageList() {
+      document.getElementById("inputBannerTitle").value = state.bannerTitle;
+      document.getElementById("manageListArea").innerHTML = state.rows.map((r, idx) => {
+        const curSt = normalizeUnavailableStatus(r.status);
+        return `
+        <div class="edit-row-card bonus-grid">
+          <strong>${idx + 1}.</strong>
+          <input type="text" value="${escapeAttr(r.nama)}" placeholder="Nama" oninput="editBonusField(${idx}, 'nama', this.value)">
+          <input type="text" value="${escapeAttr(r.noId)}" placeholder="No ID" oninput="editBonusField(${idx}, 'noId', this.value)">
+          <select onchange="editBonusField(${idx}, 'status', this.value)">
+            <option value="WITHDRAWAL" ${curSt === "WITHDRAWAL" ? "selected" : ""}>WITHDRAWAL</option>
+            <option value="KEEP" ${curSt === "KEEP" ? "selected" : ""}>KEEP</option>
+            <option value="UNAVAILABLE" ${curSt === "UNAVAILABLE" ? "selected" : ""}>UNAVAILABLE</option>
+            <option value="PROCESS" ${curSt === "PROCESS" ? "selected" : ""}>PROCESS</option>
+          </select>
           <button class="btn-red" onclick="deleteRow(${idx})">Padam</button>
         </div>
-      `).join("");
+      `;
+      }).join("");
+    }
 
+    function editBonusField(idx, field, val) {
+      state.rows[idx][field] = field === "status" ? normalizeUnavailableStatus(val) : val;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderBonusTableAndSummary();
+    }
+
+    function renderAll() {
+      renderBonusTableAndSummary();
+      renderBonusManageList();
       renderVip("vip2");
       renderVip("vip3");
-      renderKeepLock();
+      renderKeepLockTable();
+      renderKeepLockManageList();
     }
 
     function renderVip(vipKey) {
@@ -1212,12 +1267,12 @@
         const optStatus = normalizeUnavailableStatus(item.status);
         return `
         <tr>
-          <td>${item.option}</td>
-          <td>${item.capital}</td>
-          <td>${item.commission}</td>
-          <td>${item.profit}</td>
-          <td>${item.bonus}</td>
-          <td>${item.withdrawal}</td>
+          <td>${escapeHtml(item.option)}</td>
+          <td>${escapeHtml(item.capital)}</td>
+          <td>${escapeHtml(item.commission)}</td>
+          <td>${escapeHtml(item.profit)}</td>
+          <td>${escapeHtml(item.bonus)}</td>
+          <td>${escapeHtml(item.withdrawal)}</td>
           <td>${vipStatusBadge(optStatus)}</td>
         </tr>
       `;
@@ -1254,12 +1309,12 @@
         const curOptSt = normalizeUnavailableStatus(item.status);
         return `
         <tr>
-          <td><input type="text" value="${item.option}" oninput="updateVipDraftField('${vipKey}', ${idx}, 'option', this.value)"></td>
-          <td><input type="text" id="${vipKey}-draft-capital-${idx}" value="${item.capital}" oninput="onVipAutoInput('${vipKey}', ${idx}, 'capital', this.value)" onblur="onVipAutoBlur('${vipKey}', ${idx}, 'capital')"></td>
-          <td><input type="text" id="${vipKey}-draft-commission-${idx}" value="${item.commission}" oninput="onVipAutoInput('${vipKey}', ${idx}, 'commission', this.value)" onblur="onVipAutoBlur('${vipKey}', ${idx}, 'commission')"></td>
-          <td><input type="text" id="${vipKey}-draft-profit-${idx}" class="vip-auto-field" value="${item.profit}" oninput="updateVipDraftField('${vipKey}', ${idx}, 'profit', this.value)"></td>
-          <td><input type="text" id="${vipKey}-draft-bonus-${idx}" value="${item.bonus}" oninput="onVipAutoInput('${vipKey}', ${idx}, 'bonus', this.value)" onblur="onVipAutoBlur('${vipKey}', ${idx}, 'bonus')"></td>
-          <td><input type="text" id="${vipKey}-draft-withdrawal-${idx}" class="vip-auto-field" value="${item.withdrawal}" oninput="updateVipDraftField('${vipKey}', ${idx}, 'withdrawal', this.value)"></td>
+          <td><input type="text" value="${escapeAttr(item.option)}" oninput="updateVipDraftField('${vipKey}', ${idx}, 'option', this.value)"></td>
+          <td><input type="text" id="${vipKey}-draft-capital-${idx}" value="${escapeAttr(item.capital)}" oninput="onVipAutoInput('${vipKey}', ${idx}, 'capital', this.value)" onblur="onVipAutoBlur('${vipKey}', ${idx}, 'capital')"></td>
+          <td><input type="text" id="${vipKey}-draft-commission-${idx}" value="${escapeAttr(item.commission)}" oninput="onVipAutoInput('${vipKey}', ${idx}, 'commission', this.value)" onblur="onVipAutoBlur('${vipKey}', ${idx}, 'commission')"></td>
+          <td><input type="text" id="${vipKey}-draft-profit-${idx}" class="vip-auto-field" value="${escapeAttr(item.profit)}" oninput="updateVipDraftField('${vipKey}', ${idx}, 'profit', this.value)"></td>
+          <td><input type="text" id="${vipKey}-draft-bonus-${idx}" value="${escapeAttr(item.bonus)}" oninput="onVipAutoInput('${vipKey}', ${idx}, 'bonus', this.value)" onblur="onVipAutoBlur('${vipKey}', ${idx}, 'bonus')"></td>
+          <td><input type="text" id="${vipKey}-draft-withdrawal-${idx}" class="vip-auto-field" value="${escapeAttr(item.withdrawal)}" oninput="updateVipDraftField('${vipKey}', ${idx}, 'withdrawal', this.value)"></td>
           <td>
             <select onchange="updateVipDraftField('${vipKey}', ${idx}, 'status', this.value)">
               <option value="AVAILABLE" ${curOptSt === "AVAILABLE" ? "selected" : ""}>AVAILABLE</option>
@@ -1322,18 +1377,16 @@
     }
 
     /* KEEP & LOCK FUNCTIONS */
-    function renderKeepLock() {
+    function renderKeepLockTable() {
       document.getElementById("keepLockBannerHeading").textContent = keepLockState.bannerTitle;
-      document.getElementById("inputKeepLockTitle").value = keepLockState.bannerTitle;
-
       document.getElementById("keepLockRowsBody").innerHTML = keepLockState.rows.map((r, idx) => {
         const curSt = normalizeUnavailableStatus(r.status);
         return `
         <tr>
           <td class="col-no">${idx + 1}</td>
-          <td class="col-nama">${r.nama}</td>
-          <td class="col-id">${r.noId}</td>
-          <td class="col-amount">${r.amount || "-"}</td>
+          <td class="col-nama">${escapeHtml(r.nama)}</td>
+          <td class="col-id">${escapeHtml(r.noId)}</td>
+          <td class="col-amount">${escapeHtml(r.amount || "-")}</td>
           <td class="col-status">
             <select class="status-select ${statusClass(curSt)}" onchange="changeKeepLockStatus(${idx}, this.value)">
               <option value="KEEP" ${curSt === "KEEP" ? "selected" : ""}>&#8987; KEEP</option>
@@ -1344,13 +1397,33 @@
         </tr>
       `;
       }).join("");
+    }
 
-      document.getElementById("klManageListArea").innerHTML = keepLockState.rows.map((r, idx) => `
-        <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid #f3e8ff;">
-          <span><strong>${idx + 1}.</strong> ${r.nama} (${r.noId}) &mdash; ${r.amount || "-"} &mdash; <strong>${normalizeUnavailableStatus(r.status)}</strong></span>
+    function renderKeepLockManageList() {
+      document.getElementById("inputKeepLockTitle").value = keepLockState.bannerTitle;
+      document.getElementById("klManageListArea").innerHTML = keepLockState.rows.map((r, idx) => {
+        const curSt = normalizeUnavailableStatus(r.status);
+        return `
+        <div class="edit-row-card">
+          <strong>${idx + 1}.</strong>
+          <input type="text" value="${escapeAttr(r.nama)}" placeholder="Nama" oninput="editKeepLockField(${idx}, 'nama', this.value)">
+          <input type="text" value="${escapeAttr(r.noId)}" placeholder="No ID" oninput="editKeepLockField(${idx}, 'noId', this.value)">
+          <input type="text" value="${escapeAttr(r.amount || "")}" placeholder="Amaun" oninput="editKeepLockField(${idx}, 'amount', this.value)">
+          <select onchange="editKeepLockField(${idx}, 'status', this.value)">
+            <option value="KEEP" ${curSt === "KEEP" ? "selected" : ""}>KEEP</option>
+            <option value="UNAVAILABLE" ${curSt === "UNAVAILABLE" ? "selected" : ""}>UNAVAILABLE</option>
+            <option value="WITHDRAWAL" ${curSt === "WITHDRAWAL" ? "selected" : ""}>WITHDRAWAL</option>
+          </select>
           <button class="btn-red" onclick="deleteKeepLockRow(${idx})">Padam</button>
         </div>
-      `).join("");
+      `;
+      }).join("");
+    }
+
+    function editKeepLockField(idx, field, val) {
+      keepLockState.rows[idx][field] = field === "status" ? normalizeUnavailableStatus(val) : val;
+      localStorage.setItem(KEEPLOCK_STORAGE_KEY, JSON.stringify(keepLockState));
+      renderKeepLockTable();
     }
 
     function saveKeepLockTitle() {
@@ -1364,6 +1437,7 @@
     function changeKeepLockStatus(idx, val) {
       keepLockState.rows[idx].status = normalizeUnavailableStatus(val);
       saveKeepLockState();
+      renderKeepLockManageList();
     }
 
     function addKeepLockRow() {
@@ -1376,16 +1450,24 @@
       document.getElementById("klAddNama").value = "";
       document.getElementById("klAddNoId").value = "";
       document.getElementById("klAddAmount").value = "";
-      saveKeepLockState();
+      localStorage.setItem(KEEPLOCK_STORAGE_KEY, JSON.stringify(keepLockState));
+      renderKeepLockTable();
+      renderKeepLockManageList();
     }
 
     function deleteKeepLockRow(idx) {
       keepLockState.rows.splice(idx, 1);
-      saveKeepLockState();
+      localStorage.setItem(KEEPLOCK_STORAGE_KEY, JSON.stringify(keepLockState));
+      renderKeepLockTable();
+      renderKeepLockManageList();
     }
 
     /* BONUS FUNCTIONS */
-    function changeRowStatus(idx, val) { state.rows[idx].status = normalizeUnavailableStatus(val); saveState(); }
+    function changeRowStatus(idx, val) {
+      state.rows[idx].status = normalizeUnavailableStatus(val);
+      saveState();
+      renderBonusManageList();
+    }
 
     function saveBannerTitle() {
       const val = document.getElementById("inputBannerTitle").value.trim();
@@ -1400,10 +1482,17 @@
       state.rows.push({ nama, noId, status, highlight: false });
       document.getElementById("addNama").value = "";
       document.getElementById("addNoId").value = "";
-      saveState();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderBonusTableAndSummary();
+      renderBonusManageList();
     }
 
-    function deleteRow(idx) { state.rows.splice(idx, 1); saveState(); }
+    function deleteRow(idx) {
+      state.rows.splice(idx, 1);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderBonusTableAndSummary();
+      renderBonusManageList();
+    }
 
     /* NAVIGATION & DROPDOWN MENUS */
     function openTab(tabName) {
@@ -1441,6 +1530,8 @@
         document.getElementById("nav-tetapan").classList.add("active-parent");
         populateVipForm("vip2");
         populateVipForm("vip3");
+        renderKeepLockManageList();
+        renderBonusManageList();
       } else {
         document.getElementById("view-ringkasan").classList.add("active");
       }
