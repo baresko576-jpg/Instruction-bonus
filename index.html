@@ -175,7 +175,67 @@
       font-size: 13px;
     }
     .btn-blue { background: #15539c; color: #ffffff; border: none; padding: 8px 14px; border-radius: 5px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .btn-purple { background: #7e22ce; color: #ffffff; border: none; padding: 8px 14px; border-radius: 5px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .btn-gray { background: #475569; color: #ffffff; border: none; padding: 8px 14px; border-radius: 5px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
     .btn-red { background: #dc2626; color: #ffffff; border: none; padding: 5px 10px; border-radius: 4px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+
+    /* Panel Setting VIP2 */
+    .vip2-settings-panel {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 41, 74, 0.06);
+    }
+    .vip2-settings-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .vip2-settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .vip2-field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    .vip2-field input, .vip2-field select {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid #94a3b8;
+      border-radius: 5px;
+      font-size: 12.5px;
+    }
+    .vip2-edit-table-wrap { width: 100%; overflow-x: auto; margin-bottom: 12px; }
+    .vip2-edit-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .vip2-edit-table th {
+      background: #f1f5f9;
+      color: #0f294a;
+      padding: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 11px;
+      text-align: center;
+    }
+    .vip2-edit-table td { padding: 6px; border: 1px solid #cbd5e1; text-align: center; }
+    .vip2-edit-table input, .vip2-edit-table select {
+      width: 100%;
+      padding: 5px 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    .vip2-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .vip2-saved-msg { font-size: 12px; font-weight: 700; color: #15803d; }
 
     /* Poster INSTRUCTION VIP2 vivo */
     .vip2-poster {
@@ -246,6 +306,8 @@
     }
     .vip2-table tbody td:first-child { font-weight: 800; }
     .vip2-avail { color: #16a34a !important; font-weight: 800 !important; }
+    .vip2-locked { color: #dc2626 !important; font-weight: 800 !important; }
+    .vip2-process { color: #1d4ed8 !important; font-weight: 800 !important; }
 
     .vip2-meta-band {
       background: #8e24aa;
@@ -380,24 +442,112 @@
       </section>
 
       <section id="view-instructions" class="page-view">
+        <div class="vip2-settings-panel" id="vip2SettingsPanel" style="display:none;">
+          <div class="vip2-settings-header">
+            <h3 style="color:#6d28d9; font-size:15px;">Setting Lengkap Instruction VIP2 &amp; Tabel</h3>
+            <button class="btn-gray" onclick="toggleVip2Panel()">Tutup Setting</button>
+          </div>
+
+          <div class="vip2-settings-grid">
+            <div class="vip2-field">
+              <label>Tajuk Instruction</label>
+              <input type="text" id="cfgVip2Title">
+            </div>
+            <div class="vip2-field">
+              <label>Brand Logo</label>
+              <input type="text" id="cfgVip2Brand">
+            </div>
+            <div class="vip2-field">
+              <label>Instruction ID</label>
+              <input type="text" id="cfgVip2Id">
+            </div>
+            <div class="vip2-field">
+              <label>Instruction Requested By</label>
+              <input type="text" id="cfgVip2RequestedBy">
+            </div>
+            <div class="vip2-field">
+              <label>Instruction Status</label>
+              <input type="text" id="cfgVip2Status">
+            </div>
+            <div class="vip2-field">
+              <label>Jumlah Bintang (1 - 5)</label>
+              <select id="cfgVip2Stars">
+                <option value="1">1 Bintang</option>
+                <option value="2">2 Bintang</option>
+                <option value="3">3 Bintang</option>
+                <option value="4">4 Bintang</option>
+                <option value="5">5 Bintang</option>
+              </select>
+            </div>
+            <div class="vip2-field">
+              <label>Administration Mentor</label>
+              <input type="text" id="cfgVip2AdminMentor">
+            </div>
+            <div class="vip2-field">
+              <label>Mentor Instructor</label>
+              <input type="text" id="cfgVip2MentorInstructor">
+            </div>
+            <div class="vip2-field">
+              <label>Seller Instruction ID</label>
+              <input type="text" id="cfgVip2SellerId">
+            </div>
+            <div class="vip2-field" style="grid-column: span 2;">
+              <label>Teks Noted</label>
+              <input type="text" id="cfgVip2Noted">
+            </div>
+            <div class="vip2-field" style="grid-column: span 2;">
+              <label>Alamat Syarikat</label>
+              <input type="text" id="cfgVip2Address">
+            </div>
+          </div>
+
+          <div class="vip2-edit-table-wrap">
+            <table class="vip2-edit-table">
+              <thead>
+                <tr>
+                  <th style="width:70px;">OPTION</th>
+                  <th>CAPITAL (RM)</th>
+                  <th style="width:100px;">COMMISSION (%)</th>
+                  <th>PROFIT</th>
+                  <th>BONUS</th>
+                  <th>WITHDRAWAL (RM)</th>
+                  <th style="width:130px;">STATUS</th>
+                  <th style="width:75px;">AKSI</th>
+                </tr>
+              </thead>
+              <tbody id="vip2EditRowsBody"></tbody>
+            </table>
+          </div>
+
+          <div class="vip2-actions">
+            <button class="btn-blue" onclick="addVip2OptionRow()">+ Tambah Baris Option</button>
+            <button class="btn-purple" onclick="applyVip2Settings()">Simpan Semua Perubahan VIP2</button>
+            <button class="btn-gray" onclick="resetVip2Settings()">Reset Asal</button>
+            <span class="vip2-saved-msg" id="vip2SavedMsg"></span>
+          </div>
+        </div>
+
         <div class="vip2-poster">
           <div class="vip2-top">
             <div class="vip2-left-block">
-              <div class="vip2-heading">INSTRUCTION VIP2</div>
+              <div class="vip2-heading" id="viewVip2Title">INSTRUCTION VIP2</div>
               <div class="vip2-requested">
                 <span class="vip2-person-icon">&#128100;</span>
                 <div>
                   <div><strong>INSTRUCTION REQUESTED BY:</strong></div>
-                  <div>Siti Maryam</div>
+                  <div id="viewVip2RequestedBy">Siti Maryam</div>
                 </div>
               </div>
             </div>
 
-            <div class="vip2-logo">vivo</div>
+            <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+              <div class="vip2-logo" id="viewVip2Brand">vivo</div>
+              <button class="btn-purple" style="padding:5px 10px; font-size:11px;" onclick="toggleVip2Panel()">&#9881; Setting Table</button>
+            </div>
 
             <div class="vip2-id-box">
               <div class="vip2-id-label">Instruction ID:</div>
-              <div class="vip2-id-code">INS-245-168-A</div>
+              <div class="vip2-id-code" id="viewVip2Id">INS-245-168-A</div>
             </div>
           </div>
 
@@ -414,90 +564,41 @@
                   <th>STATUS</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td>A</td>
-                  <td>RM200</td>
-                  <td>30%</td>
-                  <td>RM60</td>
-                  <td>RM3</td>
-                  <td>RM263</td>
-                  <td class="vip2-avail">AVAILABLE</td>
-                </tr>
-                <tr>
-                  <td>B</td>
-                  <td>RM400</td>
-                  <td>30%</td>
-                  <td>RM120</td>
-                  <td>RM6</td>
-                  <td>RM526</td>
-                  <td class="vip2-avail">AVAILABLE</td>
-                </tr>
-                <tr>
-                  <td>C</td>
-                  <td>RM1,500</td>
-                  <td>40%</td>
-                  <td>RM600</td>
-                  <td>RM90</td>
-                  <td>RM2,190</td>
-                  <td class="vip2-avail">AVAILABLE</td>
-                </tr>
-                <tr>
-                  <td>D</td>
-                  <td>RM2,500</td>
-                  <td>40%</td>
-                  <td>RM1,000</td>
-                  <td>RM180</td>
-                  <td>RM3,680</td>
-                  <td class="vip2-avail">AVAILABLE</td>
-                </tr>
-                <tr>
-                  <td>E</td>
-                  <td>RM3,500</td>
-                  <td>40%</td>
-                  <td>RM1,400</td>
-                  <td>RM540</td>
-                  <td>RM5,440</td>
-                  <td class="vip2-avail">AVAILABLE</td>
-                </tr>
-              </tbody>
+              <tbody id="viewVip2TableBody"></tbody>
             </table>
           </div>
 
           <div class="vip2-meta-band">
             <div class="vip2-meta-cell">
               <div class="vip2-meta-title">INSTRUCTION STATUS</div>
-              <div class="vip2-meta-val">AVAILABLE</div>
-              <div class="vip2-stars">&#9733;&#9733;</div>
+              <div class="vip2-meta-val" id="viewVip2Status">AVAILABLE</div>
+              <div class="vip2-stars" id="viewVip2Stars">&#9733;&#9733;</div>
             </div>
             <div class="vip2-meta-cell">
               <div class="vip2-meta-icon">&#128100;</div>
               <div class="vip2-meta-title">ADMINISTRATION MENTOR</div>
-              <div class="vip2-meta-val">Siti Maryam</div>
+              <div class="vip2-meta-val" id="viewVip2AdminMentor">Siti Maryam</div>
             </div>
             <div class="vip2-meta-cell">
               <div class="vip2-meta-icon">&#128737;&#65039;</div>
               <div class="vip2-meta-title">MENTOR INSTRUCTOR</div>
-              <div class="vip2-meta-val">Mohd Faizul Fikri</div>
+              <div class="vip2-meta-val" id="viewVip2MentorInstructor">Mohd Faizul Fikri</div>
             </div>
             <div class="vip2-meta-cell">
               <div class="vip2-meta-icon">&#128203;</div>
               <div class="vip2-meta-title">SELLER INSTRUCTION ID</div>
-              <div class="vip2-meta-val">REQUESTED</div>
+              <div class="vip2-meta-val" id="viewVip2SellerId">REQUESTED</div>
             </div>
           </div>
 
           <div class="vip2-bottom-info">
             <div class="vip2-note">
               <span class="vip2-big-icon">&#9200;</span>
-              <span>NOTED: COMPLETE YOUR INSTRUCTION AS SOON, AS POSSIBLE BECAUSE YOUR INSTRUCTION HAS A TIME</span>
+              <span id="viewVip2Noted">NOTED: COMPLETE YOUR INSTRUCTION AS SOON, AS POSSIBLE BECAUSE YOUR INSTRUCTION HAS A TIME</span>
             </div>
             <div class="vip2-address">
               <span class="vip2-big-icon">&#128205;</span>
-              <div>
-                <div>NO. 7F-1, 7TH FLOOR, TOWER 4 @ PFCC, JALAN PUTERI 1/2, BANDAR PUTERI,</div>
-                <div>47100 PUCHONG, SELANGOR, MALAYSIA</div>
-              </div>
+              <div id="viewVip2Address">NO. 7F-1, 7TH FLOOR, TOWER 4 @ PFCC, JALAN PUTERI 1/2, BANDAR PUTERI, 47100 PUCHONG, SELANGOR, MALAYSIA</div>
             </div>
           </div>
 
@@ -542,6 +643,8 @@
 
   <script>
     const STORAGE_KEY = "ppkBonusSpecialV1";
+    const VIP2_STORAGE_KEY = "ppkVip2InstructionV1";
+
     const DEFAULT_DATA = {
       bannerTitle: "Status Bonus Special RM 1,157",
       rows: [
@@ -558,7 +661,30 @@
       ]
     };
 
+    const DEFAULT_VIP2 = {
+      title: "INSTRUCTION VIP2",
+      brand: "vivo",
+      instructionId: "INS-245-168-A",
+      requestedBy: "Siti Maryam",
+      status: "AVAILABLE",
+      stars: 2,
+      adminMentor: "Siti Maryam",
+      mentorInstructor: "Mohd Faizul Fikri",
+      sellerId: "REQUESTED",
+      noted: "NOTED: COMPLETE YOUR INSTRUCTION AS SOON, AS POSSIBLE BECAUSE YOUR INSTRUCTION HAS A TIME",
+      address: "NO. 7F-1, 7TH FLOOR, TOWER 4 @ PFCC, JALAN PUTERI 1/2, BANDAR PUTERI, 47100 PUCHONG, SELANGOR, MALAYSIA",
+      options: [
+        { option: "A", capital: "RM200", commission: "30%", profit: "RM60", bonus: "RM3", withdrawal: "RM263", status: "AVAILABLE" },
+        { option: "B", capital: "RM400", commission: "30%", profit: "RM120", bonus: "RM6", withdrawal: "RM526", status: "AVAILABLE" },
+        { option: "C", capital: "RM1,500", commission: "40%", profit: "RM600", bonus: "RM90", withdrawal: "RM2,190", status: "AVAILABLE" },
+        { option: "D", capital: "RM2,500", commission: "40%", profit: "RM1,000", bonus: "RM180", withdrawal: "RM3,680", status: "AVAILABLE" },
+        { option: "E", capital: "RM3,500", commission: "40%", profit: "RM1,400", bonus: "RM540", withdrawal: "RM5,440", status: "AVAILABLE" }
+      ]
+    };
+
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_DATA));
+    let vip2State = JSON.parse(localStorage.getItem(VIP2_STORAGE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_VIP2));
+    let vip2DraftOptions = JSON.parse(JSON.stringify(vip2State.options));
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -569,6 +695,13 @@
       if (st === "WITHDRAWAL") return "st-withdrawal";
       if (st === "KEEP") return "st-keep";
       return "st-process";
+    }
+
+    function vip2StatusClass(st) {
+      const upper = String(st || "").toUpperCase();
+      if (upper === "AVAILABLE" || upper === "COMPLETED") return "vip2-avail";
+      if (upper === "LOCKED") return "vip2-locked";
+      return "vip2-process";
     }
 
     function renderAll() {
@@ -603,6 +736,132 @@
           <button class="btn-red" onclick="deleteRow(${idx})">Padam</button>
         </div>
       `).join("");
+
+      renderVip2();
+    }
+
+    function renderVip2() {
+      document.getElementById("viewVip2Title").textContent = vip2State.title;
+      document.getElementById("viewVip2Brand").textContent = vip2State.brand;
+      document.getElementById("viewVip2Id").textContent = vip2State.instructionId;
+      document.getElementById("viewVip2RequestedBy").textContent = vip2State.requestedBy;
+      document.getElementById("viewVip2Status").textContent = vip2State.status;
+      const starCount = Math.max(1, Math.min(5, Number(vip2State.stars) || 2));
+      document.getElementById("viewVip2Stars").innerHTML = "&#9733;".repeat(starCount);
+      document.getElementById("viewVip2AdminMentor").textContent = vip2State.adminMentor;
+      document.getElementById("viewVip2MentorInstructor").textContent = vip2State.mentorInstructor;
+      document.getElementById("viewVip2SellerId").textContent = vip2State.sellerId;
+      document.getElementById("viewVip2Noted").textContent = vip2State.noted;
+      document.getElementById("viewVip2Address").textContent = vip2State.address;
+
+      document.getElementById("viewVip2TableBody").innerHTML = vip2State.options.map(item => `
+        <tr>
+          <td>${item.option}</td>
+          <td>${item.capital}</td>
+          <td>${item.commission}</td>
+          <td>${item.profit}</td>
+          <td>${item.bonus}</td>
+          <td>${item.withdrawal}</td>
+          <td class="${vip2StatusClass(item.status)}">${item.status}</td>
+        </tr>
+      `).join("");
+    }
+
+    function populateVip2Form() {
+      document.getElementById("cfgVip2Title").value = vip2State.title;
+      document.getElementById("cfgVip2Brand").value = vip2State.brand;
+      document.getElementById("cfgVip2Id").value = vip2State.instructionId;
+      document.getElementById("cfgVip2RequestedBy").value = vip2State.requestedBy;
+      document.getElementById("cfgVip2Status").value = vip2State.status;
+      document.getElementById("cfgVip2Stars").value = String(vip2State.stars || 2);
+      document.getElementById("cfgVip2AdminMentor").value = vip2State.adminMentor;
+      document.getElementById("cfgVip2MentorInstructor").value = vip2State.mentorInstructor;
+      document.getElementById("cfgVip2SellerId").value = vip2State.sellerId;
+      document.getElementById("cfgVip2Noted").value = vip2State.noted;
+      document.getElementById("cfgVip2Address").value = vip2State.address;
+      vip2DraftOptions = JSON.parse(JSON.stringify(vip2State.options));
+      renderVip2EditRows();
+    }
+
+    function renderVip2EditRows() {
+      document.getElementById("vip2EditRowsBody").innerHTML = vip2DraftOptions.map((item, idx) => `
+        <tr>
+          <td><input type="text" value="${item.option}" onchange="updateDraftField(${idx}, 'option', this.value)"></td>
+          <td><input type="text" value="${item.capital}" onchange="updateDraftField(${idx}, 'capital', this.value)"></td>
+          <td><input type="text" value="${item.commission}" onchange="updateDraftField(${idx}, 'commission', this.value)"></td>
+          <td><input type="text" value="${item.profit}" onchange="updateDraftField(${idx}, 'profit', this.value)"></td>
+          <td><input type="text" value="${item.bonus}" onchange="updateDraftField(${idx}, 'bonus', this.value)"></td>
+          <td><input type="text" value="${item.withdrawal}" onchange="updateDraftField(${idx}, 'withdrawal', this.value)"></td>
+          <td>
+            <select onchange="updateDraftField(${idx}, 'status', this.value)">
+              <option value="AVAILABLE" ${item.status === "AVAILABLE" ? "selected" : ""}>AVAILABLE</option>
+              <option value="PROCESS" ${item.status === "PROCESS" ? "selected" : ""}>PROCESS</option>
+              <option value="LOCKED" ${item.status === "LOCKED" ? "selected" : ""}>LOCKED</option>
+              <option value="COMPLETED" ${item.status === "COMPLETED" ? "selected" : ""}>COMPLETED</option>
+            </select>
+          </td>
+          <td><button class="btn-red" onclick="removeDraftRow(${idx})">Hapus</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function updateDraftField(idx, field, val) {
+      vip2DraftOptions[idx][field] = val;
+    }
+
+    function addVip2OptionRow() {
+      const nextLetter = String.fromCharCode(65 + vip2DraftOptions.length);
+      vip2DraftOptions.push({
+        option: nextLetter,
+        capital: "RM0",
+        commission: "0%",
+        profit: "RM0",
+        bonus: "RM0",
+        withdrawal: "RM0",
+        status: "AVAILABLE"
+      });
+      renderVip2EditRows();
+    }
+
+    function removeDraftRow(idx) {
+      vip2DraftOptions.splice(idx, 1);
+      renderVip2EditRows();
+    }
+
+    function toggleVip2Panel() {
+      const panel = document.getElementById("vip2SettingsPanel");
+      const show = panel.style.display === "none";
+      panel.style.display = show ? "block" : "none";
+      document.getElementById("vip2SavedMsg").textContent = "";
+      if (show) populateVip2Form();
+    }
+
+    function applyVip2Settings() {
+      vip2State = {
+        title: document.getElementById("cfgVip2Title").value.trim() || "INSTRUCTION VIP2",
+        brand: document.getElementById("cfgVip2Brand").value.trim() || "vivo",
+        instructionId: document.getElementById("cfgVip2Id").value.trim() || "INS-245-168-A",
+        requestedBy: document.getElementById("cfgVip2RequestedBy").value.trim() || "Siti Maryam",
+        status: document.getElementById("cfgVip2Status").value.trim() || "AVAILABLE",
+        stars: Number(document.getElementById("cfgVip2Stars").value) || 2,
+        adminMentor: document.getElementById("cfgVip2AdminMentor").value.trim() || "Siti Maryam",
+        mentorInstructor: document.getElementById("cfgVip2MentorInstructor").value.trim() || "Mohd Faizul Fikri",
+        sellerId: document.getElementById("cfgVip2SellerId").value.trim() || "REQUESTED",
+        noted: document.getElementById("cfgVip2Noted").value.trim() || DEFAULT_VIP2.noted,
+        address: document.getElementById("cfgVip2Address").value.trim() || DEFAULT_VIP2.address,
+        options: JSON.parse(JSON.stringify(vip2DraftOptions))
+      };
+      localStorage.setItem(VIP2_STORAGE_KEY, JSON.stringify(vip2State));
+      renderVip2();
+      document.getElementById("vip2SavedMsg").textContent = "Perubahan tersimpan!";
+    }
+
+    function resetVip2Settings() {
+      vip2State = JSON.parse(JSON.stringify(DEFAULT_VIP2));
+      localStorage.setItem(VIP2_STORAGE_KEY, JSON.stringify(vip2State));
+      populateVip2Form();
+      renderVip2();
+      document.getElementById("vip2SavedMsg").textContent = "Direset ke setelan awal.";
     }
 
     function changeRowStatus(idx, val) {
