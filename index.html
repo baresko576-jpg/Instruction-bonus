@@ -196,6 +196,16 @@
       flex-wrap: wrap;
       margin-bottom: 12px;
     }
+    .vip2-formula-hint {
+      font-size: 11.5px;
+      color: #6d28d9;
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      padding: 7px 10px;
+      border-radius: 5px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
     .vip2-settings-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -234,6 +244,7 @@
       border-radius: 4px;
       font-size: 12px;
     }
+    .vip2-auto-field { background: #f8fafc; font-weight: 700; color: #0f294a; }
     .vip2-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .vip2-saved-msg { font-size: 12px; font-weight: 700; color: #15803d; }
 
@@ -447,6 +458,9 @@
             <h3 style="color:#6d28d9; font-size:15px;">Setting Lengkap Instruction VIP2 &amp; Tabel</h3>
             <button class="btn-gray" onclick="toggleVip2Panel()">Tutup Setting</button>
           </div>
+          <div class="vip2-formula-hint">
+            Kira Automatik Aktif: <strong>PROFIT = CAPITAL &times; COMMISSION (%)</strong> &nbsp;|&nbsp; <strong>WITHDRAWAL = CAPITAL + PROFIT + BONUS</strong>
+          </div>
 
           <div class="vip2-settings-grid">
             <div class="vip2-field">
@@ -505,12 +519,12 @@
             <table class="vip2-edit-table">
               <thead>
                 <tr>
-                  <th style="width:70px;">OPTION</th>
+                  <th style="width:65px;">OPTION</th>
                   <th>CAPITAL (RM)</th>
-                  <th style="width:100px;">COMMISSION (%)</th>
-                  <th>PROFIT</th>
-                  <th>BONUS</th>
-                  <th>WITHDRAWAL (RM)</th>
+                  <th style="width:105px;">COMMISSION (%)</th>
+                  <th>PROFIT (Auto)</th>
+                  <th>BONUS (RM)</th>
+                  <th>WITHDRAWAL (Auto)</th>
                   <th style="width:130px;">STATUS</th>
                   <th style="width:75px;">AKSI</th>
                 </tr>
@@ -686,6 +700,55 @@
     let vip2State = JSON.parse(localStorage.getItem(VIP2_STORAGE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_VIP2));
     let vip2DraftOptions = JSON.parse(JSON.stringify(vip2State.options));
 
+    function parseNum(str) {
+      const cleaned = String(str || "").replace(/[^0-9.-]/g, "");
+      const num = parseFloat(cleaned);
+      return Number.isFinite(num) ? num : 0;
+    }
+
+    function formatRM(val) {
+      const rounded = Math.round(val * 100) / 100;
+      const parts = rounded.toString().split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      return "RM" + parts.join(".");
+    }
+
+    function formatPercent(val) {
+      const rounded = Math.round(val * 100) / 100;
+      return rounded + "%";
+    }
+
+    function recalculateRow(idx) {
+      const row = vip2DraftOptions[idx];
+      const cap = parseNum(row.capital);
+      const comm = parseNum(row.commission);
+      const bon = parseNum(row.bonus);
+      const prof = (cap * comm) / 100;
+      const wd = cap + prof + bon;
+
+      row.profit = formatRM(prof);
+      row.withdrawal = formatRM(wd);
+
+      const profEl = document.getElementById(`draft-profit-${idx}`);
+      const wdEl = document.getElementById(`draft-withdrawal-${idx}`);
+      if (profEl) profEl.value = row.profit;
+      if (wdEl) wdEl.value = row.withdrawal;
+    }
+
+    function onAutoInput(idx, field, val) {
+      vip2DraftOptions[idx][field] = val;
+      recalculateRow(idx);
+    }
+
+    function onAutoBlur(idx, field) {
+      const num = parseNum(vip2DraftOptions[idx][field]);
+      const formatted = field === "commission" ? formatPercent(num) : formatRM(num);
+      vip2DraftOptions[idx][field] = formatted;
+      const inputEl = document.getElementById(`draft-${field}-${idx}`);
+      if (inputEl) inputEl.value = formatted;
+      recalculateRow(idx);
+    }
+
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       renderAll();
@@ -786,12 +849,12 @@
     function renderVip2EditRows() {
       document.getElementById("vip2EditRowsBody").innerHTML = vip2DraftOptions.map((item, idx) => `
         <tr>
-          <td><input type="text" value="${item.option}" onchange="updateDraftField(${idx}, 'option', this.value)"></td>
-          <td><input type="text" value="${item.capital}" onchange="updateDraftField(${idx}, 'capital', this.value)"></td>
-          <td><input type="text" value="${item.commission}" onchange="updateDraftField(${idx}, 'commission', this.value)"></td>
-          <td><input type="text" value="${item.profit}" onchange="updateDraftField(${idx}, 'profit', this.value)"></td>
-          <td><input type="text" value="${item.bonus}" onchange="updateDraftField(${idx}, 'bonus', this.value)"></td>
-          <td><input type="text" value="${item.withdrawal}" onchange="updateDraftField(${idx}, 'withdrawal', this.value)"></td>
+          <td><input type="text" value="${item.option}" oninput="updateDraftField(${idx}, 'option', this.value)"></td>
+          <td><input type="text" id="draft-capital-${idx}" value="${item.capital}" oninput="onAutoInput(${idx}, 'capital', this.value)" onblur="onAutoBlur(${idx}, 'capital')"></td>
+          <td><input type="text" id="draft-commission-${idx}" value="${item.commission}" oninput="onAutoInput(${idx}, 'commission', this.value)" onblur="onAutoBlur(${idx}, 'commission')"></td>
+          <td><input type="text" id="draft-profit-${idx}" class="vip2-auto-field" value="${item.profit}" oninput="updateDraftField(${idx}, 'profit', this.value)"></td>
+          <td><input type="text" id="draft-bonus-${idx}" value="${item.bonus}" oninput="onAutoInput(${idx}, 'bonus', this.value)" onblur="onAutoBlur(${idx}, 'bonus')"></td>
+          <td><input type="text" id="draft-withdrawal-${idx}" class="vip2-auto-field" value="${item.withdrawal}" oninput="updateDraftField(${idx}, 'withdrawal', this.value)"></td>
           <td>
             <select onchange="updateDraftField(${idx}, 'status', this.value)">
               <option value="AVAILABLE" ${item.status === "AVAILABLE" ? "selected" : ""}>AVAILABLE</option>
