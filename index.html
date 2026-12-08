@@ -6,12 +6,24 @@
   <title>INSTRUCTIONS CENTER - Status Bonus</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { background: #eef2f7; color: #1e293b; min-height: 100vh; display: flex; flex-direction: column; }
 
+    body {
+      background:
+        radial-gradient(circle at 85% 12%, rgba(217, 70, 239, 0.24), transparent 36%),
+        radial-gradient(circle at 18% 88%, rgba(168, 85, 247, 0.22), transparent 42%),
+        linear-gradient(135deg, #f3e8ff 0%, #fae8ff 48%, #ede9fe 100%);
+      color: #1e1b4b;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TOPBAR */
     .topbar {
       height: 64px;
-      background: #ffffff;
-      border-bottom: 1px solid #cbd5e1;
+      background: linear-gradient(90deg, rgba(245, 230, 255, 0.94) 0%, rgba(252, 231, 243, 0.92) 55%, rgba(243, 232, 255, 0.95) 100%);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(168, 85, 247, 0.22);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -22,73 +34,97 @@
       right: 0;
       z-index: 40;
     }
-    .brand-left { display: flex; align-items: center; gap: 12px; }
+    .brand-left { display: flex; align-items: center; gap: 14px; }
     .brand-emblem {
-      width: 40px; height: 40px; border-radius: 8px;
-      background: linear-gradient(135deg, #0f3d73, #1d63b8);
-      color: #fbbf24; display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 15px; border: 1px solid #e2e8f0;
+      width: 38px; height: 38px; border-radius: 8px;
+      background: rgba(126, 34, 206, 0.1);
+      color: #581c87; display: flex; align-items: center; justify-content: center;
+      font-size: 20px; border: 1px solid rgba(126, 34, 206, 0.18);
     }
-    .brand-title { font-size: 16px; font-weight: 800; color: #0f294a; line-height: 1.2; letter-spacing: 0.3px; }
-    .brand-sub { font-size: 11px; color: #475569; font-weight: 600; }
-    .topbar-right { display: flex; align-items: center; gap: 16px; color: #334155; font-size: 13px; font-weight: 600; }
+    .brand-divider { width: 1px; height: 30px; background: rgba(107, 33, 168, 0.25); }
+    .brand-title { font-size: 16.5px; font-weight: 900; color: #2e1065; line-height: 1.15; letter-spacing: 0.3px; }
+    .brand-sub { font-size: 11px; color: #581c87; font-weight: 600; margin-top: 2px; }
+
+    .topbar-right { display: flex; align-items: center; gap: 14px; color: #2e1065; font-size: 13.5px; font-weight: 700; }
+    .top-sep { width: 1px; height: 22px; background: rgba(107, 33, 168, 0.22); }
     .admin-badge {
-      display: flex; align-items: center; gap: 8px; padding: 6px 10px;
-      border-radius: 6px; background: #f8fafc; border: 1px solid #e2e8f0;
+      display: flex; align-items: center; gap: 8px; padding: 6px 12px;
+      border-radius: 8px; background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(168, 85, 247, 0.22); cursor: pointer;
     }
 
+    /* SHELL & FIXED SIDEBAR */
     .shell { display: flex; flex: 1; padding-top: 64px; min-height: 100vh; }
     .sidebar {
-      width: 215px;
-      background: linear-gradient(180deg, #0b223d 0%, #102e52 100%);
-      color: #e2e8f0;
+      width: 220px;
+      background: linear-gradient(180deg, #4a1463 0%, #3b0e52 52%, #2c093e 100%);
+      color: #f3e8ff;
       flex-shrink: 0;
-      padding-top: 8px;
+      padding: 12px 10px;
       position: fixed;
       top: 64px;
       left: 0;
       bottom: 0;
       overflow-y: auto;
       z-index: 30;
+      box-shadow: 4px 0 18px rgba(44, 9, 62, 0.22);
     }
     .menu-item {
-      padding: 12px 18px;
+      padding: 11px 14px;
       font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      margin-bottom: 3px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       cursor: pointer;
-      border-left: 3px solid transparent;
       transition: 0.15s;
+      color: #f5d0fe;
     }
-    .menu-item:hover { background: rgba(255, 255, 255, 0.07); }
+    .menu-item-left { display: flex; align-items: center; gap: 10px; }
+    .menu-item:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
     .menu-item.active-parent {
-      background: #174375;
-      border-left-color: #38bdf8;
-      font-weight: 700;
+      background: linear-gradient(90deg, #a21caf 0%, #c026d3 100%);
       color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(192, 38, 211, 0.35);
     }
-    .sub-menu { background: #091b30; padding: 4px 0 8px 0; }
+    .sub-menu { padding: 3px 0 6px 6px; }
     .sub-item {
-      padding: 9px 18px 9px 38px;
+      padding: 8px 14px 8px 26px;
       font-size: 12.5px;
-      color: #cbd5e1;
+      color: #e9d5ff;
       cursor: pointer;
-      display: block;
+      border-radius: 7px;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
       transition: 0.15s;
     }
-    .sub-item:hover { color: #ffffff; background: rgba(255, 255, 255, 0.05); }
-    .sub-item.active { color: #ffffff; font-weight: 700; background: #1e5696; }
+    .sub-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: currentColor; display: inline-block; flex-shrink: 0;
+    }
+    .sub-item:hover { color: #ffffff; background: rgba(255, 255, 255, 0.07); }
+    .sub-item.active {
+      color: #ffffff;
+      font-weight: 700;
+      background: linear-gradient(90deg, #b026c7 0%, #c837db 100%);
+      box-shadow: 0 2px 8px rgba(176, 38, 199, 0.35);
+    }
 
-    .content-wrap { flex: 1; margin-left: 215px; padding: 18px 22px; min-width: 0; }
+    /* MAIN CONTENT */
+    .content-wrap { flex: 1; margin-left: 220px; padding: 18px 24px 28px; min-width: 0; }
     .page-view { display: none; }
     .page-view.active { display: block; }
 
-    /* Status Bonus & Keep & Lock Table Styles */
+    /* STATUS BONUS & KEEP & LOCK TABLE STYLES */
     .banner-header {
-      background: linear-gradient(90deg, #0e3a6d 0%, #1a5ca8 55%, #2473cc 100%);
+      background: linear-gradient(90deg, #581c87 0%, #86198f 55%, #a21caf 100%);
       color: #ffffff;
-      border-radius: 6px 6px 0 0;
+      border-radius: 10px 10px 0 0;
       padding: 14px 20px;
       display: flex;
       align-items: center;
@@ -96,19 +132,19 @@
       gap: 14px;
     }
     .banner-header.amber-theme {
-      background: linear-gradient(90deg, #78350f 0%, #b45309 55%, #d97706 100%);
+      background: linear-gradient(90deg, #6b21a8 0%, #9d174d 55%, #be185d 100%);
     }
     .banner-left { display: flex; align-items: center; gap: 14px; }
     .banner-icon {
-      width: 44px; height: 44px; border-radius: 8px;
-      background: rgba(255, 255, 255, 0.14);
+      width: 44px; height: 44px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.16);
       display: flex; align-items: center; justify-content: center;
       font-size: 20px; font-weight: 800;
     }
     .banner-title { font-size: 20px; font-weight: 800; letter-spacing: 0.2px; }
     .guarantee-seal {
-      background: #0b2c52;
-      border: 2px solid #93c5fd;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
       color: #ffffff;
       border-radius: 8px;
       padding: 6px 12px;
@@ -120,47 +156,47 @@
     .guarantee-seal span { font-size: 9px; letter-spacing: 1px; font-weight: 700; }
 
     .table-card {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(168, 85, 247, 0.25);
       border-top: none;
-      border-radius: 0 0 6px 6px;
+      border-radius: 0 0 10px 10px;
       overflow-x: auto;
-      box-shadow: 0 4px 14px rgba(15, 41, 74, 0.08);
+      box-shadow: 0 8px 24px rgba(88, 28, 135, 0.1);
     }
     table.bonus-table { width: 100%; border-collapse: collapse; font-size: 13px; }
     table.bonus-table thead th {
-      background: linear-gradient(180deg, #1b589e 0%, #124078 100%);
+      background: linear-gradient(180deg, #86198f 0%, #6b21a8 100%);
       color: #ffffff;
       padding: 11px 14px;
       font-size: 11.5px;
       letter-spacing: 0.6px;
       font-weight: 700;
       text-align: center;
-      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      border-right: 1px solid rgba(255, 255, 255, 0.16);
     }
     table.bonus-table.amber-table thead th {
-      background: linear-gradient(180deg, #b45309 0%, #92400e 100%);
+      background: linear-gradient(180deg, #9d174d 0%, #831843 100%);
     }
     table.bonus-table thead th:nth-child(2) { text-align: left; }
     table.bonus-table tbody td {
       padding: 10px 14px;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid #f3e8ff;
       vertical-align: middle;
     }
-    table.bonus-table tbody tr:nth-child(odd) { background: #f8fbff; }
+    table.bonus-table tbody tr:nth-child(odd) { background: rgba(250, 245, 255, 0.85); }
     table.bonus-table tbody tr:nth-child(even) { background: #ffffff; }
     table.bonus-table tbody tr.highlight-row {
       background: #fff1f2 !important;
       outline: 1px solid #fda4af;
     }
-    .col-no { text-align: center; width: 65px; color: #475569; font-weight: 600; }
-    .col-nama { text-align: left; font-weight: 600; color: #1e293b; }
-    .col-id { text-align: center; width: 130px; font-weight: 700; color: #0f172a; }
-    .col-amount { text-align: center; width: 140px; font-weight: 700; color: #0f172a; }
+    .col-no { text-align: center; width: 65px; color: #581c87; font-weight: 700; }
+    .col-nama { text-align: left; font-weight: 600; color: #1e1b4b; }
+    .col-id { text-align: center; width: 130px; font-weight: 700; color: #1e1b4b; }
+    .col-amount { text-align: center; width: 140px; font-weight: 700; color: #1e1b4b; }
     .col-status { text-align: center; width: 175px; }
 
     .status-select {
-      border-radius: 5px;
+      border-radius: 6px;
       padding: 5px 10px;
       font-size: 11px;
       font-weight: 800;
@@ -172,144 +208,266 @@
     .st-withdrawal { background: #dcfce7; color: #15803d; border: 1px solid #4ade80; }
     .st-keep { background: #fef3c7; color: #b45309; border: 1px solid #fbbf24; }
     .st-lock { background: #fee2e2; color: #dc2626; border: 1px solid #f87171; }
-    .st-process { background: #dbeafe; color: #1d4ed8; border: 1px solid #60a5fa; }
+    .st-process { background: #f3e8ff; color: #7e22ce; border: 1px solid #c084fc; }
 
-    .editor-box {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
+    /* EDITOR & SETTINGS PANELS */
+    .editor-box, .vip-settings-panel {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      border-radius: 10px;
       padding: 18px;
-      box-shadow: 0 2px 8px rgba(15, 41, 74, 0.06);
+      box-shadow: 0 6px 20px rgba(88, 28, 135, 0.08);
       margin-bottom: 16px;
     }
     .editor-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
     .editor-row input, .editor-row select {
-      padding: 8px 10px; border: 1px solid #94a3b8; border-radius: 5px; font-size: 13px;
+      padding: 8px 10px; border: 1px solid #c4b5fd; border-radius: 6px; font-size: 13px; background: #ffffff;
     }
-    .btn-blue { background: #15539c; color: #ffffff; border: none; padding: 8px 14px; border-radius: 5px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
-    .btn-purple { background: #7e22ce; color: #ffffff; border: none; padding: 8px 14px; border-radius: 5px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
-    .btn-amber { background: #b45309; color: #ffffff; border: none; padding: 8px 14px; border-radius: 5px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
-    .btn-gray { background: #475569; color: #ffffff; border: none; padding: 8px 14px; border-radius: 5px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
-    .btn-red { background: #dc2626; color: #ffffff; border: none; padding: 5px 10px; border-radius: 4px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .btn-blue { background: #7e22ce; color: #ffffff; border: none; padding: 8px 14px; border-radius: 6px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .btn-purple { background: linear-gradient(90deg, #86198f 0%, #a21caf 100%); color: #ffffff; border: none; padding: 8px 14px; border-radius: 6px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .btn-amber { background: #9d174d; color: #ffffff; border: none; padding: 8px 14px; border-radius: 6px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .btn-gray { background: #6b7280; color: #ffffff; border: none; padding: 8px 14px; border-radius: 6px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .btn-red { background: #dc2626; color: #ffffff; border: none; padding: 5px 10px; border-radius: 5px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
 
-    /* Panel Setting VIP2 & VIP3 */
-    .vip-settings-panel {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 8px rgba(15, 41, 74, 0.06);
-    }
     .vip-settings-header {
       display: flex; align-items: center; justify-content: space-between;
       gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
     }
     .vip-formula-hint {
-      font-size: 11.5px; color: #6d28d9; background: #f5f3ff;
-      border: 1px solid #ddd6fe; padding: 7px 10px; border-radius: 5px;
+      font-size: 11.5px; color: #6b21a8; background: #fae8ff;
+      border: 1px solid #e879f9; padding: 7px 12px; border-radius: 6px;
       margin-bottom: 12px; font-weight: 600;
     }
     .vip-settings-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 10px; margin-bottom: 14px;
     }
-    .vip-field label { display: block; font-size: 11px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+    .vip-field label { display: block; font-size: 11px; font-weight: 700; color: #3b0764; margin-bottom: 4px; }
     .vip-field input, .vip-field select {
-      width: 100%; padding: 7px 9px; border: 1px solid #94a3b8; border-radius: 5px; font-size: 12.5px;
+      width: 100%; padding: 7px 9px; border: 1px solid #c4b5fd; border-radius: 6px; font-size: 12.5px; background: #ffffff;
     }
     .vip-edit-table-wrap { width: 100%; overflow-x: auto; margin-bottom: 12px; }
-    .vip-edit-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .vip-edit-table { width: 100%; border-collapse: collapse; font-size: 12px; background: #ffffff; }
     .vip-edit-table th {
-      background: #f1f5f9; color: #0f294a; padding: 8px;
-      border: 1px solid #cbd5e1; font-size: 11px; text-align: center;
+      background: #f3e8ff; color: #3b0764; padding: 8px;
+      border: 1px solid #d8b4fe; font-size: 11px; text-align: center;
     }
-    .vip-edit-table td { padding: 6px; border: 1px solid #cbd5e1; text-align: center; }
+    .vip-edit-table td { padding: 6px; border: 1px solid #e9d5ff; text-align: center; }
     .vip-edit-table input, .vip-edit-table select {
-      width: 100%; padding: 5px 6px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 12px;
+      width: 100%; padding: 5px 6px; border: 1px solid #d8b4fe; border-radius: 4px; font-size: 12px;
     }
-    .vip-auto-field { background: #f8fafc; font-weight: 700; color: #0f294a; }
+    .vip-auto-field { background: #faf5ff; font-weight: 700; color: #3b0764; }
     .vip-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .vip-saved-msg { font-size: 12px; font-weight: 700; color: #15803d; }
 
-    /* Poster INSTRUCTION VIP2 & VIP3 (Warna Disamakan) */
+    /* POSTER INSTRUCTION VIP2 & VIP3 (GAYA REFERENSI UNGU-MAGENTA) */
     .vip-poster {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 6px 18px rgba(15, 41, 74, 0.1);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 14px;
+      padding: 20px 22px 16px;
+      box-shadow: 0 12px 32px rgba(88, 28, 135, 0.12);
     }
     .vip-top {
-      padding: 20px 26px 16px;
-      display: flex; align-items: flex-start; justify-content: space-between;
-      gap: 16px; flex-wrap: wrap; background: #ffffff;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1.15fr;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
     }
     .vip-left-block { display: flex; flex-direction: column; gap: 10px; }
-    .vip-heading { font-size: 28px; font-weight: 900; color: #6d28d9; letter-spacing: 0.4px; line-height: 1.1; }
-    .vip-requested { display: flex; align-items: center; gap: 10px; font-size: 12px; color: #0f172a; line-height: 1.35; }
-    .vip-person-icon { font-size: 24px; color: #111827; line-height: 1; }
-    .vip-logo { font-size: 56px; font-weight: 800; color: #2563eb; letter-spacing: -2px; line-height: 0.9; align-self: center; user-select: none; }
-    .vip-id-box { text-align: right; line-height: 1.35; }
-    .vip-id-label { font-size: 18px; font-weight: 800; color: #0f172a; }
-    .vip-id-code { font-size: 12px; font-weight: 700; color: #1e293b; margin-top: 2px; }
-    .vip-table-wrap { width: 100%; overflow-x: auto; }
+    .vip-heading {
+      font-size: 27px;
+      font-weight: 900;
+      color: #581c87;
+      letter-spacing: 0.4px;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+    .vip-requested { display: flex; align-items: center; gap: 11px; font-size: 12px; color: #1e1b4b; line-height: 1.35; }
+    .vip-avatar-circle {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: #86198f; color: #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 19px; flex-shrink: 0;
+    }
+    .vip-center-brand { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+    .vip-logo {
+      font-size: 46px; font-weight: 900; color: #8b1fa9;
+      letter-spacing: -1.5px; line-height: 0.95; user-select: none;
+      text-transform: lowercase;
+    }
+    .vip-setting-pill {
+      background: linear-gradient(90deg, #9d174d 0%, #a21caf 100%);
+      color: #ffffff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 3px 10px rgba(162, 28, 175, 0.28);
+    }
+    .vip-setting-pill:hover { filter: brightness(1.06); }
+
+    .vip-id-card {
+      justify-self: end;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 210px;
+    }
+    .vip-id-icon-box {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: rgba(162, 28, 175, 0.14);
+      color: #86198f; display: flex; align-items: center; justify-content: center;
+      font-size: 17px; flex-shrink: 0;
+    }
+    .vip-id-label { font-size: 14px; font-weight: 800; color: #1e1b4b; line-height: 1.2; }
+    .vip-id-code { font-size: 11.5px; font-weight: 700; color: #3b0764; margin-top: 2px; }
+
+    /* TABLE IN POSTER */
+    .vip-table-wrap { width: 100%; overflow-x: auto; border-radius: 8px; overflow: hidden; }
     .vip-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     .vip-table thead th {
-      background: #8e24aa; color: #ffffff; padding: 10px 10px;
-      font-size: 11px; font-weight: 800; letter-spacing: 0.5px;
-      text-align: center; border: 1px solid #a855f7;
+      background: linear-gradient(90deg, #6b21a8 0%, #86198f 50%, #9d174d 100%);
+      color: #ffffff;
+      padding: 10px 8px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-align: center;
+      border-right: 1px solid rgba(255, 255, 255, 0.18);
     }
-    .vip-table tbody td {
-      padding: 10px 10px; text-align: center; border: 1px solid #cbd5e1;
-      font-weight: 700; color: #0f172a; background: #ffffff;
-    }
-    .vip-table tbody td:first-child { font-weight: 800; }
-    .vip-avail { color: #16a34a !important; font-weight: 800 !important; }
-    .vip-unavailable { color: #dc2626 !important; font-weight: 800 !important; }
-    .vip-process { color: #1d4ed8 !important; font-weight: 800 !important; }
-
-    .vip-meta-band {
-      background: #8e24aa; color: #ffffff;
-      display: grid; grid-template-columns: repeat(4, minmax(160px, 1fr));
-      border-top: 1px solid #a855f7;
-    }
-    .vip-meta-cell {
-      padding: 12px 10px; text-align: center;
-      border-right: 1px solid rgba(255, 255, 255, 0.25);
+    .vip-table thead th:last-child { border-right: none; }
+    .vip-th-inner {
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
     }
-    .vip-meta-cell:last-child { border-right: none; }
-    .vip-meta-title { font-size: 10.5px; font-weight: 800; letter-spacing: 0.4px; }
-    .vip-meta-val { font-size: 11.5px; font-weight: 700; }
-    .vip-stars { color: #facc15; font-size: 14px; letter-spacing: 2px; line-height: 1; }
-    .vip-meta-icon { font-size: 20px; line-height: 1.1; }
+    .vip-th-ico { font-size: 14px; line-height: 1; opacity: 0.95; }
 
+    .vip-table tbody td {
+      padding: 10px 10px;
+      text-align: center;
+      border-bottom: 1px solid rgba(192, 132, 252, 0.25);
+      border-right: 1px solid rgba(192, 132, 252, 0.18);
+      font-weight: 700;
+      color: #1e1b4b;
+      background: rgba(255, 255, 255, 0.88);
+    }
+    .vip-table tbody tr:nth-child(even) td { background: rgba(250, 245, 255, 0.82); }
+    .vip-table tbody td:last-child { border-right: none; }
+    .vip-table tbody td:first-child { font-weight: 800; color: #3b0764; }
+
+    .vip-badge-avail {
+      display: inline-block;
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+      border-radius: 5px;
+      padding: 3px 9px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+    .vip-badge-unavailable {
+      display: inline-block;
+      background: #fee2e2;
+      color: #dc2626;
+      border: 1px solid #fca5a5;
+      border-radius: 5px;
+      padding: 3px 9px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+    .vip-badge-process {
+      display: inline-block;
+      background: #f3e8ff;
+      color: #7e22ce;
+      border: 1px solid #d8b4fe;
+      border-radius: 5px;
+      padding: 3px 9px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    /* 4-CARD META BAND */
+    .vip-meta-band {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .vip-meta-cell {
+      background: linear-gradient(135deg, #6b21a8 0%, #86198f 60%, #9d174d 100%);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 11px 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      box-shadow: 0 4px 12px rgba(107, 33, 168, 0.22);
+    }
+    .vip-meta-title { font-size: 10px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; }
+    .vip-meta-val { font-size: 12px; font-weight: 800; color: #fdf4ff; }
+    .vip-stars { color: #facc15; font-size: 13px; letter-spacing: 2px; line-height: 1.1; }
+    .vip-meta-icon { font-size: 18px; line-height: 1.1; }
+
+    /* BOTTOM NOTED & ADDRESS BARS */
     .vip-bottom-info {
-      background: #ffffff; padding: 14px 20px;
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 20px; flex-wrap: wrap; border-top: 1px solid #e2e8f0;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
-    .vip-note {
-      display: flex; align-items: center; gap: 12px; max-width: 440px;
-      font-size: 11px; font-weight: 800; color: #0f172a; line-height: 1.4;
+    .vip-note-bar, .vip-address-bar {
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(168, 85, 247, 0.2);
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #1e1b4b;
+      line-height: 1.35;
     }
-    .vip-address {
-      display: flex; align-items: center; gap: 10px;
-      font-size: 11px; font-weight: 800; color: #0f172a; line-height: 1.4; text-align: center;
-    }
-    .vip-big-icon { font-size: 26px; line-height: 1; flex-shrink: 0; }
+    .vip-bar-ico { font-size: 20px; color: #86198f; flex-shrink: 0; }
+
     .vip-footer {
-      background: #8e24aa; color: #ffffff; text-align: center;
-      padding: 10px 14px; font-size: 12px; font-weight: 600;
+      margin-top: 12px;
+      background: linear-gradient(90deg, #581c87 0%, #7e22ce 50%, #9d174d 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
     }
 
+    @media (max-width: 900px) {
+      .vip-top { grid-template-columns: 1fr; }
+      .vip-id-card { justify-self: start; width: 100%; }
+      .vip-meta-band { grid-template-columns: repeat(2, minmax(140px, 1fr)); }
+    }
     @media (max-width: 780px) {
       .sidebar { position: static; width: 100%; height: auto; }
-      .content-wrap { margin-left: 0; }
+      .content-wrap { margin-left: 0; padding: 14px; }
       .shell { flex-direction: column; }
-      .vip-meta-band { grid-template-columns: repeat(2, minmax(140px, 1fr)); }
-      .vip-logo { font-size: 42px; }
+      .vip-logo { font-size: 38px; }
       .vip-heading { font-size: 22px; }
     }
   </style>
@@ -317,58 +475,84 @@
 <body>
   <header class="topbar">
     <div class="brand-left">
-      <div class="brand-emblem">IC</div>
+      <div class="brand-emblem">&#127963;</div>
+      <div class="brand-divider"></div>
       <div>
         <div class="brand-title">INSTRUCTIONS CENTER</div>
         <div class="brand-sub">Integriti &bull; Amanah &bull; Profesional</div>
       </div>
     </div>
     <div class="topbar-right">
-      <span title="Notifikasi">&#128276;</span>
+      <span title="Notifikasi" style="cursor:pointer;">&#128276;</span>
+      <div class="top-sep"></div>
       <div class="admin-badge">
         <span>&#128100;</span>
         <span id="topAdminName">admin</span>
-        <span>&#9662;</span>
+        <span>&#8964;</span>
       </div>
     </div>
   </header>
 
   <div class="shell">
     <aside class="sidebar">
-      <div class="menu-item" onclick="openTab('ringkasan')"><span>&#127968; Laman Utama</span></div>
+      <div class="menu-item" onclick="openTab('ringkasan')">
+        <span class="menu-item-left"><span>&#127968;</span><span>Laman Utama</span></span>
+      </div>
 
       <!-- MENU UTAMA INSTRUCTIONS DENGAN 3 SUBMENU -->
-      <div class="menu-item" id="nav-instructions" onclick="toggleInstructionsSub()">
-        <span>&#128218; Instructions</span>
-        <span id="arrow-instructions">&#8964;</span>
+      <div class="menu-item active-parent" id="nav-instructions" onclick="toggleInstructionsSub()">
+        <span class="menu-item-left"><span>&#128196;</span><span>Instructions</span></span>
+        <span id="arrow-instructions">&#8963;</span>
       </div>
-      <div class="sub-menu" id="instructionsSubMenu" style="display:none;">
-        <div class="sub-item" id="sub-instruction-vip2" onclick="openTab('instruction-vip2')">Instruction VIP2</div>
-        <div class="sub-item" id="sub-instruction-vip3" onclick="openTab('instruction-vip3')">Instruction VIP3</div>
-        <div class="sub-item" id="sub-keep-lock" onclick="openTab('keep-lock')">Keep &amp; Lock</div>
+      <div class="sub-menu" id="instructionsSubMenu">
+        <div class="sub-item" id="sub-instruction-vip2" onclick="openTab('instruction-vip2')">
+          <span class="sub-dot"></span><span>Instruction VIP2</span>
+        </div>
+        <div class="sub-item active" id="sub-instruction-vip3" onclick="openTab('instruction-vip3')">
+          <span class="sub-dot"></span><span>Instruction VIP3</span>
+        </div>
+        <div class="sub-item" id="sub-keep-lock" onclick="openTab('keep-lock')">
+          <span>&#128274;</span><span>Keep &amp; Lock</span>
+        </div>
       </div>
 
-      <div class="menu-item" onclick="openTab('ringkasan')"><span>&#128196; Pengurusan Kewangan</span><span>&#8964;</span></div>
+      <div class="menu-item" onclick="openTab('ringkasan')">
+        <span class="menu-item-left"><span>&#128188;</span><span>Pengurusan Kewangan</span></span>
+        <span>&#8964;</span>
+      </div>
 
       <!-- MENU BONUS & INSENTIF -->
-      <div class="menu-item active-parent" id="nav-bonus" onclick="toggleBonusSub()">
-        <span>&#11088; Bonus &amp; Insentif</span>
+      <div class="menu-item" id="nav-bonus" onclick="toggleBonusSub()">
+        <span class="menu-item-left"><span>&#127873;</span><span>Bonus &amp; Insentif</span></span>
         <span id="arrow-bonus">&#8963;</span>
       </div>
       <div class="sub-menu" id="bonusSubMenu">
-        <div class="sub-item active" id="sub-status-bonus" onclick="openTab('status-bonus')">Status Bonus</div>
-        <div class="sub-item" id="sub-rekod" onclick="openTab('ringkasan')">Rekod Transaksi</div>
-        <div class="sub-item" id="sub-laporan" onclick="openTab('ringkasan')">Laporan</div>
+        <div class="sub-item" id="sub-status-bonus" onclick="openTab('status-bonus')">
+          <span>&#128196;</span><span>Status Bonus</span>
+        </div>
+        <div class="sub-item" id="sub-rekod" onclick="openTab('ringkasan')">
+          <span>&#128196;</span><span>Rekod Transaksi</span>
+        </div>
+        <div class="sub-item" id="sub-laporan" onclick="openTab('ringkasan')">
+          <span>&#128202;</span><span>Laporan</span>
+        </div>
       </div>
 
-      <div class="menu-item" onclick="openTab('ringkasan')"><span>&#128203; Penyata Akaun</span><span>&#8964;</span></div>
-      <div class="menu-item" id="nav-tetapan" onclick="openTab('tetapan')"><span>&#9881; Tetapan</span></div>
-      <div class="menu-item" onclick="alert('Log keluar berjaya.')"><span>&#10162; Log Keluar</span></div>
+      <div class="menu-item" onclick="openTab('ringkasan')">
+        <span class="menu-item-left"><span>&#128196;</span><span>Penyata Akaun</span></span>
+        <span>&#8964;</span>
+      </div>
+      <div class="menu-item" id="nav-tetapan" onclick="openTab('tetapan')">
+        <span class="menu-item-left"><span>&#9881;</span><span>Tetapan</span></span>
+      </div>
+      <div class="menu-item" onclick="alert('Log keluar berjaya.')">
+        <span class="menu-item-left"><span>&#10162;</span><span>Log Keluar</span></span>
+      </div>
     </aside>
 
     <main class="content-wrap">
       <!-- 1. STATUS BONUS -->
-      <section id="view-status-bonus" class="page-view active">
+      <section id="view-status-bonus" class="page-view">
         <div class="banner-header">
           <div class="banner-left">
             <div class="banner-icon">&#128101;&#9881;</div>
@@ -398,7 +582,7 @@
       <section id="view-instruction-vip2" class="page-view">
         <div class="vip-settings-panel" id="vip2SettingsPanel" style="display:none;">
           <div class="vip-settings-header">
-            <h3 style="color:#6d28d9; font-size:15px;">Setting Lengkap Instruction VIP2 &amp; Tabel</h3>
+            <h3 style="color:#6b21a8; font-size:15px;">Setting Lengkap Instruction VIP2 &amp; Tabel</h3>
             <button class="btn-gray" onclick="toggleVipPanel('vip2')">Tutup Setting</button>
           </div>
           <div class="vip-formula-hint">
@@ -444,7 +628,7 @@
             </table>
           </div>
           <div class="vip-actions">
-            <button class="btn-blue" onclick="addVipOptionRow('vip2')">+ Tambah Baris Option</button>
+            <button class="btn-purple" onclick="addVipOptionRow('vip2')">+ Tambah Baris Option</button>
             <button class="btn-purple" onclick="applyVipSettings('vip2')">Simpan Semua Perubahan VIP2</button>
             <button class="btn-gray" onclick="resetVipSettings('vip2')">Reset Asal</button>
             <span class="vip-saved-msg" id="vip2SavedMsg"></span>
@@ -456,38 +640,43 @@
             <div class="vip-left-block">
               <div class="vip-heading" id="viewVip2Title">INSTRUCTION VIP2</div>
               <div class="vip-requested">
-                <span class="vip-person-icon">&#128100;</span>
+                <div class="vip-avatar-circle">&#128100;</div>
                 <div>
-                  <div><strong>INSTRUCTION REQUESTED BY:</strong></div>
-                  <div id="viewVip2RequestedBy">Siti Maryam</div>
+                  <div style="font-size:10.5px; font-weight:800; color:#3b0764;">INSTRUCTION REQUESTED BY:</div>
+                  <div id="viewVip2RequestedBy" style="font-size:12.5px; font-weight:600; color:#1e1b4b;">Siti Maryam</div>
                 </div>
               </div>
             </div>
-            <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+            <div class="vip-center-brand">
               <div class="vip-logo" id="viewVip2Brand">vivo</div>
-              <button class="btn-purple" style="padding:5px 10px; font-size:11px;" onclick="toggleVipPanel('vip2')">&#9881; Setting Table</button>
+              <button class="vip-setting-pill" onclick="toggleVipPanel('vip2')">&#9881; Setting Table</button>
             </div>
-            <div class="vip-id-box">
-              <div class="vip-id-label">Instruction ID:</div>
-              <div class="vip-id-code" id="viewVip2Id">INS-245-168-A</div>
+            <div class="vip-id-card">
+              <div class="vip-id-icon-box">&#128196;</div>
+              <div>
+                <div class="vip-id-label">Instruction ID:</div>
+                <div class="vip-id-code" id="viewVip2Id">INS-245-168-A</div>
+              </div>
             </div>
           </div>
+
           <div class="vip-table-wrap">
             <table class="vip-table">
               <thead>
                 <tr>
-                  <th>OPTION</th>
-                  <th>CAPITAL (RM)</th>
-                  <th>COMMISSION (%)</th>
-                  <th>PROFIT</th>
-                  <th>BONUS</th>
-                  <th>WITHDRAWAL (RM)</th>
-                  <th>STATUS</th>
+                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#9776;</span><span>OPTION</span></div></th>
+                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#128176;</span><span>CAPITAL (RM)</span></div></th>
+                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#128178;</span><span>COMMISSION (%)</span></div></th>
+                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#128200;</span><span>PROFIT</span></div></th>
+                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#127873;</span><span>BONUS</span></div></th>
+                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#128179;</span><span>WITHDRAWAL (RM)</span></div></th>
+                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#9989;</span><span>STATUS</span></div></th>
                 </tr>
               </thead>
               <tbody id="viewVip2TableBody"></tbody>
             </table>
           </div>
+
           <div class="vip-meta-band">
             <div class="vip-meta-cell">
               <div class="vip-meta-title">INSTRUCTION STATUS</div>
@@ -510,25 +699,27 @@
               <div class="vip-meta-val" id="viewVip2SellerId">REQUESTED</div>
             </div>
           </div>
+
           <div class="vip-bottom-info">
-            <div class="vip-note">
-              <span class="vip-big-icon">&#9200;</span>
+            <div class="vip-note-bar">
+              <span class="vip-bar-ico">&#9200;</span>
               <span id="viewVip2Noted">NOTED: COMPLETE YOUR INSTRUCTION AS SOON, AS POSSIBLE BECAUSE YOUR INSTRUCTION HAS A TIME</span>
             </div>
-            <div class="vip-address">
-              <span class="vip-big-icon">&#128205;</span>
+            <div class="vip-address-bar">
+              <span class="vip-bar-ico">&#128205;</span>
               <div id="viewVip2Address">NO. 7F-1, 7TH FLOOR, TOWER 4 @ PFCC, JALAN PUTERI 1/2, BANDAR PUTERI, 47100 PUCHONG, SELANGOR, MALAYSIA</div>
             </div>
           </div>
+
           <div class="vip-footer">&copy; 2026 VTALENT BUSINESS SDN. BHD. All Rights Reserved.</div>
         </div>
       </section>
 
-      <!-- 3. INSTRUCTION VIP3 (WARNA SAMA SEPERTI VIP2) -->
-      <section id="view-instruction-vip3" class="page-view">
+      <!-- 3. INSTRUCTION VIP3 (AKTIF AWAL SESUAI GAMBAR) -->
+      <section id="view-instruction-vip3" class="page-view active">
         <div class="vip-settings-panel" id="vip3SettingsPanel" style="display:none;">
           <div class="vip-settings-header">
-            <h3 style="color:#6d28d9; font-size:15px;">Setting Lengkap Instruction VIP3 &amp; Tabel</h3>
+            <h3 style="color:#6b21a8; font-size:15px;">Setting Lengkap Instruction VIP3 &amp; Tabel</h3>
             <button class="btn-gray" onclick="toggleVipPanel('vip3')">Tutup Setting</button>
           </div>
           <div class="vip-formula-hint">
@@ -586,38 +777,43 @@
             <div class="vip-left-block">
               <div class="vip-heading" id="viewVip3Title">INSTRUCTION VIP3</div>
               <div class="vip-requested">
-                <span class="vip-person-icon">&#128100;</span>
+                <div class="vip-avatar-circle">&#128100;</div>
                 <div>
-                  <div><strong>INSTRUCTION REQUESTED BY:</strong></div>
-                  <div id="viewVip3RequestedBy">Siti Maryam</div>
+                  <div style="font-size:10.5px; font-weight:800; color:#3b0764;">INSTRUCTION REQUESTED BY:</div>
+                  <div id="viewVip3RequestedBy" style="font-size:12.5px; font-weight:600; color:#1e1b4b;">Siti Maryam</div>
                 </div>
               </div>
             </div>
-            <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+            <div class="vip-center-brand">
               <div class="vip-logo" id="viewVip3Brand">vivo</div>
-              <button class="btn-purple" style="padding:5px 10px; font-size:11px;" onclick="toggleVipPanel('vip3')">&#9881; Setting Table</button>
+              <button class="vip-setting-pill" onclick="toggleVipPanel('vip3')">&#9881; Setting Table</button>
             </div>
-            <div class="vip-id-box">
-              <div class="vip-id-label">Instruction ID:</div>
-              <div class="vip-id-code" id="viewVip3Id">INS-389-210-B</div>
+            <div class="vip-id-card">
+              <div class="vip-id-icon-box">&#128196;</div>
+              <div>
+                <div class="vip-id-label">Instruction ID:</div>
+                <div class="vip-id-code" id="viewVip3Id">INS-389-210-B</div>
+              </div>
             </div>
           </div>
+
           <div class="vip-table-wrap">
             <table class="vip-table">
               <thead>
                 <tr>
-                  <th>OPTION</th>
-                  <th>CAPITAL (RM)</th>
-                  <th>COMMISSION (%)</th>
-                  <th>PROFIT</th>
-                  <th>BONUS</th>
-                  <th>WITHDRAWAL (RM)</th>
-                  <th>STATUS</th>
+                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#9776;</span><span>OPTION</span></div></th>
+                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#128176;</span><span>CAPITAL (RM)</span></div></th>
+                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#128178;</span><span>COMMISSION (%)</span></div></th>
+                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#128200;</span><span>PROFIT</span></div></th>
+                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#127873;</span><span>BONUS</span></div></th>
+                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#128179;</span><span>WITHDRAWAL (RM)</span></div></th>
+                  <th><div class="vip-th-inner"><span class="vip-th-ico">&#9989;</span><span>STATUS</span></div></th>
                 </tr>
               </thead>
               <tbody id="viewVip3TableBody"></tbody>
             </table>
           </div>
+
           <div class="vip-meta-band">
             <div class="vip-meta-cell">
               <div class="vip-meta-title">INSTRUCTION STATUS</div>
@@ -640,16 +836,18 @@
               <div class="vip-meta-val" id="viewVip3SellerId">REQUESTED</div>
             </div>
           </div>
+
           <div class="vip-bottom-info">
-            <div class="vip-note">
-              <span class="vip-big-icon">&#9200;</span>
+            <div class="vip-note-bar">
+              <span class="vip-bar-ico">&#9200;</span>
               <span id="viewVip3Noted">NOTED: COMPLETE YOUR INSTRUCTION AS SOON, AS POSSIBLE BECAUSE YOUR INSTRUCTION HAS A TIME</span>
             </div>
-            <div class="vip-address">
-              <span class="vip-big-icon">&#128205;</span>
+            <div class="vip-address-bar">
+              <span class="vip-bar-ico">&#128205;</span>
               <div id="viewVip3Address">NO. 7F-1, 7TH FLOOR, TOWER 4 @ PFCC, JALAN PUTERI 1/2, BANDAR PUTERI, 47100 PUCHONG, SELANGOR, MALAYSIA</div>
             </div>
           </div>
+
           <div class="vip-footer">&copy; 2026 VTALENT BUSINESS SDN. BHD. All Rights Reserved.</div>
         </div>
       </section>
@@ -658,7 +856,7 @@
       <section id="view-keep-lock" class="page-view">
         <div class="vip-settings-panel" id="keepLockSettingsPanel" style="display:none;">
           <div class="vip-settings-header">
-            <h3 style="color:#b45309; font-size:15px;">Setting Senarai Keep &amp; Lock</h3>
+            <h3 style="color:#9d174d; font-size:15px;">Setting Senarai Keep &amp; Lock</h3>
             <button class="btn-gray" onclick="toggleKeepLockPanel()">Tutup Setting</button>
           </div>
           <div class="editor-row">
@@ -687,8 +885,8 @@
             <div class="banner-title" id="keepLockBannerHeading">Instruction Keep &amp; Lock</div>
           </div>
           <div style="display:flex; align-items:center; gap:10px;">
-            <button class="btn-gray" style="background:rgba(0,0,0,0.28); border:1px solid rgba(255,255,255,0.35);" onclick="toggleKeepLockPanel()">&#9881; Setting</button>
-            <div class="guarantee-seal" style="background:#451a03; border-color:#fcd34d;">
+            <button class="btn-gray" style="background:rgba(255,255,255,0.18); border:1px solid rgba(255,255,255,0.35);" onclick="toggleKeepLockPanel()">&#9881; Setting</button>
+            <div class="guarantee-seal">
               <strong>SECURE</strong>
               <span>KEEP &amp; LOCK</span>
             </div>
@@ -713,11 +911,11 @@
       <!-- 5. TETAPAN STATUS BONUS -->
       <section id="view-tetapan" class="page-view">
         <div class="editor-box">
-          <h3 style="margin-bottom:12px; color:#0f294a;">Tetapan Data Status Bonus</h3>
+          <h3 style="margin-bottom:12px; color:#3b0764;">Tetapan Data Status Bonus</h3>
           <div class="editor-row">
             <label style="font-size:12.5px; font-weight:700;">Tajuk Banner:</label>
             <input type="text" id="inputBannerTitle" style="flex:1; min-width:220px;">
-            <button class="btn-blue" onclick="saveBannerTitle()">Simpan Tajuk</button>
+            <button class="btn-purple" onclick="saveBannerTitle()">Simpan Tajuk</button>
           </div>
           <div class="editor-row">
             <input type="text" id="addNama" placeholder="Nama penuh" style="flex:1; min-width:180px;">
@@ -729,7 +927,7 @@
               <option value="PROCESS">PROCESS</option>
             </select>
             <label style="font-size:12px;"><input type="checkbox" id="addHighlight"> Sorot Merah</label>
-            <button class="btn-blue" onclick="addBonusRow()">+ Tambah Baris</button>
+            <button class="btn-purple" onclick="addBonusRow()">+ Tambah Baris</button>
           </div>
           <div id="manageListArea" style="font-size:12.5px;"></div>
         </div>
@@ -738,9 +936,9 @@
       <!-- 6. RINGKASAN -->
       <section id="view-ringkasan" class="page-view">
         <div class="editor-box">
-          <h3 style="margin-bottom:8px; color:#0f294a;">Ringkasan Status Bonus Special</h3>
-          <p id="summaryText" style="font-size:13px; color:#475569;"></p>
-          <button class="btn-blue" style="margin-top:12px;" onclick="openTab('status-bonus')">Kembali ke Status Bonus</button>
+          <h3 style="margin-bottom:8px; color:#3b0764;">Ringkasan Status Bonus Special</h3>
+          <p id="summaryText" style="font-size:13px; color:#581c87;"></p>
+          <button class="btn-purple" style="margin-top:12px;" onclick="openTab('status-bonus')">Kembali ke Status Bonus</button>
         </div>
       </section>
     </main>
@@ -835,7 +1033,6 @@
         key: VIP2_STORAGE_KEY,
         def: DEFAULT_VIP2,
         prefix: "Vip2",
-        draftPrefix: "vip2",
         state: JSON.parse(localStorage.getItem(VIP2_STORAGE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_VIP2)),
         draftOptions: []
       },
@@ -843,7 +1040,6 @@
         key: VIP3_STORAGE_KEY,
         def: DEFAULT_VIP3,
         prefix: "Vip3",
-        draftPrefix: "vip3",
         state: JSON.parse(localStorage.getItem(VIP3_STORAGE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_VIP3)),
         draftOptions: []
       }
@@ -925,11 +1121,15 @@
       return "st-process";
     }
 
-    function vipStatusClass(st) {
+    function vipStatusBadge(st) {
       const upper = String(normalizeUnavailableStatus(st) || "").toUpperCase();
-      if (upper === "AVAILABLE" || upper === "COMPLETED") return "vip-avail";
-      if (upper === "UNAVAILABLE") return "vip-unavailable";
-      return "vip-process";
+      if (upper === "AVAILABLE" || upper === "COMPLETED") {
+        return `<span class="vip-badge-avail">&#10004; ${upper}</span>`;
+      }
+      if (upper === "UNAVAILABLE") {
+        return `<span class="vip-badge-unavailable">&#10006; UNAVAILABLE</span>`;
+      }
+      return `<span class="vip-badge-process">&#9201; ${upper || "PROCESS"}</span>`;
     }
 
     function renderAll() {
@@ -962,7 +1162,7 @@
       document.getElementById("summaryText").textContent = `Jumlah rekod: ${state.rows.length} | WITHDRAWAL: ${wCount} | KEEP: ${kCount} | PROCESS: ${pCount}`;
 
       document.getElementById("manageListArea").innerHTML = state.rows.map((r, idx) => `
-        <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid #e2e8f0;">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid #f3e8ff;">
           <span><strong>${idx + 1}.</strong> ${r.nama} (${r.noId}) &mdash; <strong>${normalizeUnavailableStatus(r.status)}</strong></span>
           <button class="btn-red" onclick="deleteRow(${idx})">Padam</button>
         </div>
@@ -1002,7 +1202,7 @@
           <td>${item.profit}</td>
           <td>${item.bonus}</td>
           <td>${item.withdrawal}</td>
-          <td class="${vipStatusClass(optStatus)}">${optStatus}</td>
+          <td>${vipStatusBadge(optStatus)}</td>
         </tr>
       `;
       }).join("");
@@ -1138,7 +1338,7 @@
       }).join("");
 
       document.getElementById("klManageListArea").innerHTML = keepLockState.rows.map((r, idx) => `
-        <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid #e2e8f0;">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid #f3e8ff;">
           <span><strong>${idx + 1}.</strong> ${r.nama} (${r.noId}) &mdash; ${r.amount || "-"} &mdash; <strong>${normalizeUnavailableStatus(r.status)}</strong></span>
           <button class="btn-red" onclick="deleteKeepLockRow(${idx})">Padam</button>
         </div>
@@ -1218,6 +1418,7 @@
         document.getElementById("view-status-bonus").classList.add("active");
         document.getElementById("sub-status-bonus").classList.add("active");
         document.getElementById("nav-bonus").classList.add("active-parent");
+        document.getElementById("bonusSubMenu").style.display = "block";
       } else if (tabName === "instruction-vip2") {
         document.getElementById("view-instruction-vip2").classList.add("active");
         document.getElementById("sub-instruction-vip2").classList.add("active");
