@@ -110,16 +110,6 @@
       box-shadow: 0 4px 12px rgba(44, 9, 62, 0.25);
     }
     .login-btn:hover { filter: brightness(1.1); }
-    .login-hint {
-      margin-top: 14px;
-      font-size: 11.5px;
-      color: #52435c;
-      text-align: center;
-      background: #faf5ff;
-      border: 1px dashed #d8b4fe;
-      border-radius: 7px;
-      padding: 8px 10px;
-    }
 
     .app-container { display: none; flex: 1; flex-direction: column; }
     .app-container.authenticated { display: flex; }
@@ -631,9 +621,6 @@
           <input type="password" id="loginPassword" placeholder="Masukkan password" autocomplete="current-password" required>
         </div>
         <button type="submit" class="login-btn">Log In</button>
-        <div class="login-hint">
-          Default Akses: <strong>admin</strong> / <strong>123456</strong>
-        </div>
       </form>
     </div>
   </div>
@@ -652,7 +639,7 @@
       <div class="topbar-right">
         <span title="Notifikasi" style="cursor:pointer;">&#128276;</span>
         <div class="top-sep"></div>
-        <div class="admin-badge" onclick="openTab('tetapan'); switchSettingsSection('auth');" title="Ubah nama admin di Tetapan">
+        <div class="admin-badge" onclick="openTab('tetapan'); switchSettingsSection('admin');" title="Ubah nama admin di Tetapan">
           <span>&#128100;</span>
           <span id="topAdminName">admin</span>
         </div>
@@ -944,7 +931,7 @@
               <button class="settings-tab-btn" id="tabBtn-vip3" onclick="switchSettingsSection('vip3')">Setting VIP3</button>
               <button class="settings-tab-btn" id="tabBtn-keeplock" onclick="switchSettingsSection('keeplock')">Setting Keep &amp; Lock</button>
               <button class="settings-tab-btn" id="tabBtn-bonus" onclick="switchSettingsSection('bonus')">Setting Status Bonus</button>
-              <button class="settings-tab-btn" id="tabBtn-auth" onclick="switchSettingsSection('auth')">Akses Log In</button>
+              <button class="settings-tab-btn" id="tabBtn-admin" onclick="switchSettingsSection('admin')">Nama Admin</button>
             </div>
 
             <!-- SETTING VIP2 -->
@@ -1093,29 +1080,21 @@
               <div id="manageListArea" style="font-size:12.5px;"></div>
             </div>
 
-            <!-- SETTING AKSES LOG IN & NAMA ADMIN -->
-            <div class="settings-section" id="sec-auth">
+            <!-- SETTING NAMA ADMIN -->
+            <div class="settings-section" id="sec-admin">
               <div class="vip-formula-hint">
-                Ubah <strong>Nama Admin</strong> di header serta <strong>Username</strong> dan <strong>Password</strong> untuk halaman Log In.
+                Ubah <strong>Nama Admin</strong> yang tampil pada badge header kanan atas.
               </div>
               <div class="vip-settings-grid">
                 <div class="vip-field">
                   <label for="cfgAdminDisplayName">Nama Admin (Header)</label>
                   <input type="text" id="cfgAdminDisplayName" placeholder="Contoh: admin">
                 </div>
-                <div class="vip-field">
-                  <label for="cfgAuthUsername">Username Log In</label>
-                  <input type="text" id="cfgAuthUsername">
-                </div>
-                <div class="vip-field">
-                  <label for="cfgAuthPassword">Password Log In</label>
-                  <input type="text" id="cfgAuthPassword">
-                </div>
               </div>
               <div class="vip-actions">
-                <button class="btn-purple" onclick="saveAuthSettings()">Simpan Akses &amp; Nama Admin</button>
-                <button class="btn-gray" onclick="resetAuthSettings()">Reset Default (admin / 123456)</button>
-                <span class="vip-saved-msg" id="authSavedMsg"></span>
+                <button class="btn-purple" onclick="saveAdminNameSettings()">Simpan Nama Admin</button>
+                <button class="btn-gray" onclick="resetAdminNameSettings()">Reset Default (admin)</button>
+                <span class="vip-saved-msg" id="adminSavedMsg"></span>
               </div>
             </div>
           </div>
@@ -1138,13 +1117,13 @@
     const VIP2_STORAGE_KEY = "ppkVip2InstructionV1";
     const VIP3_STORAGE_KEY = "ppkVip3InstructionV1";
     const KEEPLOCK_STORAGE_KEY = "ppkKeepLockV3";
-    const AUTH_STORAGE_KEY = "ppkAuthCredsV1";
     const ADMIN_NAME_STORAGE_KEY = "ppkAdminDisplayNameV1";
     const SESSION_KEY = "ppkLoggedInUserV1";
 
-    const DEFAULT_AUTH = {
-      username: "admin",
-      password: "123456"
+    // Kredensial login ditetapkan langsung di kode
+    const LOGIN_CREDS = {
+      username: "Rdmas",
+      password: "Nyx777"
     };
     const DEFAULT_ADMIN_NAME = "admin";
 
@@ -1231,7 +1210,6 @@
       return (upper === "LOCK" || upper === "LOCKED" || upper === "UNAVAILABLE") ? "UNAVAILABLE" : st;
     }
 
-    let authCreds = JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_AUTH));
     let adminDisplayName = localStorage.getItem(ADMIN_NAME_STORAGE_KEY) || DEFAULT_ADMIN_NAME;
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_DATA));
     state.rows = state.rows.map(r => ({ ...r, highlight: false, status: normalizeUnavailableStatus(r.status) }));
@@ -1264,7 +1242,7 @@
       vipConfigs[k].draftOptions = JSON.parse(JSON.stringify(vipConfigs[k].state.options));
     });
 
-    /* LOGIN & AUTH FUNCTIONS */
+    /* LOGIN & ADMIN NAME FUNCTIONS */
     function renderAdminHeaderName() {
       document.getElementById("topAdminName").textContent = adminDisplayName;
     }
@@ -1275,7 +1253,7 @@
       const inputPass = document.getElementById("loginPassword").value;
       const errorBox = document.getElementById("loginError");
 
-      if (inputUser === authCreds.username && inputPass === authCreds.password) {
+      if (inputUser === LOGIN_CREDS.username && inputPass === LOGIN_CREDS.password) {
         sessionStorage.setItem(SESSION_KEY, inputUser);
         errorBox.style.display = "none";
         document.getElementById("loginPassword").value = "";
@@ -1295,52 +1273,36 @@
       const loginScreen = document.getElementById("loginScreen");
       const appContainer = document.getElementById("appContainer");
 
-      if (loggedUser) {
+      if (loggedUser === LOGIN_CREDS.username) {
         loginScreen.style.display = "none";
         appContainer.classList.add("authenticated");
         renderAdminHeaderName();
       } else {
+        sessionStorage.removeItem(SESSION_KEY);
         loginScreen.style.display = "flex";
         appContainer.classList.remove("authenticated");
       }
     }
 
-    function populateAuthForm() {
+    function populateAdminNameForm() {
       document.getElementById("cfgAdminDisplayName").value = adminDisplayName;
-      document.getElementById("cfgAuthUsername").value = authCreds.username;
-      document.getElementById("cfgAuthPassword").value = authCreds.password;
     }
 
-    function saveAuthSettings() {
+    function saveAdminNameSettings() {
       const newAdminName = document.getElementById("cfgAdminDisplayName").value.trim();
-      const newUser = document.getElementById("cfgAuthUsername").value.trim();
-      const newPass = document.getElementById("cfgAuthPassword").value;
-      if (!newUser || !newPass) return;
-
-      adminDisplayName = newAdminName || newUser;
+      if (!newAdminName) return;
+      adminDisplayName = newAdminName;
       localStorage.setItem(ADMIN_NAME_STORAGE_KEY, adminDisplayName);
       renderAdminHeaderName();
-
-      authCreds = { username: newUser, password: newPass };
-      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(authCreds));
-      if (sessionStorage.getItem(SESSION_KEY)) {
-        sessionStorage.setItem(SESSION_KEY, newUser);
-      }
-      document.getElementById("authSavedMsg").textContent = "Nama admin & akses Log In tersimpan!";
+      document.getElementById("adminSavedMsg").textContent = "Nama admin tersimpan!";
     }
 
-    function resetAuthSettings() {
+    function resetAdminNameSettings() {
       adminDisplayName = DEFAULT_ADMIN_NAME;
       localStorage.setItem(ADMIN_NAME_STORAGE_KEY, adminDisplayName);
       renderAdminHeaderName();
-
-      authCreds = JSON.parse(JSON.stringify(DEFAULT_AUTH));
-      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(authCreds));
-      populateAuthForm();
-      if (sessionStorage.getItem(SESSION_KEY)) {
-        sessionStorage.setItem(SESSION_KEY, authCreds.username);
-      }
-      document.getElementById("authSavedMsg").textContent = "Direset ke default (admin / 123456).";
+      populateAdminNameForm();
+      document.getElementById("adminSavedMsg").textContent = "Direset ke default (admin).";
     }
 
     function parseNum(str) {
@@ -1429,9 +1391,9 @@
       document.getElementById(`sec-${secName}`).classList.add("active");
       if (secName === "vip2") populateVipForm("vip2");
       if (secName === "vip3") populateVipForm("vip3");
-      if (secName === "auth") {
-        populateAuthForm();
-        document.getElementById("authSavedMsg").textContent = "";
+      if (secName === "admin") {
+        populateAdminNameForm();
+        document.getElementById("adminSavedMsg").textContent = "";
       }
     }
 
@@ -1498,7 +1460,7 @@
       renderVip("vip3");
       renderKeepLockTable();
       renderKeepLockManageList();
-      populateAuthForm();
+      populateAdminNameForm();
     }
 
     function renderVip(vipKey) {
@@ -1789,7 +1751,7 @@
         populateVipForm("vip3");
         renderKeepLockManageList();
         renderBonusManageList();
-        populateAuthForm();
+        populateAdminNameForm();
       } else {
         document.getElementById("view-ringkasan").classList.add("active");
       }
