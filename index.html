@@ -154,8 +154,8 @@
     .topbar-right { display: flex; align-items: center; gap: 14px; color: #2c093e; font-size: 13.5px; font-weight: 700; }
     .top-sep { width: 1px; height: 22px; background: rgba(59, 14, 82, 0.22); }
     .admin-badge {
-      display: flex; align-items: center; gap: 8px; padding: 6px 12px;
-      border-radius: 8px; background: rgba(255, 255, 255, 0.7);
+      display: flex; align-items: center; gap: 8px; padding: 6px 14px;
+      border-radius: 8px; background: rgba(255, 255, 255, 0.75);
       border: 1px solid rgba(74, 20, 99, 0.2); cursor: pointer;
     }
 
@@ -652,10 +652,9 @@
       <div class="topbar-right">
         <span title="Notifikasi" style="cursor:pointer;">&#128276;</span>
         <div class="top-sep"></div>
-        <div class="admin-badge">
+        <div class="admin-badge" onclick="openTab('tetapan'); switchSettingsSection('auth');" title="Ubah nama admin di Tetapan">
           <span>&#128100;</span>
           <span id="topAdminName">admin</span>
-          <span>&#8964;</span>
         </div>
       </div>
     </header>
@@ -1094,12 +1093,16 @@
               <div id="manageListArea" style="font-size:12.5px;"></div>
             </div>
 
-            <!-- SETTING AKSES LOG IN -->
+            <!-- SETTING AKSES LOG IN & NAMA ADMIN -->
             <div class="settings-section" id="sec-auth">
               <div class="vip-formula-hint">
-                Ubah <strong>Username</strong> dan <strong>Password</strong> yang digunakan pada halaman Log In.
+                Ubah <strong>Nama Admin</strong> di header serta <strong>Username</strong> dan <strong>Password</strong> untuk halaman Log In.
               </div>
               <div class="vip-settings-grid">
+                <div class="vip-field">
+                  <label for="cfgAdminDisplayName">Nama Admin (Header)</label>
+                  <input type="text" id="cfgAdminDisplayName" placeholder="Contoh: admin">
+                </div>
                 <div class="vip-field">
                   <label for="cfgAuthUsername">Username Log In</label>
                   <input type="text" id="cfgAuthUsername">
@@ -1110,7 +1113,7 @@
                 </div>
               </div>
               <div class="vip-actions">
-                <button class="btn-purple" onclick="saveAuthSettings()">Simpan Akses Log In</button>
+                <button class="btn-purple" onclick="saveAuthSettings()">Simpan Akses &amp; Nama Admin</button>
                 <button class="btn-gray" onclick="resetAuthSettings()">Reset Default (admin / 123456)</button>
                 <span class="vip-saved-msg" id="authSavedMsg"></span>
               </div>
@@ -1136,12 +1139,14 @@
     const VIP3_STORAGE_KEY = "ppkVip3InstructionV1";
     const KEEPLOCK_STORAGE_KEY = "ppkKeepLockV3";
     const AUTH_STORAGE_KEY = "ppkAuthCredsV1";
+    const ADMIN_NAME_STORAGE_KEY = "ppkAdminDisplayNameV1";
     const SESSION_KEY = "ppkLoggedInUserV1";
 
     const DEFAULT_AUTH = {
       username: "admin",
       password: "123456"
     };
+    const DEFAULT_ADMIN_NAME = "admin";
 
     const DEFAULT_DATA = {
       bannerTitle: "Status Bonus Special RM 1,157",
@@ -1227,6 +1232,7 @@
     }
 
     let authCreds = JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_AUTH));
+    let adminDisplayName = localStorage.getItem(ADMIN_NAME_STORAGE_KEY) || DEFAULT_ADMIN_NAME;
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_DATA));
     state.rows = state.rows.map(r => ({ ...r, highlight: false, status: normalizeUnavailableStatus(r.status) }));
 
@@ -1259,6 +1265,10 @@
     });
 
     /* LOGIN & AUTH FUNCTIONS */
+    function renderAdminHeaderName() {
+      document.getElementById("topAdminName").textContent = adminDisplayName;
+    }
+
     function handleLogin(event) {
       event.preventDefault();
       const inputUser = document.getElementById("loginUsername").value.trim();
@@ -1288,7 +1298,7 @@
       if (loggedUser) {
         loginScreen.style.display = "none";
         appContainer.classList.add("authenticated");
-        document.getElementById("topAdminName").textContent = loggedUser;
+        renderAdminHeaderName();
       } else {
         loginScreen.style.display = "flex";
         appContainer.classList.remove("authenticated");
@@ -1296,30 +1306,39 @@
     }
 
     function populateAuthForm() {
+      document.getElementById("cfgAdminDisplayName").value = adminDisplayName;
       document.getElementById("cfgAuthUsername").value = authCreds.username;
       document.getElementById("cfgAuthPassword").value = authCreds.password;
     }
 
     function saveAuthSettings() {
+      const newAdminName = document.getElementById("cfgAdminDisplayName").value.trim();
       const newUser = document.getElementById("cfgAuthUsername").value.trim();
       const newPass = document.getElementById("cfgAuthPassword").value;
       if (!newUser || !newPass) return;
+
+      adminDisplayName = newAdminName || newUser;
+      localStorage.setItem(ADMIN_NAME_STORAGE_KEY, adminDisplayName);
+      renderAdminHeaderName();
+
       authCreds = { username: newUser, password: newPass };
       localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(authCreds));
       if (sessionStorage.getItem(SESSION_KEY)) {
         sessionStorage.setItem(SESSION_KEY, newUser);
-        document.getElementById("topAdminName").textContent = newUser;
       }
-      document.getElementById("authSavedMsg").textContent = "Akses Log In tersimpan!";
+      document.getElementById("authSavedMsg").textContent = "Nama admin & akses Log In tersimpan!";
     }
 
     function resetAuthSettings() {
+      adminDisplayName = DEFAULT_ADMIN_NAME;
+      localStorage.setItem(ADMIN_NAME_STORAGE_KEY, adminDisplayName);
+      renderAdminHeaderName();
+
       authCreds = JSON.parse(JSON.stringify(DEFAULT_AUTH));
       localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(authCreds));
       populateAuthForm();
       if (sessionStorage.getItem(SESSION_KEY)) {
         sessionStorage.setItem(SESSION_KEY, authCreds.username);
-        document.getElementById("topAdminName").textContent = authCreds.username;
       }
       document.getElementById("authSavedMsg").textContent = "Direset ke default (admin / 123456).";
     }
@@ -1472,6 +1491,7 @@
     }
 
     function renderAll() {
+      renderAdminHeaderName();
       renderBonusTableAndSummary();
       renderBonusManageList();
       renderVip("vip2");
