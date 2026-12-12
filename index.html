@@ -4,8 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>INSTRUCTIONS CENTER - Status Bonus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style id="dynamicFontStyle"></style>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    :root {
+      --app-font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      --app-font-scale: 1;
+      --vip-heading-size: 27px;
+      --vip-logo-size: 46px;
+      --table-font-size: 12.5px;
+      --info-bar-size: 11px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--app-font-family);
+    }
+
+    html {
+      font-size: calc(16px * var(--app-font-scale));
+    }
 
     body {
       background:
@@ -16,6 +38,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      font-family: var(--app-font-family);
     }
 
     /* LOGIN SCREEN */
@@ -55,16 +78,16 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
+      font-size: 1.375rem;
       border: 1px solid rgba(255, 255, 255, 0.28);
     }
-    .login-title { font-size: 19px; font-weight: 900; letter-spacing: 0.4px; }
-    .login-sub { font-size: 11.5px; color: #f5d0fe; margin-top: 4px; font-weight: 600; }
+    .login-title { font-size: 1.1875rem; font-weight: 900; letter-spacing: 0.4px; }
+    .login-sub { font-size: 0.72rem; color: #f5d0fe; margin-top: 4px; font-weight: 600; }
     .login-body { padding: 22px 24px 24px; }
     .login-group { margin-bottom: 14px; }
     .login-group label {
       display: block;
-      font-size: 12px;
+      font-size: 0.75rem;
       font-weight: 700;
       color: #2c093e;
       margin-bottom: 6px;
@@ -74,7 +97,7 @@
       padding: 10px 12px;
       border: 1px solid #c4b5fd;
       border-radius: 8px;
-      font-size: 13.5px;
+      font-size: 0.85rem;
       color: #1e1b4b;
       background: #ffffff;
       outline: none;
@@ -91,7 +114,7 @@
       border: 1px solid #fca5a5;
       border-radius: 7px;
       padding: 8px 11px;
-      font-size: 12px;
+      font-size: 0.75rem;
       font-weight: 700;
       margin-bottom: 14px;
     }
@@ -102,7 +125,7 @@
       border-radius: 8px;
       background: linear-gradient(180deg, #4a1463 0%, #3b0e52 60%, #2c093e 100%);
       color: #ffffff;
-      font-size: 13.5px;
+      font-size: 0.85rem;
       font-weight: 800;
       letter-spacing: 0.3px;
       cursor: pointer;
@@ -132,21 +155,31 @@
     }
     .brand-left { display: flex; align-items: center; gap: 14px; }
     .brand-emblem {
-      width: 38px; height: 38px; border-radius: 8px;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
       background: rgba(74, 20, 99, 0.1);
-      color: #3b0e52; display: flex; align-items: center; justify-content: center;
-      font-size: 20px; border: 1px solid rgba(74, 20, 99, 0.2);
+      color: #3b0e52;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      border: 1px solid rgba(74, 20, 99, 0.2);
     }
     .brand-divider { width: 1px; height: 30px; background: rgba(59, 14, 82, 0.25); }
-    .brand-title { font-size: 16.5px; font-weight: 900; color: #2c093e; line-height: 1.15; letter-spacing: 0.3px; }
-    .brand-sub { font-size: 11px; color: #4a1463; font-weight: 600; margin-top: 2px; }
-
-    .topbar-right { display: flex; align-items: center; gap: 14px; color: #2c093e; font-size: 13.5px; font-weight: 700; }
+    .brand-title { font-size: 1.03rem; font-weight: 900; color: #2c093e; line-height: 1.15; letter-spacing: 0.3px; }
+    .brand-sub { font-size: 0.69rem; color: #4a1463; font-weight: 600; margin-top: 2px; }
+    .topbar-right { display: flex; align-items: center; gap: 14px; color: #2c093e; font-size: 0.85rem; font-weight: 700; }
     .top-sep { width: 1px; height: 22px; background: rgba(59, 14, 82, 0.22); }
     .admin-badge {
-      display: flex; align-items: center; gap: 8px; padding: 6px 14px;
-      border-radius: 8px; background: rgba(255, 255, 255, 0.75);
-      border: 1px solid rgba(74, 20, 99, 0.2); cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(74, 20, 99, 0.2);
+      cursor: pointer;
     }
 
     /* SHELL & FIXED SIDEBAR */
@@ -167,7 +200,7 @@
     }
     .menu-item {
       padding: 11px 14px;
-      font-size: 13px;
+      font-size: 0.8125rem;
       font-weight: 600;
       border-radius: 8px;
       margin-bottom: 3px;
@@ -189,7 +222,7 @@
     .sub-menu { padding: 3px 0 6px 6px; }
     .sub-item {
       padding: 8px 14px 8px 26px;
-      font-size: 12.5px;
+      font-size: 0.78rem;
       color: #e9d5ff;
       cursor: pointer;
       border-radius: 7px;
@@ -200,8 +233,12 @@
       transition: 0.15s;
     }
     .sub-dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: currentColor; display: inline-block; flex-shrink: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      display: inline-block;
+      flex-shrink: 0;
     }
     .sub-item:hover { color: #ffffff; background: rgba(255, 255, 255, 0.07); }
     .sub-item.active {
@@ -227,17 +264,19 @@
       justify-content: space-between;
       gap: 14px;
     }
-    .banner-header.amber-theme {
-      background: linear-gradient(180deg, #4a1463 0%, #3b0e52 55%, #2c093e 100%);
-    }
     .banner-left { display: flex; align-items: center; gap: 14px; }
     .banner-icon {
-      width: 44px; height: 44px; border-radius: 10px;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
       background: rgba(255, 255, 255, 0.14);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 20px; font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 800;
     }
-    .banner-title { font-size: 20px; font-weight: 800; letter-spacing: 0.2px; }
+    .banner-title { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.2px; }
     .guarantee-seal {
       background: rgba(255, 255, 255, 0.12);
       border: 1.5px solid rgba(255, 255, 255, 0.35);
@@ -248,8 +287,8 @@
       line-height: 1.15;
       flex-shrink: 0;
     }
-    .guarantee-seal strong { display: block; font-size: 14px; color: #fde047; }
-    .guarantee-seal span { font-size: 9px; letter-spacing: 1px; font-weight: 700; }
+    .guarantee-seal strong { display: block; font-size: 0.875rem; color: #fde047; }
+    .guarantee-seal span { font-size: 0.5625rem; letter-spacing: 1px; font-weight: 700; }
 
     .table-card {
       background: #ffffff;
@@ -259,12 +298,16 @@
       overflow-x: auto;
       box-shadow: 0 8px 24px rgba(44, 9, 62, 0.1);
     }
-    table.bonus-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table.bonus-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: calc(var(--table-font-size) * var(--app-font-scale));
+    }
     table.bonus-table thead th {
       background: linear-gradient(180deg, #4a1463 0%, #3b0e52 55%, #2c093e 100%);
       color: #ffffff;
       padding: 11px 14px;
-      font-size: 11.5px;
+      font-size: 0.72rem;
       letter-spacing: 0.6px;
       font-weight: 700;
       text-align: center;
@@ -281,7 +324,6 @@
     }
     table.bonus-table tbody td:last-child { border-right: none; }
     table.bonus-table tbody tr:last-child td { border-bottom: none; }
-
     .col-no { text-align: center; width: 65px; color: #3b0e52; font-weight: 700; }
     .col-nama { text-align: left; font-weight: 600; color: #1e1b4b; }
     .col-id { text-align: center; width: 130px; font-weight: 700; color: #1e1b4b; }
@@ -291,7 +333,7 @@
     .status-select {
       border-radius: 6px;
       padding: 5px 10px;
-      font-size: 11px;
+      font-size: 0.6875rem;
       font-weight: 800;
       letter-spacing: 0.4px;
       cursor: pointer;
@@ -326,7 +368,7 @@
       border: 1px solid #d8b4fe;
       padding: 8px 14px;
       border-radius: 7px;
-      font-size: 12.5px;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       transition: 0.15s;
@@ -338,20 +380,45 @@
     }
     .settings-section { display: none; }
     .settings-section.active { display: block; }
-
     .editor-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
     .editor-row input, .editor-row select {
-      padding: 8px 10px; border: 1px solid #c4b5fd; border-radius: 6px; font-size: 13px; background: #ffffff;
+      padding: 8px 10px;
+      border: 1px solid #c4b5fd;
+      border-radius: 6px;
+      font-size: 0.8125rem;
+      background: #ffffff;
     }
     .btn-purple {
       background: linear-gradient(180deg, #4a1463 0%, #3b0e52 60%, #2c093e 100%);
-      color: #ffffff; border: none; padding: 8px 14px; border-radius: 6px;
-      font-size: 12.5px; font-weight: 700; cursor: pointer;
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
     }
     .btn-purple:hover { filter: brightness(1.1); }
-    .btn-gray { background: #52435c; color: #ffffff; border: none; padding: 8px 14px; border-radius: 6px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
-    .btn-red { background: #dc2626; color: #ffffff; border: none; padding: 5px 10px; border-radius: 5px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
-
+    .btn-gray {
+      background: #52435c;
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-red {
+      background: #dc2626;
+      color: #ffffff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
     .edit-row-card {
       display: grid;
       grid-template-columns: 36px minmax(180px, 1.5fr) 115px 135px 150px auto;
@@ -371,36 +438,75 @@
       padding: 6px 8px;
       border: 1px solid #c4b5fd;
       border-radius: 5px;
-      font-size: 12.5px;
+      font-size: 0.78rem;
       background: #ffffff;
     }
-
     .vip-formula-hint {
-      font-size: 11.5px; color: #3b0e52; background: #f3e8ff;
-      border: 1px solid rgba(74, 20, 99, 0.25); padding: 7px 12px; border-radius: 6px;
-      margin-bottom: 12px; font-weight: 600;
+      font-size: 0.72rem;
+      color: #3b0e52;
+      background: #f3e8ff;
+      border: 1px solid rgba(74, 20, 99, 0.25);
+      padding: 7px 12px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      font-weight: 600;
     }
     .vip-settings-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 10px; margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
     }
-    .vip-field label { display: block; font-size: 11px; font-weight: 700; color: #2c093e; margin-bottom: 4px; }
+    .vip-field label { display: block; font-size: 0.6875rem; font-weight: 700; color: #2c093e; margin-bottom: 4px; }
     .vip-field input, .vip-field select {
-      width: 100%; padding: 7px 9px; border: 1px solid #c4b5fd; border-radius: 6px; font-size: 12.5px; background: #ffffff;
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid #c4b5fd;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      background: #ffffff;
     }
     .vip-edit-table-wrap { width: 100%; overflow-x: auto; margin-bottom: 12px; }
-    .vip-edit-table { width: 100%; border-collapse: collapse; font-size: 12px; background: #ffffff; }
+    .vip-edit-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; background: #ffffff; }
     .vip-edit-table th {
-      background: #f3e8ff; color: #2c093e; padding: 8px;
-      border: 1px solid #d8b4fe; font-size: 11px; text-align: center;
+      background: #f3e8ff;
+      color: #2c093e;
+      padding: 8px;
+      border: 1px solid #d8b4fe;
+      font-size: 0.6875rem;
+      text-align: center;
     }
     .vip-edit-table td { padding: 6px; border: 1px solid #e9d5ff; text-align: center; }
     .vip-edit-table input, .vip-edit-table select {
-      width: 100%; padding: 5px 6px; border: 1px solid #d8b4fe; border-radius: 4px; font-size: 12px;
+      width: 100%;
+      padding: 5px 6px;
+      border: 1px solid #d8b4fe;
+      border-radius: 4px;
+      font-size: 0.75rem;
     }
     .vip-auto-field { background: #faf5ff; font-weight: 700; color: #2c093e; }
     .vip-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .vip-saved-msg { font-size: 12px; font-weight: 700; color: #15803d; }
+    .vip-saved-msg { font-size: 0.75rem; font-weight: 700; color: #15803d; }
+
+    /* FONT PREVIEW BOX */
+    .font-preview-box {
+      background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+      border: 1px solid #d8b4fe;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .font-preview-title {
+      font-size: calc(var(--vip-heading-size) * var(--app-font-scale));
+      font-weight: 900;
+      color: #3b0e52;
+      margin-bottom: 4px;
+    }
+    .font-preview-sub {
+      font-size: calc(var(--table-font-size) * var(--app-font-scale));
+      color: #1e1b4b;
+      font-weight: 600;
+    }
 
     /* POSTER INSTRUCTION VIP2 & VIP3 */
     .vip-poster {
@@ -420,28 +526,43 @@
     }
     .vip-left-block { display: flex; flex-direction: column; gap: 10px; }
     .vip-heading {
-      font-size: 27px;
+      font-size: calc(var(--vip-heading-size) * var(--app-font-scale));
       font-weight: 900;
       color: #3b0e52;
       letter-spacing: 0.4px;
       line-height: 1.1;
       text-transform: uppercase;
     }
-    .vip-requested { display: flex; align-items: center; gap: 11px; font-size: 12px; color: #1e1b4b; line-height: 1.35; }
+    .vip-requested {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 0.75rem;
+      color: #1e1b4b;
+      line-height: 1.35;
+    }
     .vip-avatar-circle {
-      width: 40px; height: 40px; border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
       background: linear-gradient(180deg, #4a1463 0%, #2c093e 100%);
       color: #ffffff;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 19px; flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1875rem;
+      flex-shrink: 0;
     }
     .vip-center-brand { display: flex; flex-direction: column; align-items: center; gap: 7px; }
     .vip-logo {
-      font-size: 46px; font-weight: 900; color: #3b0e52;
-      letter-spacing: -1.5px; line-height: 0.95; user-select: none;
+      font-size: calc(var(--vip-logo-size) * var(--app-font-scale));
+      font-weight: 900;
+      color: #3b0e52;
+      letter-spacing: -1.5px;
+      line-height: 0.95;
+      user-select: none;
       text-transform: lowercase;
     }
-
     .vip-id-card {
       justify-self: end;
       background: rgba(255, 255, 255, 0.75);
@@ -454,33 +575,40 @@
       min-width: 210px;
     }
     .vip-id-icon-box {
-      width: 34px; height: 34px; border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
       background: rgba(59, 14, 82, 0.12);
-      color: #3b0e52; display: flex; align-items: center; justify-content: center;
-      font-size: 17px; flex-shrink: 0;
+      color: #3b0e52;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.0625rem;
+      flex-shrink: 0;
     }
-    .vip-id-label { font-size: 14px; font-weight: 800; color: #1e1b4b; line-height: 1.2; }
-    .vip-id-code { font-size: 11.5px; font-weight: 700; color: #3b0e52; margin-top: 2px; }
+    .vip-id-label { font-size: 0.875rem; font-weight: 800; color: #1e1b4b; line-height: 1.2; }
+    .vip-id-code { font-size: 0.72rem; font-weight: 700; color: #3b0e52; margin-top: 2px; }
 
     /* TABLE IN POSTER */
     .vip-table-wrap { width: 100%; overflow-x: auto; border-radius: 8px; overflow: hidden; }
-    .vip-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .vip-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: calc(var(--table-font-size) * var(--app-font-scale));
+    }
     .vip-table thead th {
       background: linear-gradient(180deg, #4a1463 0%, #3b0e52 55%, #2c093e 100%);
       color: #ffffff;
       padding: 10px 8px;
-      font-size: 10.5px;
+      font-size: 0.656rem;
       font-weight: 800;
       letter-spacing: 0.4px;
       text-align: center;
       border-right: 1px solid rgba(255, 255, 255, 0.14);
     }
     .vip-table thead th:last-child { border-right: none; }
-    .vip-th-inner {
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-    }
-    .vip-th-ico { font-size: 14px; line-height: 1; opacity: 0.95; }
-
+    .vip-th-inner { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+    .vip-th-ico { font-size: 0.875rem; line-height: 1; opacity: 0.95; }
     .vip-table tbody td {
       padding: 10px 10px;
       text-align: center;
@@ -501,7 +629,7 @@
       border: 1px solid #86efac;
       border-radius: 5px;
       padding: 3px 9px;
-      font-size: 10.5px;
+      font-size: 0.656rem;
       font-weight: 800;
       letter-spacing: 0.3px;
     }
@@ -512,7 +640,7 @@
       border: 1px solid #fca5a5;
       border-radius: 5px;
       padding: 3px 9px;
-      font-size: 10.5px;
+      font-size: 0.656rem;
       font-weight: 800;
       letter-spacing: 0.3px;
     }
@@ -523,7 +651,7 @@
       border: 1px solid #d8b4fe;
       border-radius: 5px;
       padding: 3px 9px;
-      font-size: 10.5px;
+      font-size: 0.656rem;
       font-weight: 800;
       letter-spacing: 0.3px;
     }
@@ -548,18 +676,13 @@
       gap: 3px;
       box-shadow: 0 4px 12px rgba(44, 9, 62, 0.22);
     }
-    .vip-meta-title { font-size: 10px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; }
-    .vip-meta-val { font-size: 12px; font-weight: 800; color: #fdf4ff; }
-    .vip-stars { color: #facc15; font-size: 13px; letter-spacing: 2px; line-height: 1.1; }
-    .vip-meta-icon { font-size: 18px; line-height: 1.1; }
+    .vip-meta-title { font-size: 0.625rem; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; }
+    .vip-meta-val { font-size: 0.75rem; font-weight: 800; color: #fdf4ff; }
+    .vip-stars { color: #facc15; font-size: 0.8125rem; letter-spacing: 2px; line-height: 1.1; }
+    .vip-meta-icon { font-size: 1.125rem; line-height: 1.1; }
 
     /* BOTTOM NOTED & ADDRESS BARS */
-    .vip-bottom-info {
-      margin-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .vip-bottom-info { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
     .vip-note-bar, .vip-address-bar {
       background: rgba(255, 255, 255, 0.75);
       border: 1px solid rgba(74, 20, 99, 0.18);
@@ -568,13 +691,12 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      font-size: 11px;
+      font-size: calc(var(--info-bar-size) * var(--app-font-scale));
       font-weight: 800;
       color: #1e1b4b;
       line-height: 1.35;
     }
-    .vip-bar-ico { font-size: 20px; color: #3b0e52; flex-shrink: 0; }
-
+    .vip-bar-ico { font-size: 1.25rem; color: #3b0e52; flex-shrink: 0; }
     .vip-footer {
       margin-top: 12px;
       background: linear-gradient(180deg, #4a1463 0%, #3b0e52 55%, #2c093e 100%);
@@ -582,7 +704,7 @@
       text-align: center;
       padding: 9px 14px;
       border-radius: 8px;
-      font-size: 11.5px;
+      font-size: 0.72rem;
       font-weight: 600;
     }
 
@@ -596,13 +718,12 @@
       .sidebar { position: static; width: 100%; height: auto; }
       .content-wrap { margin-left: 0; padding: 14px; }
       .shell { flex-direction: column; }
-      .vip-logo { font-size: 38px; }
-      .vip-heading { font-size: 22px; }
     }
   </style>
 </head>
 <body>
-  <!-- AKSES LOG IN (USERNAME & PASSWORD) -->
+
+  <!-- AKSES LOG IN -->
   <div class="login-screen" id="loginScreen">
     <div class="login-card">
       <div class="login-header">
@@ -652,7 +773,7 @@
           <span class="menu-item-left"><span>&#127968;</span><span>Laman Utama</span></span>
         </div>
 
-        <!-- MENU UTAMA INSTRUCTIONS DENGAN 3 SUBMENU -->
+        <!-- MENU UTAMA INSTRUCTIONS -->
         <div class="menu-item active-parent" id="nav-instructions" onclick="toggleInstructionsSub()">
           <span class="menu-item-left"><span>&#128196;</span><span>Instructions</span></span>
           <span id="arrow-instructions">&#8963;</span>
@@ -695,9 +816,11 @@
           <span class="menu-item-left"><span>&#128196;</span><span>Penyata Akaun</span></span>
           <span>&#8964;</span>
         </div>
+
         <div class="menu-item" id="nav-tetapan" onclick="openTab('tetapan')">
           <span class="menu-item-left"><span>&#9881;</span><span>Tetapan</span></span>
         </div>
+
         <div class="menu-item" onclick="handleLogout()">
           <span class="menu-item-left"><span>&#10162;</span><span>Log Keluar</span></span>
         </div>
@@ -740,8 +863,8 @@
                 <div class="vip-requested">
                   <div class="vip-avatar-circle">&#128100;</div>
                   <div>
-                    <div style="font-size:10.5px; font-weight:800; color:#2c093e;">INSTRUCTION REQUESTED BY:</div>
-                    <div id="viewVip2RequestedBy" style="font-size:12.5px; font-weight:600; color:#1e1b4b;">Siti Maryam</div>
+                    <div style="font-size:0.656rem; font-weight:800; color:#2c093e;">INSTRUCTION REQUESTED BY:</div>
+                    <div id="viewVip2RequestedBy" style="font-size:0.78rem; font-weight:600; color:#1e1b4b;">Siti Maryam</div>
                   </div>
                 </div>
               </div>
@@ -821,8 +944,8 @@
                 <div class="vip-requested">
                   <div class="vip-avatar-circle">&#128100;</div>
                   <div>
-                    <div style="font-size:10.5px; font-weight:800; color:#2c093e;">INSTRUCTION REQUESTED BY:</div>
-                    <div id="viewVip3RequestedBy" style="font-size:12.5px; font-weight:600; color:#1e1b4b;">Siti Maryam</div>
+                    <div style="font-size:0.656rem; font-weight:800; color:#2c093e;">INSTRUCTION REQUESTED BY:</div>
+                    <div id="viewVip3RequestedBy" style="font-size:0.78rem; font-weight:600; color:#1e1b4b;">Siti Maryam</div>
                   </div>
                 </div>
               </div>
@@ -895,7 +1018,7 @@
 
         <!-- 4. KEEP & LOCK -->
         <section id="view-keep-lock" class="page-view">
-          <div class="banner-header amber-theme">
+          <div class="banner-header">
             <div class="banner-left">
               <div class="banner-icon">&#128274;</div>
               <div class="banner-title" id="keepLockBannerHeading">Instruction Keep &amp; Lock</div>
@@ -906,7 +1029,7 @@
             </div>
           </div>
           <div class="table-card">
-            <table class="bonus-table amber-table">
+            <table class="bonus-table">
               <thead>
                 <tr>
                   <th>NO</th>
@@ -925,19 +1048,20 @@
         <section id="view-tetapan" class="page-view">
           <div class="editor-box">
             <h3 style="margin-bottom:10px; color:#2c093e;">Pusat Tetapan (Sidebar)</h3>
-
             <div class="settings-tabs">
               <button class="settings-tab-btn active" id="tabBtn-vip2" onclick="switchSettingsSection('vip2')">Setting VIP2</button>
               <button class="settings-tab-btn" id="tabBtn-vip3" onclick="switchSettingsSection('vip3')">Setting VIP3</button>
               <button class="settings-tab-btn" id="tabBtn-keeplock" onclick="switchSettingsSection('keeplock')">Setting Keep &amp; Lock</button>
               <button class="settings-tab-btn" id="tabBtn-bonus" onclick="switchSettingsSection('bonus')">Setting Status Bonus</button>
+              <button class="settings-tab-btn" id="tabBtn-font" onclick="switchSettingsSection('font')">Font &amp; Ukuran</button>
               <button class="settings-tab-btn" id="tabBtn-admin" onclick="switchSettingsSection('admin')">Nama Admin</button>
             </div>
 
             <!-- SETTING VIP2 -->
             <div class="settings-section active" id="sec-vip2">
               <div class="vip-formula-hint">
-                Kira Automatik Aktif: <strong>PROFIT = CAPITAL (RM) - MODAL &times; COMMISSION (%)</strong> &nbsp;|&nbsp; <strong>WITHDRAWAL = CAPITAL (RM) - MODAL + PROFIT + BONUS</strong>
+                Kira Automatik Aktif: <strong>PROFIT = CAPITAL (RM) - MODAL &times; COMMISSION (%)</strong> &nbsp;|&nbsp;
+                <strong>WITHDRAWAL = CAPITAL (RM) - MODAL + PROFIT + BONUS</strong>
               </div>
               <div class="vip-settings-grid">
                 <div class="vip-field"><label>Tajuk Instruction</label><input type="text" id="cfgVip2Title"></div>
@@ -989,7 +1113,8 @@
             <!-- SETTING VIP3 -->
             <div class="settings-section" id="sec-vip3">
               <div class="vip-formula-hint">
-                Kira Automatik Aktif: <strong>PROFIT = CAPITAL (RM) - MODAL &times; COMMISSION (%)</strong> &nbsp;|&nbsp; <strong>WITHDRAWAL = CAPITAL (RM) - MODAL + PROFIT + BONUS</strong>
+                Kira Automatik Aktif: <strong>PROFIT = CAPITAL (RM) - MODAL &times; COMMISSION (%)</strong> &nbsp;|&nbsp;
+                <strong>WITHDRAWAL = CAPITAL (RM) - MODAL + PROFIT + BONUS</strong>
               </div>
               <div class="vip-settings-grid">
                 <div class="vip-field"><label>Tajuk Instruction</label><input type="text" id="cfgVip3Title"></div>
@@ -1041,7 +1166,7 @@
             <!-- SETTING KEEP & LOCK -->
             <div class="settings-section" id="sec-keeplock">
               <div class="editor-row">
-                <label style="font-size:12.5px; font-weight:700;">Tajuk Banner Keep &amp; Lock:</label>
+                <label style="font-size:0.78rem; font-weight:700;">Tajuk Banner Keep &amp; Lock:</label>
                 <input type="text" id="inputKeepLockTitle" style="flex:1; min-width:220px;">
                 <button class="btn-purple" onclick="saveKeepLockTitle()">Simpan Tajuk</button>
               </div>
@@ -1056,13 +1181,13 @@
                 </select>
                 <button class="btn-purple" onclick="addKeepLockRow()">+ Tambah Baris</button>
               </div>
-              <div id="klManageListArea" style="font-size:12.5px;"></div>
+              <div id="klManageListArea" style="font-size:0.78rem;"></div>
             </div>
 
             <!-- SETTING STATUS BONUS -->
             <div class="settings-section" id="sec-bonus">
               <div class="editor-row">
-                <label style="font-size:12.5px; font-weight:700;">Tajuk Banner Status Bonus:</label>
+                <label style="font-size:0.78rem; font-weight:700;">Tajuk Banner Status Bonus:</label>
                 <input type="text" id="inputBannerTitle" style="flex:1; min-width:220px;">
                 <button class="btn-purple" onclick="saveBannerTitle()">Simpan Tajuk</button>
               </div>
@@ -1077,7 +1202,76 @@
                 </select>
                 <button class="btn-purple" onclick="addBonusRow()">+ Tambah Baris</button>
               </div>
-              <div id="manageListArea" style="font-size:12.5px;"></div>
+              <div id="manageListArea" style="font-size:0.78rem;"></div>
+            </div>
+
+            <!-- SETTING FONT & UKURAN (GLOBAL SEMUA ELEMEN) -->
+            <div class="settings-section" id="sec-font">
+              <div class="vip-formula-hint">
+                Atur <strong>Jenis Font</strong> dan <strong>Ukuran Font</strong> untuk seluruh halaman (Sidebar, Topbar, VIP2, VIP3, Status Bonus, Keep &amp; Lock, Tabel, dan Info).
+              </div>
+
+              <div class="font-preview-box">
+                <div class="font-preview-title">CONTOH TAMPILAN: INSTRUCTION VIP2 / VIP3</div>
+                <div class="font-preview-sub">CAPITAL (RM) - MODAL: RM5,000 | PROFIT: RM2,250 | STATUS: AVAILABLE</div>
+              </div>
+
+              <div class="vip-settings-grid">
+                <div class="vip-field">
+                  <label for="cfgFontFamily">Jenis Font Utama (Semua Halaman)</label>
+                  <select id="cfgFontFamily" onchange="previewFontSettings()">
+                    <option value="'Segoe UI', Tahoma, Geneva, Verdana, sans-serif">Segoe UI (Default)</option>
+                    <option value="'Poppins', sans-serif">Poppins (Modern &amp; Bersih)</option>
+                    <option value="'Montserrat', sans-serif">Montserrat (Tegas &amp; Korporat)</option>
+                    <option value="'Roboto', sans-serif">Roboto (Standard Android/Google)</option>
+                    <option value="Arial, Helvetica, sans-serif">Arial / Helvetica</option>
+                    <option value="Tahoma, Geneva, sans-serif">Tahoma</option>
+                    <option value="Verdana, Geneva, sans-serif">Verdana</option>
+                    <option value="Georgia, 'Times New Roman', serif">Georgia (Klasik Serif)</option>
+                    <option value="'Courier New', Courier, monospace">Courier New (Monospace)</option>
+                  </select>
+                </div>
+
+                <div class="vip-field">
+                  <label for="cfgFontScale">Skala Ukuran Font Keseluruhan (%)</label>
+                  <select id="cfgFontScale" onchange="previewFontSettings()">
+                    <option value="0.85">85% (Kecil)</option>
+                    <option value="0.90">90% (Agak Kecil)</option>
+                    <option value="0.95">95% (Sedikit Kecil)</option>
+                    <option value="1">100% (Normal / Default)</option>
+                    <option value="1.05">105% (Sedikit Besar)</option>
+                    <option value="1.10">110% (Besar)</option>
+                    <option value="1.15">115% (Lebih Besar)</option>
+                    <option value="1.25">125% (Sangat Besar)</option>
+                  </select>
+                </div>
+
+                <div class="vip-field">
+                  <label for="cfgVipHeadingSize">Ukuran Tajuk Utama VIP (px)</label>
+                  <input type="number" id="cfgVipHeadingSize" min="18" max="48" value="27" oninput="previewFontSettings()">
+                </div>
+
+                <div class="vip-field">
+                  <label for="cfgVipLogoSize">Ukuran Logo Brand (px)</label>
+                  <input type="number" id="cfgVipLogoSize" min="24" max="72" value="46" oninput="previewFontSettings()">
+                </div>
+
+                <div class="vip-field">
+                  <label for="cfgTableFontSize">Ukuran Teks Tabel (px)</label>
+                  <input type="number" id="cfgTableFontSize" min="10" max="22" step="0.5" value="12.5" oninput="previewFontSettings()">
+                </div>
+
+                <div class="vip-field">
+                  <label for="cfgInfoBarSize">Ukuran Teks Noted &amp; Alamat (px)</label>
+                  <input type="number" id="cfgInfoBarSize" min="9" max="18" step="0.5" value="11" oninput="previewFontSettings()">
+                </div>
+              </div>
+
+              <div class="vip-actions">
+                <button class="btn-purple" onclick="saveFontSettings()">Simpan Pengaturan Font</button>
+                <button class="btn-gray" onclick="resetFontSettings()">Reset Font Default</button>
+                <span class="vip-saved-msg" id="fontSavedMsg"></span>
+              </div>
             </div>
 
             <!-- SETTING NAMA ADMIN -->
@@ -1104,7 +1298,7 @@
         <section id="view-ringkasan" class="page-view">
           <div class="editor-box">
             <h3 style="margin-bottom:8px; color:#2c093e;">Ringkasan Status Bonus Special</h3>
-            <p id="summaryText" style="font-size:13px; color:#3b0e52;"></p>
+            <p id="summaryText" style="font-size:0.8125rem; color:#3b0e52;"></p>
             <button class="btn-purple" style="margin-top:12px;" onclick="openTab('status-bonus')">Kembali ke Status Bonus</button>
           </div>
         </section>
@@ -1118,14 +1312,20 @@
     const VIP3_STORAGE_KEY = "ppkVip3InstructionV1";
     const KEEPLOCK_STORAGE_KEY = "ppkKeepLockV3";
     const ADMIN_NAME_STORAGE_KEY = "ppkAdminDisplayNameV1";
+    const FONT_SETTINGS_STORAGE_KEY = "ppkGlobalFontSettingsV1";
     const SESSION_KEY = "ppkLoggedInUserV1";
 
-    // Kredensial login ditetapkan langsung di kode
-    const LOGIN_CREDS = {
-      username: "Rdmas",
-      password: "Nyx777"
-    };
+    const LOGIN_CREDS = { username: "Rdmas", password: "Nyx777" };
     const DEFAULT_ADMIN_NAME = "admin";
+
+    const DEFAULT_FONT_SETTINGS = {
+      fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
+      fontScale: 1,
+      vipHeadingSize: 27,
+      vipLogoSize: 46,
+      tableFontSize: 12.5,
+      infoBarSize: 11
+    };
 
     const DEFAULT_DATA = {
       bannerTitle: "Status Bonus Special RM 1,157",
@@ -1200,16 +1400,19 @@
     function escapeAttr(str) {
       return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
-
     function escapeHtml(str) {
       return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
-
     function normalizeUnavailableStatus(st) {
       const upper = String(st || "").toUpperCase();
       return (upper === "LOCK" || upper === "LOCKED" || upper === "UNAVAILABLE") ? "UNAVAILABLE" : st;
     }
 
+    let fontSettings = Object.assign(
+      {},
+      DEFAULT_FONT_SETTINGS,
+      JSON.parse(localStorage.getItem(FONT_SETTINGS_STORAGE_KEY) || "null")
+    );
     let adminDisplayName = localStorage.getItem(ADMIN_NAME_STORAGE_KEY) || DEFAULT_ADMIN_NAME;
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_DATA));
     state.rows = state.rows.map(r => ({ ...r, highlight: false, status: normalizeUnavailableStatus(r.status) }));
@@ -1235,24 +1438,70 @@
     };
 
     ["vip2", "vip3"].forEach(k => {
-      vipConfigs[k].state.options = vipConfigs[k].state.options.map(o => ({
-        ...o,
-        status: normalizeUnavailableStatus(o.status)
-      }));
+      vipConfigs[k].state.options = vipConfigs[k].state.options.map(o => ({ ...o, status: normalizeUnavailableStatus(o.status) }));
       vipConfigs[k].draftOptions = JSON.parse(JSON.stringify(vipConfigs[k].state.options));
     });
+
+    /* FONT & SIZE FUNCTIONS */
+    function applyFontSettingsToDOM(cfg) {
+      const root = document.documentElement;
+      root.style.setProperty("--app-font-family", cfg.fontFamily);
+      root.style.setProperty("--app-font-scale", String(cfg.fontScale));
+      root.style.setProperty("--vip-heading-size", cfg.vipHeadingSize + "px");
+      root.style.setProperty("--vip-logo-size", cfg.vipLogoSize + "px");
+      root.style.setProperty("--table-font-size", cfg.tableFontSize + "px");
+      root.style.setProperty("--info-bar-size", cfg.infoBarSize + "px");
+    }
+
+    function populateFontSettingsForm() {
+      document.getElementById("cfgFontFamily").value = fontSettings.fontFamily;
+      document.getElementById("cfgFontScale").value = String(fontSettings.fontScale);
+      document.getElementById("cfgVipHeadingSize").value = fontSettings.vipHeadingSize;
+      document.getElementById("cfgVipLogoSize").value = fontSettings.vipLogoSize;
+      document.getElementById("cfgTableFontSize").value = fontSettings.tableFontSize;
+      document.getElementById("cfgInfoBarSize").value = fontSettings.infoBarSize;
+    }
+
+    function getFontSettingsFromForm() {
+      return {
+        fontFamily: document.getElementById("cfgFontFamily").value || DEFAULT_FONT_SETTINGS.fontFamily,
+        fontScale: parseFloat(document.getElementById("cfgFontScale").value) || 1,
+        vipHeadingSize: Math.max(16, Math.min(60, parseFloat(document.getElementById("cfgVipHeadingSize").value) || 27)),
+        vipLogoSize: Math.max(20, Math.min(80, parseFloat(document.getElementById("cfgVipLogoSize").value) || 46)),
+        tableFontSize: Math.max(9, Math.min(26, parseFloat(document.getElementById("cfgTableFontSize").value) || 12.5)),
+        infoBarSize: Math.max(8, Math.min(22, parseFloat(document.getElementById("cfgInfoBarSize").value) || 11))
+      };
+    }
+
+    function previewFontSettings() {
+      const tempCfg = getFontSettingsFromForm();
+      applyFontSettingsToDOM(tempCfg);
+    }
+
+    function saveFontSettings() {
+      fontSettings = getFontSettingsFromForm();
+      localStorage.setItem(FONT_SETTINGS_STORAGE_KEY, JSON.stringify(fontSettings));
+      applyFontSettingsToDOM(fontSettings);
+      document.getElementById("fontSavedMsg").textContent = "Pengaturan font & ukuran disimpan!";
+    }
+
+    function resetFontSettings() {
+      fontSettings = Object.assign({}, DEFAULT_FONT_SETTINGS);
+      localStorage.setItem(FONT_SETTINGS_STORAGE_KEY, JSON.stringify(fontSettings));
+      populateFontSettingsForm();
+      applyFontSettingsToDOM(fontSettings);
+      document.getElementById("fontSavedMsg").textContent = "Font & ukuran direset ke default.";
+    }
 
     /* LOGIN & ADMIN NAME FUNCTIONS */
     function renderAdminHeaderName() {
       document.getElementById("topAdminName").textContent = adminDisplayName;
     }
-
     function handleLogin(event) {
       event.preventDefault();
       const inputUser = document.getElementById("loginUsername").value.trim();
       const inputPass = document.getElementById("loginPassword").value;
       const errorBox = document.getElementById("loginError");
-
       if (inputUser === LOGIN_CREDS.username && inputPass === LOGIN_CREDS.password) {
         sessionStorage.setItem(SESSION_KEY, inputUser);
         errorBox.style.display = "none";
@@ -1262,17 +1511,14 @@
         errorBox.style.display = "block";
       }
     }
-
     function handleLogout() {
       sessionStorage.removeItem(SESSION_KEY);
       syncAuthView();
     }
-
     function syncAuthView() {
       const loggedUser = sessionStorage.getItem(SESSION_KEY);
       const loginScreen = document.getElementById("loginScreen");
       const appContainer = document.getElementById("appContainer");
-
       if (loggedUser === LOGIN_CREDS.username) {
         loginScreen.style.display = "none";
         appContainer.classList.add("authenticated");
@@ -1283,11 +1529,9 @@
         appContainer.classList.remove("authenticated");
       }
     }
-
     function populateAdminNameForm() {
       document.getElementById("cfgAdminDisplayName").value = adminDisplayName;
     }
-
     function saveAdminNameSettings() {
       const newAdminName = document.getElementById("cfgAdminDisplayName").value.trim();
       if (!newAdminName) return;
@@ -1296,7 +1540,6 @@
       renderAdminHeaderName();
       document.getElementById("adminSavedMsg").textContent = "Nama admin tersimpan!";
     }
-
     function resetAdminNameSettings() {
       adminDisplayName = DEFAULT_ADMIN_NAME;
       localStorage.setItem(ADMIN_NAME_STORAGE_KEY, adminDisplayName);
@@ -1310,14 +1553,12 @@
       const num = parseFloat(cleaned);
       return Number.isFinite(num) ? num : 0;
     }
-
     function formatRM(val) {
       const rounded = Math.round(val * 100) / 100;
       const parts = rounded.toString().split(".");
       parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
       return "RM" + parts.join(".");
     }
-
     function formatPercent(val) {
       const rounded = Math.round(val * 100) / 100;
       return rounded + "%";
@@ -1333,7 +1574,6 @@
       const wd = cap + prof + bon;
       row.profit = formatRM(prof);
       row.withdrawal = formatRM(wd);
-
       const profEl = document.getElementById(`${vipKey}-draft-profit-${idx}`);
       const wdEl = document.getElementById(`${vipKey}-draft-withdrawal-${idx}`);
       if (profEl) profEl.value = row.profit;
@@ -1359,12 +1599,10 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       renderBonusTableAndSummary();
     }
-
     function saveKeepLockState() {
       localStorage.setItem(KEEPLOCK_STORAGE_KEY, JSON.stringify(keepLockState));
       renderKeepLockTable();
     }
-
     function statusClass(st) {
       const norm = normalizeUnavailableStatus(st);
       if (norm === "WITHDRAWAL") return "st-withdrawal";
@@ -1372,7 +1610,6 @@
       if (norm === "UNAVAILABLE") return "st-lock";
       return "st-process";
     }
-
     function vipStatusBadge(st) {
       const upper = String(normalizeUnavailableStatus(st) || "").toUpperCase();
       if (upper === "AVAILABLE" || upper === "COMPLETED") {
@@ -1391,6 +1628,10 @@
       document.getElementById(`sec-${secName}`).classList.add("active");
       if (secName === "vip2") populateVipForm("vip2");
       if (secName === "vip3") populateVipForm("vip3");
+      if (secName === "font") {
+        populateFontSettingsForm();
+        document.getElementById("fontSavedMsg").textContent = "";
+      }
       if (secName === "admin") {
         populateAdminNameForm();
         document.getElementById("adminSavedMsg").textContent = "";
@@ -1403,22 +1644,21 @@
       tbody.innerHTML = state.rows.map((r, idx) => {
         const curSt = normalizeUnavailableStatus(r.status);
         return `
-        <tr>
-          <td class="col-no">${idx + 1}</td>
-          <td class="col-nama">${escapeHtml(r.nama)}</td>
-          <td class="col-id">${escapeHtml(r.noId)}</td>
-          <td class="col-status">
-            <select class="status-select ${statusClass(curSt)}" onchange="changeRowStatus(${idx}, this.value)">
-              <option value="WITHDRAWAL" ${curSt === "WITHDRAWAL" ? "selected" : ""}>&#10004; WITHDRAWAL</option>
-              <option value="KEEP" ${curSt === "KEEP" ? "selected" : ""}>&#8987; KEEP</option>
-              <option value="UNAVAILABLE" ${curSt === "UNAVAILABLE" ? "selected" : ""}>&#128274; UNAVAILABLE</option>
-              <option value="PROCESS" ${curSt === "PROCESS" ? "selected" : ""}>&#9201; PROCESS</option>
-            </select>
-          </td>
-        </tr>
-      `;
+          <tr>
+            <td class="col-no">${idx + 1}</td>
+            <td class="col-nama">${escapeHtml(r.nama)}</td>
+            <td class="col-id">${escapeHtml(r.noId)}</td>
+            <td class="col-status">
+              <select class="status-select ${statusClass(curSt)}" onchange="changeRowStatus(${idx}, this.value)">
+                <option value="WITHDRAWAL" ${curSt === "WITHDRAWAL" ? "selected" : ""}>&#10004; WITHDRAWAL</option>
+                <option value="KEEP" ${curSt === "KEEP" ? "selected" : ""}>&#8987; KEEP</option>
+                <option value="UNAVAILABLE" ${curSt === "UNAVAILABLE" ? "selected" : ""}>&#128274; UNAVAILABLE</option>
+                <option value="PROCESS" ${curSt === "PROCESS" ? "selected" : ""}>&#9201; PROCESS</option>
+              </select>
+            </td>
+          </tr>
+        `;
       }).join("");
-
       const wCount = state.rows.filter(r => r.status === "WITHDRAWAL").length;
       const kCount = state.rows.filter(r => r.status === "KEEP").length;
       const pCount = state.rows.filter(r => r.status === "PROCESS").length;
@@ -1430,19 +1670,19 @@
       document.getElementById("manageListArea").innerHTML = state.rows.map((r, idx) => {
         const curSt = normalizeUnavailableStatus(r.status);
         return `
-        <div class="edit-row-card bonus-grid">
-          <strong>${idx + 1}.</strong>
-          <input type="text" value="${escapeAttr(r.nama)}" placeholder="Nama" oninput="editBonusField(${idx}, 'nama', this.value)">
-          <input type="text" value="${escapeAttr(r.noId)}" placeholder="No ID" oninput="editBonusField(${idx}, 'noId', this.value)">
-          <select onchange="editBonusField(${idx}, 'status', this.value)">
-            <option value="WITHDRAWAL" ${curSt === "WITHDRAWAL" ? "selected" : ""}>WITHDRAWAL</option>
-            <option value="KEEP" ${curSt === "KEEP" ? "selected" : ""}>KEEP</option>
-            <option value="UNAVAILABLE" ${curSt === "UNAVAILABLE" ? "selected" : ""}>UNAVAILABLE</option>
-            <option value="PROCESS" ${curSt === "PROCESS" ? "selected" : ""}>PROCESS</option>
-          </select>
-          <button class="btn-red" onclick="deleteRow(${idx})">Padam</button>
-        </div>
-      `;
+          <div class="edit-row-card bonus-grid">
+            <strong>${idx + 1}.</strong>
+            <input type="text" value="${escapeAttr(r.nama)}" placeholder="Nama" oninput="editBonusField(${idx}, 'nama', this.value)">
+            <input type="text" value="${escapeAttr(r.noId)}" placeholder="No ID" oninput="editBonusField(${idx}, 'noId', this.value)">
+            <select onchange="editBonusField(${idx}, 'status', this.value)">
+              <option value="WITHDRAWAL" ${curSt === "WITHDRAWAL" ? "selected" : ""}>WITHDRAWAL</option>
+              <option value="KEEP" ${curSt === "KEEP" ? "selected" : ""}>KEEP</option>
+              <option value="UNAVAILABLE" ${curSt === "UNAVAILABLE" ? "selected" : ""}>UNAVAILABLE</option>
+              <option value="PROCESS" ${curSt === "PROCESS" ? "selected" : ""}>PROCESS</option>
+            </select>
+            <button class="btn-red" onclick="deleteRow(${idx})">Padam</button>
+          </div>
+        `;
       }).join("");
     }
 
@@ -1453,6 +1693,7 @@
     }
 
     function renderAll() {
+      applyFontSettingsToDOM(fontSettings);
       renderAdminHeaderName();
       renderBonusTableAndSummary();
       renderBonusManageList();
@@ -1460,6 +1701,7 @@
       renderVip("vip3");
       renderKeepLockTable();
       renderKeepLockManageList();
+      populateFontSettingsForm();
       populateAdminNameForm();
     }
 
@@ -1467,13 +1709,11 @@
       const cfg = vipConfigs[vipKey];
       const p = cfg.prefix;
       const st = cfg.state;
-
       document.getElementById(`view${p}Title`).textContent = st.title;
       document.getElementById(`view${p}Brand`).textContent = st.brand;
       document.getElementById(`view${p}Id`).textContent = st.instructionId;
       document.getElementById(`view${p}RequestedBy`).textContent = st.requestedBy;
       document.getElementById(`view${p}Status`).textContent = normalizeUnavailableStatus(st.status);
-
       const starCount = Math.max(1, Math.min(5, Number(st.stars) || 2));
       document.getElementById(`view${p}Stars`).innerHTML = "&#9733;".repeat(starCount);
       document.getElementById(`view${p}AdminMentor`).textContent = st.adminMentor;
@@ -1485,16 +1725,16 @@
       document.getElementById(`view${p}TableBody`).innerHTML = st.options.map(item => {
         const optStatus = normalizeUnavailableStatus(item.status);
         return `
-        <tr>
-          <td>${escapeHtml(item.option)}</td>
-          <td>${escapeHtml(item.capital)}</td>
-          <td>${escapeHtml(item.commission)}</td>
-          <td>${escapeHtml(item.profit)}</td>
-          <td>${escapeHtml(item.bonus)}</td>
-          <td>${escapeHtml(item.withdrawal)}</td>
-          <td>${vipStatusBadge(optStatus)}</td>
-        </tr>
-      `;
+          <tr>
+            <td>${escapeHtml(item.option)}</td>
+            <td>${escapeHtml(item.capital)}</td>
+            <td>${escapeHtml(item.commission)}</td>
+            <td>${escapeHtml(item.profit)}</td>
+            <td>${escapeHtml(item.bonus)}</td>
+            <td>${escapeHtml(item.withdrawal)}</td>
+            <td>${vipStatusBadge(optStatus)}</td>
+          </tr>
+        `;
       }).join("");
     }
 
@@ -1502,7 +1742,6 @@
       const cfg = vipConfigs[vipKey];
       const p = cfg.prefix;
       const st = cfg.state;
-
       document.getElementById(`cfg${p}Title`).value = st.title;
       document.getElementById(`cfg${p}Brand`).value = st.brand;
       document.getElementById(`cfg${p}Id`).value = st.instructionId;
@@ -1514,11 +1753,7 @@
       document.getElementById(`cfg${p}SellerId`).value = st.sellerId;
       document.getElementById(`cfg${p}Noted`).value = st.noted;
       document.getElementById(`cfg${p}Address`).value = st.address;
-
-      cfg.draftOptions = JSON.parse(JSON.stringify(st.options.map(o => ({
-        ...o,
-        status: normalizeUnavailableStatus(o.status)
-      }))));
+      cfg.draftOptions = JSON.parse(JSON.stringify(st.options.map(o => ({ ...o, status: normalizeUnavailableStatus(o.status) }))));
       renderVipEditRows(vipKey);
     }
 
@@ -1527,24 +1762,24 @@
       document.getElementById(`${vipKey}EditRowsBody`).innerHTML = cfg.draftOptions.map((item, idx) => {
         const curOptSt = normalizeUnavailableStatus(item.status);
         return `
-        <tr>
-          <td><input type="text" value="${escapeAttr(item.option)}" oninput="updateVipDraftField('${vipKey}', ${idx}, 'option', this.value)"></td>
-          <td><input type="text" id="${vipKey}-draft-capital-${idx}" value="${escapeAttr(item.capital)}" oninput="onVipAutoInput('${vipKey}', ${idx}, 'capital', this.value)" onblur="onVipAutoBlur('${vipKey}', ${idx}, 'capital')"></td>
-          <td><input type="text" id="${vipKey}-draft-commission-${idx}" value="${escapeAttr(item.commission)}" oninput="onVipAutoInput('${vipKey}', ${idx}, 'commission', this.value)" onblur="onVipAutoBlur('${vipKey}', ${idx}, 'commission')"></td>
-          <td><input type="text" id="${vipKey}-draft-profit-${idx}" class="vip-auto-field" value="${escapeAttr(item.profit)}" oninput="updateVipDraftField('${vipKey}', ${idx}, 'profit', this.value)"></td>
-          <td><input type="text" id="${vipKey}-draft-bonus-${idx}" value="${escapeAttr(item.bonus)}" oninput="onVipAutoInput('${vipKey}', ${idx}, 'bonus', this.value)" onblur="onVipAutoBlur('${vipKey}', ${idx}, 'bonus')"></td>
-          <td><input type="text" id="${vipKey}-draft-withdrawal-${idx}" class="vip-auto-field" value="${escapeAttr(item.withdrawal)}" oninput="updateVipDraftField('${vipKey}', ${idx}, 'withdrawal', this.value)"></td>
-          <td>
-            <select onchange="updateVipDraftField('${vipKey}', ${idx}, 'status', this.value)">
-              <option value="AVAILABLE" ${curOptSt === "AVAILABLE" ? "selected" : ""}>AVAILABLE</option>
-              <option value="PROCESS" ${curOptSt === "PROCESS" ? "selected" : ""}>PROCESS</option>
-              <option value="UNAVAILABLE" ${curOptSt === "UNAVAILABLE" ? "selected" : ""}>UNAVAILABLE</option>
-              <option value="COMPLETED" ${curOptSt === "COMPLETED" ? "selected" : ""}>COMPLETED</option>
-            </select>
-          </td>
-          <td><button class="btn-red" onclick="removeVipDraftRow('${vipKey}', ${idx})">Hapus</button></td>
-        </tr>
-      `;
+          <tr>
+            <td><input type="text" value="${escapeAttr(item.option)}" oninput="updateVipDraftField('${vipKey}', ${idx}, 'option', this.value)"></td>
+            <td><input type="text" id="${vipKey}-draft-capital-${idx}" value="${escapeAttr(item.capital)}" oninput="onVipAutoInput('${vipKey}', ${idx}, 'capital', this.value)" onblur="onVipAutoBlur('${vipKey}', ${idx}, 'capital')"></td>
+            <td><input type="text" id="${vipKey}-draft-commission-${idx}" value="${escapeAttr(item.commission)}" oninput="onVipAutoInput('${vipKey}', ${idx}, 'commission', this.value)" onblur="onVipAutoBlur('${vipKey}', ${idx}, 'commission')"></td>
+            <td><input type="text" id="${vipKey}-draft-profit-${idx}" class="vip-auto-field" value="${escapeAttr(item.profit)}" oninput="updateVipDraftField('${vipKey}', ${idx}, 'profit', this.value)"></td>
+            <td><input type="text" id="${vipKey}-draft-bonus-${idx}" value="${escapeAttr(item.bonus)}" oninput="onVipAutoInput('${vipKey}', ${idx}, 'bonus', this.value)" onblur="onVipAutoBlur('${vipKey}', ${idx}, 'bonus')"></td>
+            <td><input type="text" id="${vipKey}-draft-withdrawal-${idx}" class="vip-auto-field" value="${escapeAttr(item.withdrawal)}" oninput="updateVipDraftField('${vipKey}', ${idx}, 'withdrawal', this.value)"></td>
+            <td>
+              <select onchange="updateVipDraftField('${vipKey}', ${idx}, 'status', this.value)">
+                <option value="AVAILABLE" ${curOptSt === "AVAILABLE" ? "selected" : ""}>AVAILABLE</option>
+                <option value="PROCESS" ${curOptSt === "PROCESS" ? "selected" : ""}>PROCESS</option>
+                <option value="UNAVAILABLE" ${curOptSt === "UNAVAILABLE" ? "selected" : ""}>UNAVAILABLE</option>
+                <option value="COMPLETED" ${curOptSt === "COMPLETED" ? "selected" : ""}>COMPLETED</option>
+              </select>
+            </td>
+            <td><button class="btn-red" onclick="removeVipDraftRow('${vipKey}', ${idx})">Hapus</button></td>
+          </tr>
+        `;
       }).join("");
     }
 
@@ -1601,20 +1836,20 @@
       document.getElementById("keepLockRowsBody").innerHTML = keepLockState.rows.map((r, idx) => {
         const curSt = normalizeUnavailableStatus(r.status);
         return `
-        <tr>
-          <td class="col-no">${idx + 1}</td>
-          <td class="col-nama">${escapeHtml(r.nama)}</td>
-          <td class="col-id">${escapeHtml(r.noId)}</td>
-          <td class="col-amount">${escapeHtml(r.amount || "-")}</td>
-          <td class="col-status">
-            <select class="status-select ${statusClass(curSt)}" onchange="changeKeepLockStatus(${idx}, this.value)">
-              <option value="KEEP" ${curSt === "KEEP" ? "selected" : ""}>&#8987; KEEP</option>
-              <option value="UNAVAILABLE" ${curSt === "UNAVAILABLE" ? "selected" : ""}>&#128274; UNAVAILABLE</option>
-              <option value="WITHDRAWAL" ${curSt === "WITHDRAWAL" ? "selected" : ""}>&#10004; WITHDRAWAL</option>
-            </select>
-          </td>
-        </tr>
-      `;
+          <tr>
+            <td class="col-no">${idx + 1}</td>
+            <td class="col-nama">${escapeHtml(r.nama)}</td>
+            <td class="col-id">${escapeHtml(r.noId)}</td>
+            <td class="col-amount">${escapeHtml(r.amount || "-")}</td>
+            <td class="col-status">
+              <select class="status-select ${statusClass(curSt)}" onchange="changeKeepLockStatus(${idx}, this.value)">
+                <option value="KEEP" ${curSt === "KEEP" ? "selected" : ""}>&#8987; KEEP</option>
+                <option value="UNAVAILABLE" ${curSt === "UNAVAILABLE" ? "selected" : ""}>&#128274; UNAVAILABLE</option>
+                <option value="WITHDRAWAL" ${curSt === "WITHDRAWAL" ? "selected" : ""}>&#10004; WITHDRAWAL</option>
+              </select>
+            </td>
+          </tr>
+        `;
       }).join("");
     }
 
@@ -1623,19 +1858,19 @@
       document.getElementById("klManageListArea").innerHTML = keepLockState.rows.map((r, idx) => {
         const curSt = normalizeUnavailableStatus(r.status);
         return `
-        <div class="edit-row-card">
-          <strong>${idx + 1}.</strong>
-          <input type="text" value="${escapeAttr(r.nama)}" placeholder="Nama" oninput="editKeepLockField(${idx}, 'nama', this.value)">
-          <input type="text" value="${escapeAttr(r.noId)}" placeholder="No ID" oninput="editKeepLockField(${idx}, 'noId', this.value)">
-          <input type="text" value="${escapeAttr(r.amount || "")}" placeholder="Amaun" oninput="editKeepLockField(${idx}, 'amount', this.value)">
-          <select onchange="editKeepLockField(${idx}, 'status', this.value)">
-            <option value="KEEP" ${curSt === "KEEP" ? "selected" : ""}>KEEP</option>
-            <option value="UNAVAILABLE" ${curSt === "UNAVAILABLE" ? "selected" : ""}>UNAVAILABLE</option>
-            <option value="WITHDRAWAL" ${curSt === "WITHDRAWAL" ? "selected" : ""}>WITHDRAWAL</option>
-          </select>
-          <button class="btn-red" onclick="deleteKeepLockRow(${idx})">Padam</button>
-        </div>
-      `;
+          <div class="edit-row-card">
+            <strong>${idx + 1}.</strong>
+            <input type="text" value="${escapeAttr(r.nama)}" placeholder="Nama" oninput="editKeepLockField(${idx}, 'nama', this.value)">
+            <input type="text" value="${escapeAttr(r.noId)}" placeholder="No ID" oninput="editKeepLockField(${idx}, 'noId', this.value)">
+            <input type="text" value="${escapeAttr(r.amount || "")}" placeholder="Amaun" oninput="editKeepLockField(${idx}, 'amount', this.value)">
+            <select onchange="editKeepLockField(${idx}, 'status', this.value)">
+              <option value="KEEP" ${curSt === "KEEP" ? "selected" : ""}>KEEP</option>
+              <option value="UNAVAILABLE" ${curSt === "UNAVAILABLE" ? "selected" : ""}>UNAVAILABLE</option>
+              <option value="WITHDRAWAL" ${curSt === "WITHDRAWAL" ? "selected" : ""}>WITHDRAWAL</option>
+            </select>
+            <button class="btn-red" onclick="deleteKeepLockRow(${idx})">Padam</button>
+          </div>
+        `;
       }).join("");
     }
 
@@ -1644,21 +1879,15 @@
       localStorage.setItem(KEEPLOCK_STORAGE_KEY, JSON.stringify(keepLockState));
       renderKeepLockTable();
     }
-
     function saveKeepLockTitle() {
       const val = document.getElementById("inputKeepLockTitle").value.trim();
-      if (val) {
-        keepLockState.bannerTitle = val;
-        saveKeepLockState();
-      }
+      if (val) { keepLockState.bannerTitle = val; saveKeepLockState(); }
     }
-
     function changeKeepLockStatus(idx, val) {
       keepLockState.rows[idx].status = normalizeUnavailableStatus(val);
       saveKeepLockState();
       renderKeepLockManageList();
     }
-
     function addKeepLockRow() {
       const nama = document.getElementById("klAddNama").value.trim();
       const noId = document.getElementById("klAddNoId").value.trim();
@@ -1673,7 +1902,6 @@
       renderKeepLockTable();
       renderKeepLockManageList();
     }
-
     function deleteKeepLockRow(idx) {
       keepLockState.rows.splice(idx, 1);
       localStorage.setItem(KEEPLOCK_STORAGE_KEY, JSON.stringify(keepLockState));
@@ -1687,12 +1915,10 @@
       saveState();
       renderBonusManageList();
     }
-
     function saveBannerTitle() {
       const val = document.getElementById("inputBannerTitle").value.trim();
       if (val) { state.bannerTitle = val; saveState(); }
     }
-
     function addBonusRow() {
       const nama = document.getElementById("addNama").value.trim();
       const noId = document.getElementById("addNoId").value.trim();
@@ -1705,7 +1931,6 @@
       renderBonusTableAndSummary();
       renderBonusManageList();
     }
-
     function deleteRow(idx) {
       state.rows.splice(idx, 1);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -1751,6 +1976,7 @@
         populateVipForm("vip3");
         renderKeepLockManageList();
         renderBonusManageList();
+        populateFontSettingsForm();
         populateAdminNameForm();
       } else {
         document.getElementById("view-ringkasan").classList.add("active");
