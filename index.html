@@ -16,6 +16,19 @@
       --vip-logo-size: 46px;
       --table-font-size: 12.5px;
       --info-bar-size: 11px;
+
+      /* THEME COLOR VARIABLES */
+      --theme-primary-top: #4a1463;
+      --theme-primary-mid: #3b0e52;
+      --theme-primary-bot: #2c093e;
+      --theme-active-start: #a21caf;
+      --theme-active-end: #c026d3;
+      --theme-bg-1: #f3e8ff;
+      --theme-bg-2: #fae8ff;
+      --theme-bg-3: #ede9fe;
+      --theme-text-main: #1e1b4b;
+      --theme-heading-color: #3b0e52;
+      --theme-star-color: #facc15;
     }
 
     * {
@@ -31,10 +44,10 @@
 
     body {
       background:
-        radial-gradient(circle at 85% 12%, rgba(217, 70, 239, 0.22), transparent 36%),
-        radial-gradient(circle at 18% 88%, rgba(168, 85, 247, 0.20), transparent 42%),
-        linear-gradient(135deg, #f3e8ff 0%, #fae8ff 48%, #ede9fe 100%);
-      color: #1e1b4b;
+        radial-gradient(circle at 85% 12%, color-mix(in srgb, var(--theme-active-end) 20%, transparent), transparent 36%),
+        radial-gradient(circle at 18% 88%, color-mix(in srgb, var(--theme-primary-top) 18%, transparent), transparent 42%),
+        linear-gradient(135deg, var(--theme-bg-1) 0%, var(--theme-bg-2) 48%, var(--theme-bg-3) 100%);
+      color: var(--theme-text-main);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -50,21 +63,21 @@
       justify-content: center;
       padding: 24px;
       background:
-        radial-gradient(circle at 80% 18%, rgba(217, 70, 239, 0.26), transparent 40%),
-        radial-gradient(circle at 20% 85%, rgba(74, 20, 99, 0.22), transparent 45%),
-        linear-gradient(135deg, #f3e8ff 0%, #fae8ff 50%, #ede9fe 100%);
+        radial-gradient(circle at 80% 18%, color-mix(in srgb, var(--theme-active-end) 24%, transparent), transparent 40%),
+        radial-gradient(circle at 20% 85%, color-mix(in srgb, var(--theme-primary-top) 22%, transparent), transparent 45%),
+        linear-gradient(135deg, var(--theme-bg-1) 0%, var(--theme-bg-2) 50%, var(--theme-bg-3) 100%);
     }
     .login-card {
       width: 100%;
       max-width: 410px;
       background: rgba(255, 255, 255, 0.95);
-      border: 1px solid rgba(74, 20, 99, 0.24);
+      border: 1px solid color-mix(in srgb, var(--theme-primary-top) 25%, transparent);
       border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 16px 38px rgba(44, 9, 62, 0.18);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.16);
     }
     .login-header {
-      background: linear-gradient(180deg, #4a1463 0%, #3b0e52 55%, #2c093e 100%);
+      background: linear-gradient(180deg, var(--theme-primary-top) 0%, var(--theme-primary-mid) 55%, var(--theme-primary-bot) 100%);
       color: #ffffff;
       padding: 22px 24px;
       text-align: center;
@@ -82,30 +95,30 @@
       border: 1px solid rgba(255, 255, 255, 0.28);
     }
     .login-title { font-size: 1.1875rem; font-weight: 900; letter-spacing: 0.4px; }
-    .login-sub { font-size: 0.72rem; color: #f5d0fe; margin-top: 4px; font-weight: 600; }
+    .login-sub { font-size: 0.72rem; color: rgba(255, 255, 255, 0.85); margin-top: 4px; font-weight: 600; }
     .login-body { padding: 22px 24px 24px; }
     .login-group { margin-bottom: 14px; }
     .login-group label {
       display: block;
       font-size: 0.75rem;
       font-weight: 700;
-      color: #2c093e;
+      color: var(--theme-primary-bot);
       margin-bottom: 6px;
     }
     .login-group input {
       width: 100%;
       padding: 10px 12px;
-      border: 1px solid #c4b5fd;
+      border: 1px solid color-mix(in srgb, var(--theme-primary-top) 35%, #ffffff);
       border-radius: 8px;
       font-size: 0.85rem;
-      color: #1e1b4b;
+      color: var(--theme-text-main);
       background: #ffffff;
       outline: none;
       transition: 0.15s;
     }
     .login-group input:focus {
-      border-color: #4a1463;
-      box-shadow: 0 0 0 3px rgba(74, 20, 99, 0.12);
+      border-color: var(--theme-primary-top);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme-primary-top) 15%, transparent);
     }
     .login-error {
       display: none;
@@ -123,14 +136,14 @@
       padding: 11px 16px;
       border: none;
       border-radius: 8px;
-      background: linear-gradient(180deg, #4a1463 0%, #3b0e52 60%, #2c093e 100%);
+      background: linear-gradient(180deg, var(--theme-primary-top) 0%, var(--theme-primary-mid) 60%, var(--theme-primary-bot) 100%);
       color: #ffffff;
       font-size: 0.85rem;
       font-weight: 800;
       letter-spacing: 0.3px;
       cursor: pointer;
       transition: 0.15s;
-      box-shadow: 0 4px 12px rgba(44, 9, 62, 0.25);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
     }
     .login-btn:hover { filter: brightness(1.1); }
 
@@ -140,9 +153,9 @@
     /* TOPBAR */
     .topbar {
       height: 64px;
-      background: linear-gradient(90deg, rgba(245, 230, 255, 0.95) 0%, rgba(252, 231, 243, 0.93) 55%, rgba(243, 232, 255, 0.95) 100%);
+      background: linear-gradient(90deg, color-mix(in srgb, var(--theme-bg-1) 94%, #ffffff) 0%, color-mix(in srgb, var(--theme-bg-2) 94%, #ffffff) 55%, color-mix(in srgb, var(--theme-bg-3) 94%, #ffffff) 100%);
       backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(74, 20, 99, 0.18);
+      border-bottom: 1px solid color-mix(in srgb, var(--theme-primary-top) 20%, transparent);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -158,27 +171,27 @@
       width: 38px;
       height: 38px;
       border-radius: 8px;
-      background: rgba(74, 20, 99, 0.1);
-      color: #3b0e52;
+      background: color-mix(in srgb, var(--theme-primary-top) 12%, transparent);
+      color: var(--theme-primary-mid);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 1.25rem;
-      border: 1px solid rgba(74, 20, 99, 0.2);
+      border: 1px solid color-mix(in srgb, var(--theme-primary-top) 22%, transparent);
     }
-    .brand-divider { width: 1px; height: 30px; background: rgba(59, 14, 82, 0.25); }
-    .brand-title { font-size: 1.03rem; font-weight: 900; color: #2c093e; line-height: 1.15; letter-spacing: 0.3px; }
-    .brand-sub { font-size: 0.69rem; color: #4a1463; font-weight: 600; margin-top: 2px; }
-    .topbar-right { display: flex; align-items: center; gap: 14px; color: #2c093e; font-size: 0.85rem; font-weight: 700; }
-    .top-sep { width: 1px; height: 22px; background: rgba(59, 14, 82, 0.22); }
+    .brand-divider { width: 1px; height: 30px; background: color-mix(in srgb, var(--theme-primary-mid) 25%, transparent); }
+    .brand-title { font-size: 1.03rem; font-weight: 900; color: var(--theme-primary-bot); line-height: 1.15; letter-spacing: 0.3px; }
+    .brand-sub { font-size: 0.69rem; color: var(--theme-primary-top); font-weight: 600; margin-top: 2px; }
+    .topbar-right { display: flex; align-items: center; gap: 14px; color: var(--theme-primary-bot); font-size: 0.85rem; font-weight: 700; }
+    .top-sep { width: 1px; height: 22px; background: color-mix(in srgb, var(--theme-primary-mid) 22%, transparent); }
     .admin-badge {
       display: flex;
       align-items: center;
       gap: 8px;
       padding: 6px 14px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.75);
-      border: 1px solid rgba(74, 20, 99, 0.2);
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid color-mix(in srgb, var(--theme-primary-top) 22%, transparent);
       cursor: pointer;
     }
 
@@ -186,7 +199,7 @@
     .shell { display: flex; flex: 1; padding-top: 64px; min-height: 100vh; }
     .sidebar {
       width: 220px;
-      background: linear-gradient(180deg, #4a1463 0%, #3b0e52 52%, #2c093e 100%);
+      background: linear-gradient(180deg, var(--theme-primary-top) 0%, var(--theme-primary-mid) 52%, var(--theme-primary-bot) 100%);
       color: #f3e8ff;
       flex-shrink: 0;
       padding: 12px 10px;
@@ -196,7 +209,7 @@
       bottom: 0;
       overflow-y: auto;
       z-index: 30;
-      box-shadow: 4px 0 18px rgba(44, 9, 62, 0.22);
+      box-shadow: 4px 0 18px rgba(0, 0, 0, 0.22);
     }
     .menu-item {
       padding: 11px 14px;
@@ -209,21 +222,21 @@
       justify-content: space-between;
       cursor: pointer;
       transition: 0.15s;
-      color: #f5d0fe;
+      color: rgba(255, 255, 255, 0.88);
     }
     .menu-item-left { display: flex; align-items: center; gap: 10px; }
-    .menu-item:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
+    .menu-item:hover { background: rgba(255, 255, 255, 0.1); color: #ffffff; }
     .menu-item.active-parent {
-      background: linear-gradient(90deg, #a21caf 0%, #c026d3 100%);
+      background: linear-gradient(90deg, var(--theme-active-start) 0%, var(--theme-active-end) 100%);
       color: #ffffff;
       font-weight: 700;
-      box-shadow: 0 3px 10px rgba(192, 38, 211, 0.35);
+      box-shadow: 0 3px 10px color-mix(in srgb, var(--theme-active-end) 40%, transparent);
     }
     .sub-menu { padding: 3px 0 6px 6px; }
     .sub-item {
       padding: 8px 14px 8px 26px;
       font-size: 0.78rem;
-      color: #e9d5ff;
+      color: rgba(255, 255, 255, 0.82);
       cursor: pointer;
       border-radius: 7px;
       margin-bottom: 2px;
@@ -240,12 +253,12 @@
       display: inline-block;
       flex-shrink: 0;
     }
-    .sub-item:hover { color: #ffffff; background: rgba(255, 255, 255, 0.07); }
+    .sub-item:hover { color: #ffffff; background: rgba(255, 255, 255, 0.08); }
     .sub-item.active {
       color: #ffffff;
       font-weight: 700;
-      background: linear-gradient(90deg, #b026c7 0%, #c837db 100%);
-      box-shadow: 0 2px 8px rgba(176, 38, 199, 0.35);
+      background: linear-gradient(90deg, var(--theme-active-start) 0%, var(--theme-active-end) 100%);
+      box-shadow: 0 2px 8px color-mix(in srgb, var(--theme-active-end) 38%, transparent);
     }
 
     /* MAIN CONTENT */
@@ -255,7 +268,7 @@
 
     /* STATUS BONUS & KEEP & LOCK TABLE STYLES */
     .banner-header {
-      background: linear-gradient(180deg, #4a1463 0%, #3b0e52 55%, #2c093e 100%);
+      background: linear-gradient(180deg, var(--theme-primary-top) 0%, var(--theme-primary-mid) 55%, var(--theme-primary-bot) 100%);
       color: #ffffff;
       border-radius: 10px 10px 0 0;
       padding: 14px 20px;
@@ -287,16 +300,16 @@
       line-height: 1.15;
       flex-shrink: 0;
     }
-    .guarantee-seal strong { display: block; font-size: 0.875rem; color: #fde047; }
+    .guarantee-seal strong { display: block; font-size: 0.875rem; color: var(--theme-star-color); }
     .guarantee-seal span { font-size: 0.5625rem; letter-spacing: 1px; font-weight: 700; }
 
     .table-card {
       background: #ffffff;
-      border: 1px solid rgba(74, 20, 99, 0.22);
+      border: 1px solid color-mix(in srgb, var(--theme-primary-top) 22%, transparent);
       border-top: none;
       border-radius: 0 0 10px 10px;
       overflow-x: auto;
-      box-shadow: 0 8px 24px rgba(44, 9, 62, 0.1);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.09);
     }
     table.bonus-table {
       width: 100%;
@@ -304,7 +317,7 @@
       font-size: calc(var(--table-font-size) * var(--app-font-scale));
     }
     table.bonus-table thead th {
-      background: linear-gradient(180deg, #4a1463 0%, #3b0e52 55%, #2c093e 100%);
+      background: linear-gradient(180deg, var(--theme-primary-top) 0%, var(--theme-primary-mid) 55%, var(--theme-primary-bot) 100%);
       color: #ffffff;
       padding: 11px 14px;
       font-size: 0.72rem;
@@ -317,17 +330,17 @@
     table.bonus-table thead th:nth-child(2) { text-align: left; }
     table.bonus-table tbody td {
       padding: 10px 14px;
-      border-bottom: 1px solid #e9d5ff;
-      border-right: 1px solid #e9d5ff;
+      border-bottom: 1px solid color-mix(in srgb, var(--theme-primary-top) 16%, #ffffff);
+      border-right: 1px solid color-mix(in srgb, var(--theme-primary-top) 16%, #ffffff);
       vertical-align: middle;
       background: #ffffff;
     }
     table.bonus-table tbody td:last-child { border-right: none; }
     table.bonus-table tbody tr:last-child td { border-bottom: none; }
-    .col-no { text-align: center; width: 65px; color: #3b0e52; font-weight: 700; }
-    .col-nama { text-align: left; font-weight: 600; color: #1e1b4b; }
-    .col-id { text-align: center; width: 130px; font-weight: 700; color: #1e1b4b; }
-    .col-amount { text-align: center; width: 140px; font-weight: 700; color: #1e1b4b; }
+    .col-no { text-align: center; width: 65px; color: var(--theme-primary-mid); font-weight: 700; }
+    .col-nama { text-align: left; font-weight: 600; color: var(--theme-text-main); }
+    .col-id { text-align: center; width: 130px; font-weight: 700; color: var(--theme-text-main); }
+    .col-amount { text-align: center; width: 140px; font-weight: 700; color: var(--theme-text-main); }
     .col-status { text-align: center; width: 175px; }
 
     .status-select {
@@ -343,15 +356,19 @@
     .st-withdrawal { background: #dcfce7; color: #15803d; border: 1px solid #4ade80; }
     .st-keep { background: #fef3c7; color: #b45309; border: 1px solid #fbbf24; }
     .st-lock { background: #fee2e2; color: #dc2626; border: 1px solid #f87171; }
-    .st-process { background: #f3e8ff; color: #3b0e52; border: 1px solid #c084fc; }
+    .st-process {
+      background: color-mix(in srgb, var(--theme-primary-top) 12%, #ffffff);
+      color: var(--theme-primary-mid);
+      border: 1px solid color-mix(in srgb, var(--theme-primary-top) 35%, #ffffff);
+    }
 
     /* TETAPAN UNIFIED PANEL */
     .editor-box, .vip-settings-panel {
       background: rgba(255, 255, 255, 0.95);
-      border: 1px solid rgba(74, 20, 99, 0.22);
+      border: 1px solid color-mix(in srgb, var(--theme-primary-top) 22%, transparent);
       border-radius: 12px;
       padding: 20px;
-      box-shadow: 0 8px 24px rgba(44, 9, 62, 0.09);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
       margin-bottom: 16px;
     }
     .settings-tabs {
@@ -360,12 +377,12 @@
       flex-wrap: wrap;
       margin-bottom: 16px;
       padding-bottom: 12px;
-      border-bottom: 1px solid #e9d5ff;
+      border-bottom: 1px solid color-mix(in srgb, var(--theme-primary-top) 20%, #ffffff);
     }
     .settings-tab-btn {
-      background: #f3e8ff;
-      color: #3b0e52;
-      border: 1px solid #d8b4fe;
+      background: color-mix(in srgb, var(--theme-primary-top) 10%, #ffffff);
+      color: var(--theme-primary-mid);
+      border: 1px solid color-mix(in srgb, var(--theme-primary-top) 28%, #ffffff);
       padding: 8px 14px;
       border-radius: 7px;
       font-size: 0.78rem;
@@ -374,22 +391,22 @@
       transition: 0.15s;
     }
     .settings-tab-btn.active {
-      background: linear-gradient(180deg, #4a1463 0%, #3b0e52 60%, #2c093e 100%);
+      background: linear-gradient(180deg, var(--theme-primary-top) 0%, var(--theme-primary-mid) 60%, var(--theme-primary-bot) 100%);
       color: #ffffff;
-      border-color: #3b0e52;
+      border-color: var(--theme-primary-mid);
     }
     .settings-section { display: none; }
     .settings-section.active { display: block; }
     .editor-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
     .editor-row input, .editor-row select {
       padding: 8px 10px;
-      border: 1px solid #c4b5fd;
+      border: 1px solid color-mix(in srgb, var(--theme-primary-top) 35%, #ffffff);
       border-radius: 6px;
       font-size: 0.8125rem;
       background: #ffffff;
     }
     .btn-purple {
-      background: linear-gradient(180deg, #4a1463 0%, #3b0e52 60%, #2c093e 100%);
+      background: linear-gradient(180deg, var(--theme-primary-top) 0%, var(--theme-primary-mid) 60%, var(--theme-primary-bot) 100%);
       color: #ffffff;
       border: none;
       padding: 8px 14px;
@@ -425,8 +442,8 @@
       gap: 8px;
       align-items: center;
       padding: 8px;
-      border-bottom: 1px solid #f3e8ff;
-      background: #faf5ff;
+      border-bottom: 1px solid color-mix(in srgb, var(--theme-primary-top) 14%, #ffffff);
+      background: color-mix(in srgb, var(--theme-primary-top) 6%, #ffffff);
       border-radius: 6px;
       margin-bottom: 6px;
     }
@@ -436,16 +453,16 @@
     .edit-row-card input, .edit-row-card select {
       width: 100%;
       padding: 6px 8px;
-      border: 1px solid #c4b5fd;
+      border: 1px solid color-mix(in srgb, var(--theme-primary-top) 32%, #ffffff);
       border-radius: 5px;
       font-size: 0.78rem;
       background: #ffffff;
     }
     .vip-formula-hint {
       font-size: 0.72rem;
-      color: #3b0e52;
-      background: #f3e8ff;
-      border: 1px solid rgba(74, 20, 99, 0.25);
+      color: var(--theme-primary-mid);
+      background: color-mix(in srgb, var(--theme-primary-top) 10%, #ffffff);
+      border: 1px solid color-mix(in srgb, var(--theme-primary-top) 25%, transparent);
       padding: 7px 12px;
       border-radius: 6px;
       margin-bottom: 12px;
@@ -457,41 +474,91 @@
       gap: 10px;
       margin-bottom: 14px;
     }
-    .vip-field label { display: block; font-size: 0.6875rem; font-weight: 700; color: #2c093e; margin-bottom: 4px; }
+    .vip-field label { display: block; font-size: 0.6875rem; font-weight: 700; color: var(--theme-primary-bot); margin-bottom: 4px; }
     .vip-field input, .vip-field select {
       width: 100%;
       padding: 7px 9px;
-      border: 1px solid #c4b5fd;
+      border: 1px solid color-mix(in srgb, var(--theme-primary-top) 32%, #ffffff);
       border-radius: 6px;
       font-size: 0.78rem;
       background: #ffffff;
     }
+    .vip-field input[type="color"] {
+      height: 36px;
+      padding: 3px 5px;
+      cursor: pointer;
+    }
+    .color-input-wrap {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .color-input-wrap input[type="color"] {
+      width: 48px;
+      flex-shrink: 0;
+    }
+    .color-input-wrap input[type="text"] {
+      flex: 1;
+      text-transform: uppercase;
+      font-family: monospace;
+    }
+    .preset-theme-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .preset-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid color-mix(in srgb, var(--theme-primary-top) 28%, #ffffff);
+      background: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--theme-text-main);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .preset-chip:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+    }
+    .preset-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(0,0,0,0.2);
+    }
     .vip-edit-table-wrap { width: 100%; overflow-x: auto; margin-bottom: 12px; }
     .vip-edit-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; background: #ffffff; }
     .vip-edit-table th {
-      background: #f3e8ff;
-      color: #2c093e;
+      background: color-mix(in srgb, var(--theme-primary-top) 12%, #ffffff);
+      color: var(--theme-primary-bot);
       padding: 8px;
-      border: 1px solid #d8b4fe;
+      border: 1px solid color-mix(in srgb, var(--theme-primary-top) 25%, #ffffff);
       font-size: 0.6875rem;
       text-align: center;
     }
-    .vip-edit-table td { padding: 6px; border: 1px solid #e9d5ff; text-align: center; }
+    .vip-edit-table td { padding: 6px; border: 1px solid color-mix(in srgb, var(--theme-primary-top) 18%, #ffffff); text-align: center; }
     .vip-edit-table input, .vip-edit-table select {
       width: 100%;
       padding: 5px 6px;
-      border: 1px solid #d8b4fe;
+      border: 1px solid color-mix(in srgb, var(--theme-primary-top) 28%, #ffffff);
       border-radius: 4px;
       font-size: 0.75rem;
     }
-    .vip-auto-field { background: #faf5ff; font-weight: 700; color: #2c093e; }
+    .vip-auto-field { background: color-mix(in srgb, var(--theme-primary-top) 7%, #ffffff); font-weight: 700; color: var(--theme-primary-bot); }
     .vip-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .vip-saved-msg { font-size: 0.75rem; font-weight: 700; color: #15803d; }
 
     /* FONT PREVIEW BOX */
     .font-preview-box {
-      background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
-      border: 1px solid #d8b4fe;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--theme-primary-top) 6%, #ffffff) 0%, color-mix(in srgb, var(--theme-primary-top) 12%, #ffffff) 100%);
+      border: 1px solid color-mix(in srgb, var(--theme-primary-top) 25%, #ffffff);
       border-radius: 10px;
       padding: 14px 16px;
       margin-bottom: 14px;
@@ -499,23 +566,23 @@
     .font-preview-title {
       font-size: calc(var(--vip-heading-size) * var(--app-font-scale));
       font-weight: 900;
-      color: #3b0e52;
+      color: var(--theme-heading-color);
       margin-bottom: 4px;
     }
     .font-preview-sub {
       font-size: calc(var(--table-font-size) * var(--app-font-scale));
-      color: #1e1b4b;
+      color: var(--theme-text-main);
       font-weight: 600;
     }
 
     /* POSTER INSTRUCTION VIP2 & VIP3 */
     .vip-poster {
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.82);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(74, 20, 99, 0.2);
+      border: 1px solid color-mix(in srgb, var(--theme-primary-top) 22%, transparent);
       border-radius: 14px;
       padding: 20px 22px 16px;
-      box-shadow: 0 12px 32px rgba(44, 9, 62, 0.12);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.11);
     }
     .vip-top {
       display: grid;
@@ -528,7 +595,7 @@
     .vip-heading {
       font-size: calc(var(--vip-heading-size) * var(--app-font-scale));
       font-weight: 900;
-      color: #3b0e52;
+      color: var(--theme-heading-color);
       letter-spacing: 0.4px;
       line-height: 1.1;
       text-transform: uppercase;
@@ -538,14 +605,14 @@
       align-items: center;
       gap: 11px;
       font-size: 0.75rem;
-      color: #1e1b4b;
+      color: var(--theme-text-main);
       line-height: 1.35;
     }
     .vip-avatar-circle {
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      background: linear-gradient(180deg, #4a1463 0%, #2c093e 100%);
+      background: linear-gradient(180deg, var(--theme-primary-top) 0%, var(--theme-primary-bot) 100%);
       color: #ffffff;
       display: flex;
       align-items: center;
@@ -557,7 +624,7 @@
     .vip-logo {
       font-size: calc(var(--vip-logo-size) * var(--app-font-scale));
       font-weight: 900;
-      color: #3b0e52;
+      color: var(--theme-heading-color);
       letter-spacing: -1.5px;
       line-height: 0.95;
       user-select: none;
@@ -565,8 +632,8 @@
     }
     .vip-id-card {
       justify-self: end;
-      background: rgba(255, 255, 255, 0.75);
-      border: 1px solid rgba(74, 20, 99, 0.22);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid color-mix(in srgb, var(--theme-primary-top) 22%, transparent);
       border-radius: 10px;
       padding: 10px 14px;
       display: flex;
@@ -578,16 +645,16 @@
       width: 34px;
       height: 34px;
       border-radius: 8px;
-      background: rgba(59, 14, 82, 0.12);
-      color: #3b0e52;
+      background: color-mix(in srgb, var(--theme-primary-mid) 12%, transparent);
+      color: var(--theme-primary-mid);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 1.0625rem;
       flex-shrink: 0;
     }
-    .vip-id-label { font-size: 0.875rem; font-weight: 800; color: #1e1b4b; line-height: 1.2; }
-    .vip-id-code { font-size: 0.72rem; font-weight: 700; color: #3b0e52; margin-top: 2px; }
+    .vip-id-label { font-size: 0.875rem; font-weight: 800; color: var(--theme-text-main); line-height: 1.2; }
+    .vip-id-code { font-size: 0.72rem; font-weight: 700; color: var(--theme-primary-mid); margin-top: 2px; }
 
     /* TABLE IN POSTER */
     .vip-table-wrap { width: 100%; overflow-x: auto; border-radius: 8px; overflow: hidden; }
@@ -597,7 +664,7 @@
       font-size: calc(var(--table-font-size) * var(--app-font-scale));
     }
     .vip-table thead th {
-      background: linear-gradient(180deg, #4a1463 0%, #3b0e52 55%, #2c093e 100%);
+      background: linear-gradient(180deg, var(--theme-primary-top) 0%, var(--theme-primary-mid) 55%, var(--theme-primary-bot) 100%);
       color: #ffffff;
       padding: 10px 8px;
       font-size: 0.656rem;
@@ -612,15 +679,15 @@
     .vip-table tbody td {
       padding: 10px 10px;
       text-align: center;
-      border-bottom: 1px solid rgba(74, 20, 99, 0.14);
-      border-right: 1px solid rgba(74, 20, 99, 0.12);
+      border-bottom: 1px solid color-mix(in srgb, var(--theme-primary-top) 14%, transparent);
+      border-right: 1px solid color-mix(in srgb, var(--theme-primary-top) 12%, transparent);
       font-weight: 700;
-      color: #1e1b4b;
-      background: rgba(255, 255, 255, 0.9);
+      color: var(--theme-text-main);
+      background: rgba(255, 255, 255, 0.92);
     }
-    .vip-table tbody tr:nth-child(even) td { background: rgba(250, 245, 255, 0.85); }
+    .vip-table tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--theme-primary-top) 5%, #ffffff); }
     .vip-table tbody td:last-child { border-right: none; }
-    .vip-table tbody td:first-child { font-weight: 800; color: #2c093e; }
+    .vip-table tbody td:first-child { font-weight: 800; color: var(--theme-primary-bot); }
 
     .vip-badge-avail {
       display: inline-block;
@@ -646,9 +713,9 @@
     }
     .vip-badge-process {
       display: inline-block;
-      background: #f3e8ff;
-      color: #3b0e52;
-      border: 1px solid #d8b4fe;
+      background: color-mix(in srgb, var(--theme-primary-top) 12%, #ffffff);
+      color: var(--theme-primary-mid);
+      border: 1px solid color-mix(in srgb, var(--theme-primary-top) 32%, #ffffff);
       border-radius: 5px;
       padding: 3px 9px;
       font-size: 0.656rem;
@@ -664,7 +731,7 @@
       gap: 10px;
     }
     .vip-meta-cell {
-      background: linear-gradient(180deg, #4a1463 0%, #3b0e52 55%, #2c093e 100%);
+      background: linear-gradient(180deg, var(--theme-primary-top) 0%, var(--theme-primary-mid) 55%, var(--theme-primary-bot) 100%);
       color: #ffffff;
       border-radius: 8px;
       padding: 11px 10px;
@@ -674,18 +741,18 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      box-shadow: 0 4px 12px rgba(44, 9, 62, 0.22);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     }
     .vip-meta-title { font-size: 0.625rem; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; }
-    .vip-meta-val { font-size: 0.75rem; font-weight: 800; color: #fdf4ff; }
-    .vip-stars { color: #facc15; font-size: 0.8125rem; letter-spacing: 2px; line-height: 1.1; }
+    .vip-meta-val { font-size: 0.75rem; font-weight: 800; color: #ffffff; }
+    .vip-stars { color: var(--theme-star-color); font-size: 0.8125rem; letter-spacing: 2px; line-height: 1.1; }
     .vip-meta-icon { font-size: 1.125rem; line-height: 1.1; }
 
     /* BOTTOM NOTED & ADDRESS BARS */
     .vip-bottom-info { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
     .vip-note-bar, .vip-address-bar {
-      background: rgba(255, 255, 255, 0.75);
-      border: 1px solid rgba(74, 20, 99, 0.18);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid color-mix(in srgb, var(--theme-primary-top) 20%, transparent);
       border-radius: 8px;
       padding: 10px 14px;
       display: flex;
@@ -693,13 +760,13 @@
       gap: 12px;
       font-size: calc(var(--info-bar-size) * var(--app-font-scale));
       font-weight: 800;
-      color: #1e1b4b;
+      color: var(--theme-text-main);
       line-height: 1.35;
     }
-    .vip-bar-ico { font-size: 1.25rem; color: #3b0e52; flex-shrink: 0; }
+    .vip-bar-ico { font-size: 1.25rem; color: var(--theme-primary-mid); flex-shrink: 0; }
     .vip-footer {
       margin-top: 12px;
-      background: linear-gradient(180deg, #4a1463 0%, #3b0e52 55%, #2c093e 100%);
+      background: linear-gradient(180deg, var(--theme-primary-top) 0%, var(--theme-primary-mid) 55%, var(--theme-primary-bot) 100%);
       color: #ffffff;
       text-align: center;
       padding: 9px 14px;
@@ -779,10 +846,10 @@
           <span id="arrow-instructions">&#8963;</span>
         </div>
         <div class="sub-menu" id="instructionsSubMenu">
-          <div class="sub-item" id="sub-instruction-vip2" onclick="openTab('instruction-vip2')">
+          <div class="sub-item active" id="sub-instruction-vip2" onclick="openTab('instruction-vip2')">
             <span class="sub-dot"></span><span>Instruction VIP2</span>
           </div>
-          <div class="sub-item active" id="sub-instruction-vip3" onclick="openTab('instruction-vip3')">
+          <div class="sub-item" id="sub-instruction-vip3" onclick="openTab('instruction-vip3')">
             <span class="sub-dot"></span><span>Instruction VIP3</span>
           </div>
           <div class="sub-item" id="sub-keep-lock" onclick="openTab('keep-lock')">
@@ -855,7 +922,7 @@
         </section>
 
         <!-- 2. INSTRUCTION VIP2 -->
-        <section id="view-instruction-vip2" class="page-view">
+        <section id="view-instruction-vip2" class="page-view active">
           <div class="vip-poster">
             <div class="vip-top">
               <div class="vip-left-block">
@@ -863,8 +930,8 @@
                 <div class="vip-requested">
                   <div class="vip-avatar-circle">&#128100;</div>
                   <div>
-                    <div style="font-size:0.656rem; font-weight:800; color:#2c093e;">INSTRUCTION REQUESTED BY:</div>
-                    <div id="viewVip2RequestedBy" style="font-size:0.78rem; font-weight:600; color:#1e1b4b;">Siti Maryam</div>
+                    <div style="font-size:0.656rem; font-weight:800; color:var(--theme-primary-bot);">INSTRUCTION REQUESTED BY:</div>
+                    <div id="viewVip2RequestedBy" style="font-size:0.78rem; font-weight:600;">Siti Maryam</div>
                   </div>
                 </div>
               </div>
@@ -931,12 +998,12 @@
               </div>
             </div>
 
-            <div class="vip-footer">&copy; 2026 VTALENT BUSINESS SDN. BHD. All Rights Reserved.</div>
+            <div class="vip-footer" id="viewVip2Footer">&copy; 2026 VTALENT BUSINESS SDN. BHD. All Rights Reserved.</div>
           </div>
         </section>
 
         <!-- 3. INSTRUCTION VIP3 -->
-        <section id="view-instruction-vip3" class="page-view active">
+        <section id="view-instruction-vip3" class="page-view">
           <div class="vip-poster">
             <div class="vip-top">
               <div class="vip-left-block">
@@ -944,8 +1011,8 @@
                 <div class="vip-requested">
                   <div class="vip-avatar-circle">&#128100;</div>
                   <div>
-                    <div style="font-size:0.656rem; font-weight:800; color:#2c093e;">INSTRUCTION REQUESTED BY:</div>
-                    <div id="viewVip3RequestedBy" style="font-size:0.78rem; font-weight:600; color:#1e1b4b;">Siti Maryam</div>
+                    <div style="font-size:0.656rem; font-weight:800; color:var(--theme-primary-bot);">INSTRUCTION REQUESTED BY:</div>
+                    <div id="viewVip3RequestedBy" style="font-size:0.78rem; font-weight:600;">Siti Maryam</div>
                   </div>
                 </div>
               </div>
@@ -1012,7 +1079,7 @@
               </div>
             </div>
 
-            <div class="vip-footer">&copy; 2026 VTALENT BUSINESS SDN. BHD. All Rights Reserved.</div>
+            <div class="vip-footer" id="viewVip3Footer">&copy; 2026 VTALENT BUSINESS SDN. BHD. All Rights Reserved.</div>
           </div>
         </section>
 
@@ -1047,12 +1114,13 @@
         <!-- 5. TETAPAN TERPUSAT DI SIDEBAR -->
         <section id="view-tetapan" class="page-view">
           <div class="editor-box">
-            <h3 style="margin-bottom:10px; color:#2c093e;">Pusat Tetapan (Sidebar)</h3>
+            <h3 style="margin-bottom:10px; color:var(--theme-primary-bot);">Pusat Tetapan (Sidebar)</h3>
             <div class="settings-tabs">
               <button class="settings-tab-btn active" id="tabBtn-vip2" onclick="switchSettingsSection('vip2')">Setting VIP2</button>
               <button class="settings-tab-btn" id="tabBtn-vip3" onclick="switchSettingsSection('vip3')">Setting VIP3</button>
               <button class="settings-tab-btn" id="tabBtn-keeplock" onclick="switchSettingsSection('keeplock')">Setting Keep &amp; Lock</button>
               <button class="settings-tab-btn" id="tabBtn-bonus" onclick="switchSettingsSection('bonus')">Setting Status Bonus</button>
+              <button class="settings-tab-btn" id="tabBtn-theme" onclick="switchSettingsSection('theme')">Warna &amp; Footer</button>
               <button class="settings-tab-btn" id="tabBtn-font" onclick="switchSettingsSection('font')">Font &amp; Ukuran</button>
               <button class="settings-tab-btn" id="tabBtn-admin" onclick="switchSettingsSection('admin')">Nama Admin</button>
             </div>
@@ -1205,6 +1273,124 @@
               <div id="manageListArea" style="font-size:0.78rem;"></div>
             </div>
 
+            <!-- SETTING WARNA & FOOTER -->
+            <div class="settings-section" id="sec-theme">
+              <div class="vip-formula-hint">
+                Pilih <strong>Preset Tema</strong> atau ubah warna setiap elemen secara bebas (Sidebar, Header Tabel, Kartu Meta, Latar Belakang, Teks) serta edit <strong>Teks Footer Hak Cipta</strong>.
+              </div>
+
+              <div class="preset-theme-bar">
+                <button type="button" class="preset-chip" onclick="applyThemePreset('purple')">
+                  <span class="preset-dot" style="background:#4a1463;"></span> Ungu Kerajaan (Default)
+                </button>
+                <button type="button" class="preset-chip" onclick="applyThemePreset('navy')">
+                  <span class="preset-dot" style="background:#1e3a8a;"></span> Biru Korporat
+                </button>
+                <button type="button" class="preset-chip" onclick="applyThemePreset('emerald')">
+                  <span class="preset-dot" style="background:#065f46;"></span> Hijau Zamrud
+                </button>
+                <button type="button" class="preset-chip" onclick="applyThemePreset('crimson')">
+                  <span class="preset-dot" style="background:#881337;"></span> Merah Marun
+                </button>
+                <button type="button" class="preset-chip" onclick="applyThemePreset('darkgold')">
+                  <span class="preset-dot" style="background:#18181b;"></span> Hitam Elegan &amp; Emas
+                </button>
+              </div>
+
+              <div class="vip-settings-grid">
+                <div class="vip-field">
+                  <label>Warna Utama Atas (Sidebar, Tabel, Kartu)</label>
+                  <div class="color-input-wrap">
+                    <input type="color" id="cfgColPrimaryTop" oninput="syncColorHex('cfgColPrimaryTop')">
+                    <input type="text" id="cfgColPrimaryTopHex" oninput="syncColorPicker('cfgColPrimaryTop')">
+                  </div>
+                </div>
+
+                <div class="vip-field">
+                  <label>Warna Utama Tengah</label>
+                  <div class="color-input-wrap">
+                    <input type="color" id="cfgColPrimaryMid" oninput="syncColorHex('cfgColPrimaryMid')">
+                    <input type="text" id="cfgColPrimaryMidHex" oninput="syncColorPicker('cfgColPrimaryMid')">
+                  </div>
+                </div>
+
+                <div class="vip-field">
+                  <label>Warna Utama Bawah (Gradasi Gelap)</label>
+                  <div class="color-input-wrap">
+                    <input type="color" id="cfgColPrimaryBot" oninput="syncColorHex('cfgColPrimaryBot')">
+                    <input type="text" id="cfgColPrimaryBotHex" oninput="syncColorPicker('cfgColPrimaryBot')">
+                  </div>
+                </div>
+
+                <div class="vip-field">
+                  <label>Warna Menu Aktif Sidebar (Kiri)</label>
+                  <div class="color-input-wrap">
+                    <input type="color" id="cfgColActiveStart" oninput="syncColorHex('cfgColActiveStart')">
+                    <input type="text" id="cfgColActiveStartHex" oninput="syncColorPicker('cfgColActiveStart')">
+                  </div>
+                </div>
+
+                <div class="vip-field">
+                  <label>Warna Menu Aktif Sidebar (Kanan)</label>
+                  <div class="color-input-wrap">
+                    <input type="color" id="cfgColActiveEnd" oninput="syncColorHex('cfgColActiveEnd')">
+                    <input type="text" id="cfgColActiveEndHex" oninput="syncColorPicker('cfgColActiveEnd')">
+                  </div>
+                </div>
+
+                <div class="vip-field">
+                  <label>Warna Latar Belakang 1</label>
+                  <div class="color-input-wrap">
+                    <input type="color" id="cfgColBg1" oninput="syncColorHex('cfgColBg1')">
+                    <input type="text" id="cfgColBg1Hex" oninput="syncColorPicker('cfgColBg1')">
+                  </div>
+                </div>
+
+                <div class="vip-field">
+                  <label>Warna Latar Belakang 2</label>
+                  <div class="color-input-wrap">
+                    <input type="color" id="cfgColBg2" oninput="syncColorHex('cfgColBg2')">
+                    <input type="text" id="cfgColBg2Hex" oninput="syncColorPicker('cfgColBg2')">
+                  </div>
+                </div>
+
+                <div class="vip-field">
+                  <label>Warna Tajuk &amp; Logo Brand (vivo)</label>
+                  <div class="color-input-wrap">
+                    <input type="color" id="cfgColHeading" oninput="syncColorHex('cfgColHeading')">
+                    <input type="text" id="cfgColHeadingHex" oninput="syncColorPicker('cfgColHeading')">
+                  </div>
+                </div>
+
+                <div class="vip-field">
+                  <label>Warna Teks Utama Halaman</label>
+                  <div class="color-input-wrap">
+                    <input type="color" id="cfgColTextMain" oninput="syncColorHex('cfgColTextMain')">
+                    <input type="text" id="cfgColTextMainHex" oninput="syncColorPicker('cfgColTextMain')">
+                  </div>
+                </div>
+
+                <div class="vip-field">
+                  <label>Warna Bintang &amp; Aksen</label>
+                  <div class="color-input-wrap">
+                    <input type="color" id="cfgColStar" oninput="syncColorHex('cfgColStar')">
+                    <input type="text" id="cfgColStarHex" oninput="syncColorPicker('cfgColStar')">
+                  </div>
+                </div>
+
+                <div class="vip-field" style="grid-column: 1 / -1;">
+                  <label for="cfgFooterCopyrightText">Teks Footer Bawah (Hak Cipta)</label>
+                  <input type="text" id="cfgFooterCopyrightText" placeholder="© 2026 VTALENT BUSINESS SDN. BHD. All Rights Reserved." oninput="previewThemeSettings()">
+                </div>
+              </div>
+
+              <div class="vip-actions">
+                <button class="btn-purple" onclick="saveThemeSettings()">Simpan Warna &amp; Footer</button>
+                <button class="btn-gray" onclick="resetThemeSettings()">Reset Warna Default</button>
+                <span class="vip-saved-msg" id="themeSavedMsg"></span>
+              </div>
+            </div>
+
             <!-- SETTING FONT & UKURAN (GLOBAL SEMUA ELEMEN) -->
             <div class="settings-section" id="sec-font">
               <div class="vip-formula-hint">
@@ -1297,8 +1483,8 @@
         <!-- 6. RINGKASAN -->
         <section id="view-ringkasan" class="page-view">
           <div class="editor-box">
-            <h3 style="margin-bottom:8px; color:#2c093e;">Ringkasan Status Bonus Special</h3>
-            <p id="summaryText" style="font-size:0.8125rem; color:#3b0e52;"></p>
+            <h3 style="margin-bottom:8px; color:var(--theme-primary-bot);">Ringkasan Status Bonus Special</h3>
+            <p id="summaryText" style="font-size:0.8125rem; color:var(--theme-primary-mid);"></p>
             <button class="btn-purple" style="margin-top:12px;" onclick="openTab('status-bonus')">Kembali ke Status Bonus</button>
           </div>
         </section>
@@ -1313,6 +1499,7 @@
     const KEEPLOCK_STORAGE_KEY = "ppkKeepLockV3";
     const ADMIN_NAME_STORAGE_KEY = "ppkAdminDisplayNameV1";
     const FONT_SETTINGS_STORAGE_KEY = "ppkGlobalFontSettingsV1";
+    const THEME_SETTINGS_STORAGE_KEY = "ppkGlobalThemeSettingsV1";
     const SESSION_KEY = "ppkLoggedInUserV1";
 
     const LOGIN_CREDS = { username: "Rdmas", password: "Nyx777" };
@@ -1325,6 +1512,77 @@
       vipLogoSize: 46,
       tableFontSize: 12.5,
       infoBarSize: 11
+    };
+
+    const DEFAULT_THEME_SETTINGS = {
+      primaryTop: "#4a1463",
+      primaryMid: "#3b0e52",
+      primaryBot: "#2c093e",
+      activeStart: "#a21caf",
+      activeEnd: "#c026d3",
+      bg1: "#f3e8ff",
+      bg2: "#fae8ff",
+      bg3: "#ede9fe",
+      headingColor: "#3b0e52",
+      textMain: "#1e1b4b",
+      starColor: "#facc15",
+      footerText: "© 2026 VTALENT BUSINESS SDN. BHD. All Rights Reserved."
+    };
+
+    const THEME_PRESETS = {
+      purple: { ...DEFAULT_THEME_SETTINGS },
+      navy: {
+        primaryTop: "#1e3a8a",
+        primaryMid: "#1e40af",
+        primaryBot: "#172554",
+        activeStart: "#2563eb",
+        activeEnd: "#0284c7",
+        bg1: "#eff6ff",
+        bg2: "#e0f2fe",
+        bg3: "#dbeafe",
+        headingColor: "#1e3a8a",
+        textMain: "#0f172a",
+        starColor: "#facc15"
+      },
+      emerald: {
+        primaryTop: "#065f46",
+        primaryMid: "#047857",
+        primaryBot: "#022c22",
+        activeStart: "#059669",
+        activeEnd: "#10b981",
+        bg1: "#ecfdf5",
+        bg2: "#d1fae5",
+        bg3: "#f0fdf4",
+        headingColor: "#065f46",
+        textMain: "#064e3b",
+        starColor: "#fde047"
+      },
+      crimson: {
+        primaryTop: "#881337",
+        primaryMid: "#9f1239",
+        primaryBot: "#4c0519",
+        activeStart: "#e11d48",
+        activeEnd: "#f43f5e",
+        bg1: "#fff1f2",
+        bg2: "#ffe4e6",
+        bg3: "#fce7f3",
+        headingColor: "#881337",
+        textMain: "#4c0519",
+        starColor: "#facc15"
+      },
+      darkgold: {
+        primaryTop: "#27272a",
+        primaryMid: "#18181b",
+        primaryBot: "#09090b",
+        activeStart: "#b45309",
+        activeEnd: "#d97706",
+        bg1: "#f4f4f5",
+        bg2: "#fef3c7",
+        bg3: "#e4e4e7",
+        headingColor: "#18181b",
+        textMain: "#18181b",
+        starColor: "#fbbf24"
+      }
     };
 
     const DEFAULT_DATA = {
@@ -1361,7 +1619,7 @@
         { option: "B", capital: "RM400", commission: "30%", profit: "RM120", bonus: "RM6", withdrawal: "RM526", status: "AVAILABLE" },
         { option: "C", capital: "RM1,500", commission: "40%", profit: "RM600", bonus: "RM90", withdrawal: "RM2,190", status: "AVAILABLE" },
         { option: "D", capital: "RM2,500", commission: "40%", profit: "RM1,000", bonus: "RM180", withdrawal: "RM3,680", status: "AVAILABLE" },
-        { option: "E", capital: "RM3,500", commission: "40%", profit: "RM1,400", bonus: "RM540", withdrawal: "RM5,440", status: "AVAILABLE" }
+        { option: "E", capital: "RM5,000", commission: "50%", profit: "RM2,500", bonus: "RM540", withdrawal: "RM8,040", status: "AVAILABLE" }
       ]
     };
 
@@ -1408,6 +1666,11 @@
       return (upper === "LOCK" || upper === "LOCKED" || upper === "UNAVAILABLE") ? "UNAVAILABLE" : st;
     }
 
+    let themeSettings = Object.assign(
+      {},
+      DEFAULT_THEME_SETTINGS,
+      JSON.parse(localStorage.getItem(THEME_SETTINGS_STORAGE_KEY) || "null")
+    );
     let fontSettings = Object.assign(
       {},
       DEFAULT_FONT_SETTINGS,
@@ -1442,6 +1705,110 @@
       vipConfigs[k].draftOptions = JSON.parse(JSON.stringify(vipConfigs[k].state.options));
     });
 
+    /* THEME & FOOTER FUNCTIONS */
+    function applyThemeSettingsToDOM(cfg) {
+      const root = document.documentElement;
+      root.style.setProperty("--theme-primary-top", cfg.primaryTop);
+      root.style.setProperty("--theme-primary-mid", cfg.primaryMid);
+      root.style.setProperty("--theme-primary-bot", cfg.primaryBot);
+      root.style.setProperty("--theme-active-start", cfg.activeStart);
+      root.style.setProperty("--theme-active-end", cfg.activeEnd);
+      root.style.setProperty("--theme-bg-1", cfg.bg1);
+      root.style.setProperty("--theme-bg-2", cfg.bg2);
+      root.style.setProperty("--theme-bg-3", cfg.bg3 || cfg.bg1);
+      root.style.setProperty("--theme-heading-color", cfg.headingColor);
+      root.style.setProperty("--theme-text-main", cfg.textMain);
+      root.style.setProperty("--theme-star-color", cfg.starColor);
+
+      const footerText = cfg.footerText || DEFAULT_THEME_SETTINGS.footerText;
+      const f2 = document.getElementById("viewVip2Footer");
+      const f3 = document.getElementById("viewVip3Footer");
+      if (f2) f2.textContent = footerText;
+      if (f3) f3.textContent = footerText;
+    }
+
+    function setColorPair(baseId, hexVal) {
+      const picker = document.getElementById(baseId);
+      const hexInput = document.getElementById(baseId + "Hex");
+      if (picker) picker.value = hexVal;
+      if (hexInput) hexInput.value = hexVal;
+    }
+
+    function populateThemeSettingsForm() {
+      setColorPair("cfgColPrimaryTop", themeSettings.primaryTop);
+      setColorPair("cfgColPrimaryMid", themeSettings.primaryMid);
+      setColorPair("cfgColPrimaryBot", themeSettings.primaryBot);
+      setColorPair("cfgColActiveStart", themeSettings.activeStart);
+      setColorPair("cfgColActiveEnd", themeSettings.activeEnd);
+      setColorPair("cfgColBg1", themeSettings.bg1);
+      setColorPair("cfgColBg2", themeSettings.bg2);
+      setColorPair("cfgColHeading", themeSettings.headingColor);
+      setColorPair("cfgColTextMain", themeSettings.textMain);
+      setColorPair("cfgColStar", themeSettings.starColor);
+      document.getElementById("cfgFooterCopyrightText").value = themeSettings.footerText || DEFAULT_THEME_SETTINGS.footerText;
+    }
+
+    function syncColorHex(baseId) {
+      const val = document.getElementById(baseId).value;
+      document.getElementById(baseId + "Hex").value = val;
+      previewThemeSettings();
+    }
+
+    function syncColorPicker(baseId) {
+      let val = document.getElementById(baseId + "Hex").value.trim();
+      if (!val.startsWith("#")) val = "#" + val;
+      if (/^#[0-9A-Fa-f]{6}$/.test(val)) {
+        document.getElementById(baseId).value = val;
+        previewThemeSettings();
+      }
+    }
+
+    function getThemeSettingsFromForm() {
+      return {
+        primaryTop: document.getElementById("cfgColPrimaryTop").value,
+        primaryMid: document.getElementById("cfgColPrimaryMid").value,
+        primaryBot: document.getElementById("cfgColPrimaryBot").value,
+        activeStart: document.getElementById("cfgColActiveStart").value,
+        activeEnd: document.getElementById("cfgColActiveEnd").value,
+        bg1: document.getElementById("cfgColBg1").value,
+        bg2: document.getElementById("cfgColBg2").value,
+        bg3: document.getElementById("cfgColBg1").value,
+        headingColor: document.getElementById("cfgColHeading").value,
+        textMain: document.getElementById("cfgColTextMain").value,
+        starColor: document.getElementById("cfgColStar").value,
+        footerText: document.getElementById("cfgFooterCopyrightText").value.trim() || DEFAULT_THEME_SETTINGS.footerText
+      };
+    }
+
+    function previewThemeSettings() {
+      applyThemeSettingsToDOM(getThemeSettingsFromForm());
+    }
+
+    function applyThemePreset(presetKey) {
+      const preset = THEME_PRESETS[presetKey];
+      if (!preset) return;
+      const currentFooter = document.getElementById("cfgFooterCopyrightText").value.trim() || themeSettings.footerText;
+      themeSettings = Object.assign({}, preset, { footerText: currentFooter });
+      populateThemeSettingsForm();
+      applyThemeSettingsToDOM(themeSettings);
+      document.getElementById("themeSavedMsg").textContent = "Preview tema diterapkan. Klik Simpan untuk menyimpan permanen.";
+    }
+
+    function saveThemeSettings() {
+      themeSettings = getThemeSettingsFromForm();
+      localStorage.setItem(THEME_SETTINGS_STORAGE_KEY, JSON.stringify(themeSettings));
+      applyThemeSettingsToDOM(themeSettings);
+      document.getElementById("themeSavedMsg").textContent = "Warna tema & footer berjaya disimpan!";
+    }
+
+    function resetThemeSettings() {
+      themeSettings = Object.assign({}, DEFAULT_THEME_SETTINGS);
+      localStorage.setItem(THEME_SETTINGS_STORAGE_KEY, JSON.stringify(themeSettings));
+      populateThemeSettingsForm();
+      applyThemeSettingsToDOM(themeSettings);
+      document.getElementById("themeSavedMsg").textContent = "Warna & footer direset ke asal.";
+    }
+
     /* FONT & SIZE FUNCTIONS */
     function applyFontSettingsToDOM(cfg) {
       const root = document.documentElement;
@@ -1474,8 +1841,7 @@
     }
 
     function previewFontSettings() {
-      const tempCfg = getFontSettingsFromForm();
-      applyFontSettingsToDOM(tempCfg);
+      applyFontSettingsToDOM(getFontSettingsFromForm());
     }
 
     function saveFontSettings() {
@@ -1628,6 +1994,10 @@
       document.getElementById(`sec-${secName}`).classList.add("active");
       if (secName === "vip2") populateVipForm("vip2");
       if (secName === "vip3") populateVipForm("vip3");
+      if (secName === "theme") {
+        populateThemeSettingsForm();
+        document.getElementById("themeSavedMsg").textContent = "";
+      }
       if (secName === "font") {
         populateFontSettingsForm();
         document.getElementById("fontSavedMsg").textContent = "";
@@ -1693,6 +2063,7 @@
     }
 
     function renderAll() {
+      applyThemeSettingsToDOM(themeSettings);
       applyFontSettingsToDOM(fontSettings);
       renderAdminHeaderName();
       renderBonusTableAndSummary();
@@ -1701,6 +2072,7 @@
       renderVip("vip3");
       renderKeepLockTable();
       renderKeepLockManageList();
+      populateThemeSettingsForm();
       populateFontSettingsForm();
       populateAdminNameForm();
     }
@@ -1976,6 +2348,7 @@
         populateVipForm("vip3");
         renderKeepLockManageList();
         renderBonusManageList();
+        populateThemeSettingsForm();
         populateFontSettingsForm();
         populateAdminNameForm();
       } else {
