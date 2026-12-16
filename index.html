@@ -16,7 +16,6 @@
       --vip-logo-size: 46px;
       --table-font-size: 12.5px;
       --info-bar-size: 11px;
-
       /* THEME COLOR VARIABLES */
       --theme-primary-top: #4a1463;
       --theme-primary-mid: #3b0e52;
@@ -43,10 +42,7 @@
     }
 
     body {
-      background:
-        radial-gradient(circle at 85% 12%, color-mix(in srgb, var(--theme-active-end) 20%, transparent), transparent 36%),
-        radial-gradient(circle at 18% 88%, color-mix(in srgb, var(--theme-primary-top) 18%, transparent), transparent 42%),
-        linear-gradient(135deg, var(--theme-bg-1) 0%, var(--theme-bg-2) 48%, var(--theme-bg-3) 100%);
+      background: radial-gradient(circle at 85% 12%, color-mix(in srgb, var(--theme-active-end) 20%, transparent), transparent 36%), radial-gradient(circle at 18% 88%, color-mix(in srgb, var(--theme-primary-top) 18%, transparent), transparent 42%), linear-gradient(135deg, var(--theme-bg-1) 0%, var(--theme-bg-2) 48%, var(--theme-bg-3) 100%);
       color: var(--theme-text-main);
       min-height: 100vh;
       display: flex;
@@ -62,11 +58,9 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
-      background:
-        radial-gradient(circle at 80% 18%, color-mix(in srgb, var(--theme-active-end) 24%, transparent), transparent 40%),
-        radial-gradient(circle at 20% 85%, color-mix(in srgb, var(--theme-primary-top) 22%, transparent), transparent 45%),
-        linear-gradient(135deg, var(--theme-bg-1) 0%, var(--theme-bg-2) 50%, var(--theme-bg-3) 100%);
+      background: radial-gradient(circle at 80% 18%, color-mix(in srgb, var(--theme-active-end) 24%, transparent), transparent 40%), radial-gradient(circle at 20% 85%, color-mix(in srgb, var(--theme-primary-top) 22%, transparent), transparent 45%), linear-gradient(135deg, var(--theme-bg-1) 0%, var(--theme-bg-2) 50%, var(--theme-bg-3) 100%);
     }
+
     .login-card {
       width: 100%;
       max-width: 410px;
@@ -76,12 +70,14 @@
       overflow: hidden;
       box-shadow: 0 16px 38px rgba(0, 0, 0, 0.16);
     }
+
     .login-header {
       background: linear-gradient(180deg, var(--theme-primary-top) 0%, var(--theme-primary-mid) 55%, var(--theme-primary-bot) 100%);
       color: #ffffff;
       padding: 22px 24px;
       text-align: center;
     }
+
     .login-header-badge {
       width: 48px;
       height: 48px;
@@ -94,10 +90,28 @@
       font-size: 1.375rem;
       border: 1px solid rgba(255, 255, 255, 0.28);
     }
-    .login-title { font-size: 1.1875rem; font-weight: 900; letter-spacing: 0.4px; }
-    .login-sub { font-size: 0.72rem; color: rgba(255, 255, 255, 0.85); margin-top: 4px; font-weight: 600; }
-    .login-body { padding: 22px 24px 24px; }
-    .login-group { margin-bottom: 14px; }
+
+    .login-title {
+      font-size: 1.1875rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+    }
+
+    .login-sub {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .login-body {
+      padding: 22px 24px 24px;
+    }
+
+    .login-group {
+      margin-bottom: 14px;
+    }
+
     .login-group label {
       display: block;
       font-size: 0.75rem;
@@ -105,6 +119,7 @@
       color: var(--theme-primary-bot);
       margin-bottom: 6px;
     }
+
     .login-group input {
       width: 100%;
       padding: 10px 12px;
@@ -116,10 +131,12 @@
       outline: none;
       transition: 0.15s;
     }
+
     .login-group input:focus {
       border-color: var(--theme-primary-top);
       box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme-primary-top) 15%, transparent);
     }
+
     .login-error {
       display: none;
       background: #fee2e2;
@@ -131,6 +148,7 @@
       font-weight: 700;
       margin-bottom: 14px;
     }
+
     .login-btn {
       width: 100%;
       padding: 11px 16px;
@@ -145,10 +163,20 @@
       transition: 0.15s;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
     }
-    .login-btn:hover { filter: brightness(1.1); }
 
-    .app-container { display: none; flex: 1; flex-direction: column; }
-    .app-container.authenticated { display: flex; }
+    .login-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    .app-container {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+    }
+
+    .app-container.authenticated {
+      display: flex;
+    }
 
     /* TOPBAR */
     .topbar {
@@ -166,7 +194,13 @@
       right: 0;
       z-index: 40;
     }
-    .brand-left { display: flex; align-items: center; gap: 14px; }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
     .brand-emblem {
       width: 38px;
       height: 38px;
@@ -179,11 +213,43 @@
       font-size: 1.25rem;
       border: 1px solid color-mix(in srgb, var(--theme-primary-top) 22%, transparent);
     }
-    .brand-divider { width: 1px; height: 30px; background: color-mix(in srgb, var(--theme-primary-mid) 25%, transparent); }
-    .brand-title { font-size: 1.03rem; font-weight: 900; color: var(--theme-primary-bot); line-height: 1.15; letter-spacing: 0.3px; }
-    .brand-sub { font-size: 0.69rem; color: var(--theme-primary-top); font-weight: 600; margin-top: 2px; }
-    .topbar-right { display: flex; align-items: center; gap: 14px; color: var(--theme-primary-bot); font-size: 0.85rem; font-weight: 700; }
-    .top-sep { width: 1px; height: 22px; background: color-mix(in srgb, var(--theme-primary-mid) 22%, transparent); }
+
+    .brand-divider {
+      width: 1px;
+      height: 30px;
+      background: color-mix(in srgb, var(--theme-primary-mid) 25%, transparent);
+    }
+
+    .brand-title {
+      font-size: 1.03rem;
+      font-weight: 900;
+      color: var(--theme-primary-bot);
+      line-height: 1.15;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-sub {
+      font-size: 0.69rem;
+      color: var(--theme-primary-top);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--theme-primary-bot);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .top-sep {
+      width: 1px;
+      height: 22px;
+      background: color-mix(in srgb, var(--theme-primary-mid) 22%, transparent);
+    }
+
     .admin-badge {
       display: flex;
       align-items: center;
@@ -196,7 +262,13 @@
     }
 
     /* SHELL & FIXED SIDEBAR */
-    .shell { display: flex; flex: 1; padding-top: 64px; min-height: 100vh; }
+    .shell {
+      display: flex;
+      flex: 1;
+      padding-top: 64px;
+      min-height: 100vh;
+    }
+
     .sidebar {
       width: 220px;
       background: linear-gradient(180deg, var(--theme-primary-top) 0%, var(--theme-primary-mid) 52%, var(--theme-primary-bot) 100%);
@@ -211,6 +283,7 @@
       z-index: 30;
       box-shadow: 4px 0 18px rgba(0, 0, 0, 0.22);
     }
+
     .menu-item {
       padding: 11px 14px;
       font-size: 0.8125rem;
@@ -224,15 +297,29 @@
       transition: 0.15s;
       color: rgba(255, 255, 255, 0.88);
     }
-    .menu-item-left { display: flex; align-items: center; gap: 10px; }
-    .menu-item:hover { background: rgba(255, 255, 255, 0.1); color: #ffffff; }
+
+    .menu-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-item:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
     .menu-item.active-parent {
       background: linear-gradient(90deg, var(--theme-active-start) 0%, var(--theme-active-end) 100%);
       color: #ffffff;
       font-weight: 700;
       box-shadow: 0 3px 10px color-mix(in srgb, var(--theme-active-end) 40%, transparent);
     }
-    .sub-menu { padding: 3px 0 6px 6px; }
+
+    .sub-menu {
+      padding: 3px 0 6px 6px;
+    }
+
     .sub-item {
       padding: 8px 14px 8px 26px;
       font-size: 0.78rem;
@@ -245,6 +332,7 @@
       gap: 8px;
       transition: 0.15s;
     }
+
     .sub-dot {
       width: 6px;
       height: 6px;
@@ -253,7 +341,12 @@
       display: inline-block;
       flex-shrink: 0;
     }
-    .sub-item:hover { color: #ffffff; background: rgba(255, 255, 255, 0.08); }
+
+    .sub-item:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
     .sub-item.active {
       color: #ffffff;
       font-weight: 700;
@@ -262,9 +355,20 @@
     }
 
     /* MAIN CONTENT */
-    .content-wrap { flex: 1; margin-left: 220px; padding: 18px 24px 28px; min-width: 0; }
-    .page-view { display: none; }
-    .page-view.active { display: block; }
+    .content-wrap {
+      flex: 1;
+      margin-left: 220px;
+      padding: 18px 24px 28px;
+      min-width: 0;
+    }
+
+    .page-view {
+      display: none;
+    }
+
+    .page-view.active {
+      display: block;
+    }
 
     /* STATUS BONUS & KEEP & LOCK TABLE STYLES */
     .banner-header {
@@ -277,7 +381,13 @@
       justify-content: space-between;
       gap: 14px;
     }
-    .banner-left { display: flex; align-items: center; gap: 14px; }
+
+    .banner-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
     .banner-icon {
       width: 44px;
       height: 44px;
@@ -289,7 +399,13 @@
       font-size: 1.25rem;
       font-weight: 800;
     }
-    .banner-title { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.2px; }
+
+    .banner-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
     .guarantee-seal {
       background: rgba(255, 255, 255, 0.12);
       border: 1.5px solid rgba(255, 255, 255, 0.35);
@@ -300,8 +416,18 @@
       line-height: 1.15;
       flex-shrink: 0;
     }
-    .guarantee-seal strong { display: block; font-size: 0.875rem; color: var(--theme-star-color); }
-    .guarantee-seal span { font-size: 0.5625rem; letter-spacing: 1px; font-weight: 700; }
+
+    .guarantee-seal strong {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--theme-star-color);
+    }
+
+    .guarantee-seal span {
+      font-size: 0.5625rem;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
 
     .table-card {
       background: #ffffff;
@@ -311,11 +437,13 @@
       overflow-x: auto;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.09);
     }
+
     table.bonus-table {
       width: 100%;
       border-collapse: collapse;
       font-size: calc(var(--table-font-size) * var(--app-font-scale));
     }
+
     table.bonus-table thead th {
       background: linear-gradient(180deg, var(--theme-primary-top) 0%, var(--theme-primary-mid) 55%, var(--theme-primary-bot) 100%);
       color: #ffffff;
@@ -326,8 +454,15 @@
       text-align: center;
       border-right: 1px solid rgba(255, 255, 255, 0.22);
     }
-    table.bonus-table thead th:last-child { border-right: none; }
-    table.bonus-table thead th:nth-child(2) { text-align: left; }
+
+    table.bonus-table thead th:last-child {
+      border-right: none;
+    }
+
+    table.bonus-table thead th:nth-child(2) {
+      text-align: left;
+    }
+
     table.bonus-table tbody td {
       padding: 10px 14px;
       border-bottom: 1px solid color-mix(in srgb, var(--theme-primary-top) 16%, #ffffff);
@@ -335,13 +470,46 @@
       vertical-align: middle;
       background: #ffffff;
     }
-    table.bonus-table tbody td:last-child { border-right: none; }
-    table.bonus-table tbody tr:last-child td { border-bottom: none; }
-    .col-no { text-align: center; width: 65px; color: var(--theme-primary-mid); font-weight: 700; }
-    .col-nama { text-align: left; font-weight: 600; color: var(--theme-text-main); }
-    .col-id { text-align: center; width: 130px; font-weight: 700; color: var(--theme-text-main); }
-    .col-amount { text-align: center; width: 140px; font-weight: 700; color: var(--theme-text-main); }
-    .col-status { text-align: center; width: 175px; }
+
+    table.bonus-table tbody td:last-child {
+      border-right: none;
+    }
+
+    table.bonus-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .col-no {
+      text-align: center;
+      width: 65px;
+      color: var(--theme-primary-mid);
+      font-weight: 700;
+    }
+
+    .col-nama {
+      text-align: left;
+      font-weight: 600;
+      color: var(--theme-text-main);
+    }
+
+    .col-id {
+      text-align: center;
+      width: 130px;
+      font-weight: 700;
+      color: var(--theme-text-main);
+    }
+
+    .col-amount {
+      text-align: center;
+      width: 140px;
+      font-weight: 700;
+      color: var(--theme-text-main);
+    }
+
+    .col-status {
+      text-align: center;
+      width: 175px;
+    }
 
     .status-select {
       border-radius: 6px;
@@ -353,9 +521,25 @@
       outline: none;
       min-width: 135px;
     }
-    .st-withdrawal { background: #dcfce7; color: #15803d; border: 1px solid #4ade80; }
-    .st-keep { background: #fef3c7; color: #b45309; border: 1px solid #fbbf24; }
-    .st-lock { background: #fee2e2; color: #dc2626; border: 1px solid #f87171; }
+
+    .st-withdrawal {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #4ade80;
+    }
+
+    .st-keep {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fbbf24;
+    }
+
+    .st-lock {
+      background: #fee2e2;
+      color: #dc2626;
+      border: 1px solid #f87171;
+    }
+
     .st-process {
       background: color-mix(in srgb, var(--theme-primary-top) 12%, #ffffff);
       color: var(--theme-primary-mid);
@@ -371,6 +555,7 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
       margin-bottom: 16px;
     }
+
     .settings-tabs {
       display: flex;
       gap: 8px;
@@ -379,6 +564,7 @@
       padding-bottom: 12px;
       border-bottom: 1px solid color-mix(in srgb, var(--theme-primary-top) 20%, #ffffff);
     }
+
     .settings-tab-btn {
       background: color-mix(in srgb, var(--theme-primary-top) 10%, #ffffff);
       color: var(--theme-primary-mid);
@@ -390,14 +576,29 @@
       cursor: pointer;
       transition: 0.15s;
     }
+
     .settings-tab-btn.active {
       background: linear-gradient(180deg, var(--theme-primary-top) 0%, var(--theme-primary-mid) 60%, var(--theme-primary-bot) 100%);
       color: #ffffff;
       border-color: var(--theme-primary-mid);
     }
-    .settings-section { display: none; }
-    .settings-section.active { display: block; }
-    .editor-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+
+    .settings-section {
+      display: none;
+    }
+
+    .settings-section.active {
+      display: block;
+    }
+
+    .editor-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
     .editor-row input, .editor-row select {
       padding: 8px 10px;
       border: 1px solid color-mix(in srgb, var(--theme-primary-top) 35%, #ffffff);
@@ -405,6 +606,7 @@
       font-size: 0.8125rem;
       background: #ffffff;
     }
+
     .btn-purple {
       background: linear-gradient(180deg, var(--theme-primary-top) 0%, var(--theme-primary-mid) 60%, var(--theme-primary-bot) 100%);
       color: #ffffff;
@@ -415,7 +617,11 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-purple:hover { filter: brightness(1.1); }
+
+    .btn-purple:hover {
+      filter: brightness(1.1);
+    }
+
     .btn-gray {
       background: #52435c;
       color: #ffffff;
@@ -426,6 +632,7 @@
       font-weight: 700;
       cursor: pointer;
     }
+
     .btn-red {
       background: #dc2626;
       color: #ffffff;
@@ -436,6 +643,23 @@
       font-weight: 700;
       cursor: pointer;
     }
+
+    .btn-clear-logo {
+      padding: 7px 11px;
+      border-radius: 6px;
+      border: 1px solid #fca5a5;
+      background: #fee2e2;
+      color: #b91c1c;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-clear-logo:hover {
+      background: #fecaca;
+    }
+
     .edit-row-card {
       display: grid;
       grid-template-columns: 36px minmax(180px, 1.5fr) 115px 135px 150px auto;
@@ -447,9 +671,11 @@
       border-radius: 6px;
       margin-bottom: 6px;
     }
+
     .edit-row-card.bonus-grid {
       grid-template-columns: 36px minmax(200px, 1.8fr) 125px 155px auto;
     }
+
     .edit-row-card input, .edit-row-card select {
       width: 100%;
       padding: 6px 8px;
@@ -458,6 +684,7 @@
       font-size: 0.78rem;
       background: #ffffff;
     }
+
     .vip-formula-hint {
       font-size: 0.72rem;
       color: var(--theme-primary-mid);
@@ -468,13 +695,22 @@
       margin-bottom: 12px;
       font-weight: 600;
     }
+
     .vip-settings-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 10px;
       margin-bottom: 14px;
     }
-    .vip-field label { display: block; font-size: 0.6875rem; font-weight: 700; color: var(--theme-primary-bot); margin-bottom: 4px; }
+
+    .vip-field label {
+      display: block;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      color: var(--theme-primary-bot);
+      margin-bottom: 4px;
+    }
+
     .vip-field input, .vip-field select {
       width: 100%;
       padding: 7px 9px;
@@ -483,31 +719,86 @@
       font-size: 0.78rem;
       background: #ffffff;
     }
+
+    .vip-logo-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .vip-logo-controls input[type="text"] {
+      flex: 1 1 220px;
+      width: auto;
+    }
+
+    .vip-logo-controls input[type="file"] {
+      max-width: 230px;
+      width: auto;
+      padding: 5px;
+      font-size: 0.72rem;
+    }
+
+    .vip-logo-preview {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px dashed color-mix(in srgb, var(--theme-primary-top) 35%, #ffffff);
+      background: color-mix(in srgb, var(--theme-primary-top) 4%, #ffffff);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 40px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--theme-primary-mid);
+    }
+
+    .vip-logo-preview img {
+      max-height: 36px;
+      max-width: 140px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .vip-logo-img {
+      max-height: calc(var(--vip-logo-size) * var(--app-font-scale));
+      max-width: 170px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
     .vip-field input[type="color"] {
       height: 36px;
       padding: 3px 5px;
       cursor: pointer;
     }
+
     .color-input-wrap {
       display: flex;
       gap: 6px;
       align-items: center;
     }
+
     .color-input-wrap input[type="color"] {
       width: 48px;
       flex-shrink: 0;
     }
+
     .color-input-wrap input[type="text"] {
       flex: 1;
       text-transform: uppercase;
       font-family: monospace;
     }
+
     .preset-theme-bar {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
       margin-bottom: 14px;
     }
+
     .preset-chip {
       display: inline-flex;
       align-items: center;
@@ -522,10 +813,12 @@
       cursor: pointer;
       transition: 0.15s;
     }
+
     .preset-chip:hover {
       transform: translateY(-1px);
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
     }
+
     .preset-dot {
       width: 14px;
       height: 14px;
@@ -533,8 +826,20 @@
       display: inline-block;
       border: 1px solid rgba(0,0,0,0.2);
     }
-    .vip-edit-table-wrap { width: 100%; overflow-x: auto; margin-bottom: 12px; }
-    .vip-edit-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; background: #ffffff; }
+
+    .vip-edit-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-bottom: 12px;
+    }
+
+    .vip-edit-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.75rem;
+      background: #ffffff;
+    }
+
     .vip-edit-table th {
       background: color-mix(in srgb, var(--theme-primary-top) 12%, #ffffff);
       color: var(--theme-primary-bot);
@@ -543,7 +848,13 @@
       font-size: 0.6875rem;
       text-align: center;
     }
-    .vip-edit-table td { padding: 6px; border: 1px solid color-mix(in srgb, var(--theme-primary-top) 18%, #ffffff); text-align: center; }
+
+    .vip-edit-table td {
+      padding: 6px;
+      border: 1px solid color-mix(in srgb, var(--theme-primary-top) 18%, #ffffff);
+      text-align: center;
+    }
+
     .vip-edit-table input, .vip-edit-table select {
       width: 100%;
       padding: 5px 6px;
@@ -551,9 +862,25 @@
       border-radius: 4px;
       font-size: 0.75rem;
     }
-    .vip-auto-field { background: color-mix(in srgb, var(--theme-primary-top) 7%, #ffffff); font-weight: 700; color: var(--theme-primary-bot); }
-    .vip-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .vip-saved-msg { font-size: 0.75rem; font-weight: 700; color: #15803d; }
+
+    .vip-auto-field {
+      background: color-mix(in srgb, var(--theme-primary-top) 7%, #ffffff);
+      font-weight: 700;
+      color: var(--theme-primary-bot);
+    }
+
+    .vip-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .vip-saved-msg {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #15803d;
+    }
 
     /* FONT PREVIEW BOX */
     .font-preview-box {
@@ -563,12 +890,14 @@
       padding: 14px 16px;
       margin-bottom: 14px;
     }
+
     .font-preview-title {
       font-size: calc(var(--vip-heading-size) * var(--app-font-scale));
       font-weight: 900;
       color: var(--theme-heading-color);
       margin-bottom: 4px;
     }
+
     .font-preview-sub {
       font-size: calc(var(--table-font-size) * var(--app-font-scale));
       color: var(--theme-text-main);
@@ -584,6 +913,7 @@
       padding: 20px 22px 16px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.11);
     }
+
     .vip-top {
       display: grid;
       grid-template-columns: 1.25fr 1fr 1.15fr;
@@ -591,7 +921,13 @@
       gap: 16px;
       margin-bottom: 18px;
     }
-    .vip-left-block { display: flex; flex-direction: column; gap: 10px; }
+
+    .vip-left-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
     .vip-heading {
       font-size: calc(var(--vip-heading-size) * var(--app-font-scale));
       font-weight: 900;
@@ -600,6 +936,7 @@
       line-height: 1.1;
       text-transform: uppercase;
     }
+
     .vip-requested {
       display: flex;
       align-items: center;
@@ -608,6 +945,7 @@
       color: var(--theme-text-main);
       line-height: 1.35;
     }
+
     .vip-avatar-circle {
       width: 40px;
       height: 40px;
@@ -620,7 +958,14 @@
       font-size: 1.1875rem;
       flex-shrink: 0;
     }
-    .vip-center-brand { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+
+    .vip-center-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+
     .vip-logo {
       font-size: calc(var(--vip-logo-size) * var(--app-font-scale));
       font-weight: 900;
@@ -629,7 +974,11 @@
       line-height: 0.95;
       user-select: none;
       text-transform: lowercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
+
     .vip-id-card {
       justify-self: end;
       background: rgba(255, 255, 255, 0.78);
@@ -641,6 +990,7 @@
       gap: 12px;
       min-width: 210px;
     }
+
     .vip-id-icon-box {
       width: 34px;
       height: 34px;
@@ -653,16 +1003,35 @@
       font-size: 1.0625rem;
       flex-shrink: 0;
     }
-    .vip-id-label { font-size: 0.875rem; font-weight: 800; color: var(--theme-text-main); line-height: 1.2; }
-    .vip-id-code { font-size: 0.72rem; font-weight: 700; color: var(--theme-primary-mid); margin-top: 2px; }
+
+    .vip-id-label {
+      font-size: 0.875rem;
+      font-weight: 800;
+      color: var(--theme-text-main);
+      line-height: 1.2;
+    }
+
+    .vip-id-code {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--theme-primary-mid);
+      margin-top: 2px;
+    }
 
     /* TABLE IN POSTER */
-    .vip-table-wrap { width: 100%; overflow-x: auto; border-radius: 8px; overflow: hidden; }
+    .vip-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
     .vip-table {
       width: 100%;
       border-collapse: collapse;
       font-size: calc(var(--table-font-size) * var(--app-font-scale));
     }
+
     .vip-table thead th {
       background: linear-gradient(180deg, var(--theme-primary-top) 0%, var(--theme-primary-mid) 55%, var(--theme-primary-bot) 100%);
       color: #ffffff;
@@ -673,9 +1042,25 @@
       text-align: center;
       border-right: 1px solid rgba(255, 255, 255, 0.14);
     }
-    .vip-table thead th:last-child { border-right: none; }
-    .vip-th-inner { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
-    .vip-th-ico { font-size: 0.875rem; line-height: 1; opacity: 0.95; }
+
+    .vip-table thead th:last-child {
+      border-right: none;
+    }
+
+    .vip-th-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .vip-th-ico {
+      font-size: 0.875rem;
+      line-height: 1;
+      opacity: 0.95;
+    }
+
     .vip-table tbody td {
       padding: 10px 10px;
       text-align: center;
@@ -685,9 +1070,19 @@
       color: var(--theme-text-main);
       background: rgba(255, 255, 255, 0.92);
     }
-    .vip-table tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--theme-primary-top) 5%, #ffffff); }
-    .vip-table tbody td:last-child { border-right: none; }
-    .vip-table tbody td:first-child { font-weight: 800; color: var(--theme-primary-bot); }
+
+    .vip-table tbody tr:nth-child(even) td {
+      background: color-mix(in srgb, var(--theme-primary-top) 5%, #ffffff);
+    }
+
+    .vip-table tbody td:last-child {
+      border-right: none;
+    }
+
+    .vip-table tbody td:first-child {
+      font-weight: 800;
+      color: var(--theme-primary-bot);
+    }
 
     .vip-badge-avail {
       display: inline-block;
@@ -700,6 +1095,7 @@
       font-weight: 800;
       letter-spacing: 0.3px;
     }
+
     .vip-badge-unavailable {
       display: inline-block;
       background: #fee2e2;
@@ -711,6 +1107,7 @@
       font-weight: 800;
       letter-spacing: 0.3px;
     }
+
     .vip-badge-process {
       display: inline-block;
       background: color-mix(in srgb, var(--theme-primary-top) 12%, #ffffff);
@@ -730,6 +1127,7 @@
       grid-template-columns: repeat(4, minmax(150px, 1fr));
       gap: 10px;
     }
+
     .vip-meta-cell {
       background: linear-gradient(180deg, var(--theme-primary-top) 0%, var(--theme-primary-mid) 55%, var(--theme-primary-bot) 100%);
       color: #ffffff;
@@ -743,13 +1141,40 @@
       gap: 3px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     }
-    .vip-meta-title { font-size: 0.625rem; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; }
-    .vip-meta-val { font-size: 0.75rem; font-weight: 800; color: #ffffff; }
-    .vip-stars { color: var(--theme-star-color); font-size: 0.8125rem; letter-spacing: 2px; line-height: 1.1; }
-    .vip-meta-icon { font-size: 1.125rem; line-height: 1.1; }
+
+    .vip-meta-title {
+      font-size: 0.625rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .vip-meta-val {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .vip-stars {
+      color: var(--theme-star-color);
+      font-size: 0.8125rem;
+      letter-spacing: 2px;
+      line-height: 1.1;
+    }
+
+    .vip-meta-icon {
+      font-size: 1.125rem;
+      line-height: 1.1;
+    }
 
     /* BOTTOM NOTED & ADDRESS BARS */
-    .vip-bottom-info { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .vip-bottom-info {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
     .vip-note-bar, .vip-address-bar {
       background: rgba(255, 255, 255, 0.78);
       border: 1px solid color-mix(in srgb, var(--theme-primary-top) 20%, transparent);
@@ -763,7 +1188,13 @@
       color: var(--theme-text-main);
       line-height: 1.35;
     }
-    .vip-bar-ico { font-size: 1.25rem; color: var(--theme-primary-mid); flex-shrink: 0; }
+
+    .vip-bar-ico {
+      font-size: 1.25rem;
+      color: var(--theme-primary-mid);
+      flex-shrink: 0;
+    }
+
     .vip-footer {
       margin-top: 12px;
       background: linear-gradient(180deg, var(--theme-primary-top) 0%, var(--theme-primary-mid) 55%, var(--theme-primary-bot) 100%);
@@ -776,20 +1207,43 @@
     }
 
     @media (max-width: 900px) {
-      .vip-top { grid-template-columns: 1fr; }
-      .vip-id-card { justify-self: start; width: 100%; }
-      .vip-meta-band { grid-template-columns: repeat(2, minmax(140px, 1fr)); }
-      .edit-row-card, .edit-row-card.bonus-grid { grid-template-columns: 1fr; }
+      .vip-top {
+        grid-template-columns: 1fr;
+      }
+
+      .vip-id-card {
+        justify-self: start;
+        width: 100%;
+      }
+
+      .vip-meta-band {
+        grid-template-columns: repeat(2, minmax(140px, 1fr));
+      }
+
+      .edit-row-card, .edit-row-card.bonus-grid {
+        grid-template-columns: 1fr;
+      }
     }
+
     @media (max-width: 780px) {
-      .sidebar { position: static; width: 100%; height: auto; }
-      .content-wrap { margin-left: 0; padding: 14px; }
-      .shell { flex-direction: column; }
+      .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+      }
+
+      .content-wrap {
+        margin-left: 0;
+        padding: 14px;
+      }
+
+      .shell {
+        flex-direction: column;
+      }
     }
   </style>
 </head>
 <body>
-
   <!-- AKSES LOG IN -->
   <div class="login-screen" id="loginScreen">
     <div class="login-card">
@@ -839,7 +1293,6 @@
         <div class="menu-item" onclick="openTab('ringkasan')">
           <span class="menu-item-left"><span>&#127968;</span><span>Laman Utama</span></span>
         </div>
-
         <!-- MENU UTAMA INSTRUCTIONS -->
         <div class="menu-item active-parent" id="nav-instructions" onclick="toggleInstructionsSub()">
           <span class="menu-item-left"><span>&#128196;</span><span>Instructions</span></span>
@@ -856,12 +1309,10 @@
             <span>&#128274;</span><span>Keep &amp; Lock</span>
           </div>
         </div>
-
         <div class="menu-item" onclick="openTab('ringkasan')">
           <span class="menu-item-left"><span>&#128188;</span><span>Pengurusan Kewangan</span></span>
           <span>&#8964;</span>
         </div>
-
         <!-- MENU BONUS & INSENTIF -->
         <div class="menu-item" id="nav-bonus" onclick="toggleBonusSub()">
           <span class="menu-item-left"><span>&#127873;</span><span>Bonus &amp; Insentif</span></span>
@@ -878,16 +1329,13 @@
             <span>&#128202;</span><span>Laporan</span>
           </div>
         </div>
-
         <div class="menu-item" onclick="openTab('ringkasan')">
           <span class="menu-item-left"><span>&#128196;</span><span>Penyata Akaun</span></span>
           <span>&#8964;</span>
         </div>
-
         <div class="menu-item" id="nav-tetapan" onclick="openTab('tetapan')">
           <span class="menu-item-left"><span>&#9881;</span><span>Tetapan</span></span>
         </div>
-
         <div class="menu-item" onclick="handleLogout()">
           <span class="menu-item-left"><span>&#10162;</span><span>Log Keluar</span></span>
         </div>
@@ -946,7 +1394,6 @@
                 </div>
               </div>
             </div>
-
             <div class="vip-table-wrap">
               <table class="vip-table">
                 <thead>
@@ -963,7 +1410,6 @@
                 <tbody id="viewVip2TableBody"></tbody>
               </table>
             </div>
-
             <div class="vip-meta-band">
               <div class="vip-meta-cell">
                 <div class="vip-meta-title">INSTRUCTION STATUS</div>
@@ -986,7 +1432,6 @@
                 <div class="vip-meta-val" id="viewVip2SellerId">REQUESTED</div>
               </div>
             </div>
-
             <div class="vip-bottom-info">
               <div class="vip-note-bar">
                 <span class="vip-bar-ico">&#9200;</span>
@@ -997,7 +1442,6 @@
                 <div id="viewVip2Address">NO. 7F-1, 7TH FLOOR, TOWER 4 @ PFCC, JALAN PUTERI 1/2, BANDAR PUTERI, 47100 PUCHONG, SELANGOR, MALAYSIA</div>
               </div>
             </div>
-
             <div class="vip-footer" id="viewVip2Footer">&copy; 2026 VTALENT BUSINESS SDN. BHD. All Rights Reserved.</div>
           </div>
         </section>
@@ -1027,7 +1471,6 @@
                 </div>
               </div>
             </div>
-
             <div class="vip-table-wrap">
               <table class="vip-table">
                 <thead>
@@ -1044,7 +1487,6 @@
                 <tbody id="viewVip3TableBody"></tbody>
               </table>
             </div>
-
             <div class="vip-meta-band">
               <div class="vip-meta-cell">
                 <div class="vip-meta-title">INSTRUCTION STATUS</div>
@@ -1067,7 +1509,6 @@
                 <div class="vip-meta-val" id="viewVip3SellerId">REQUESTED</div>
               </div>
             </div>
-
             <div class="vip-bottom-info">
               <div class="vip-note-bar">
                 <span class="vip-bar-ico">&#9200;</span>
@@ -1078,7 +1519,6 @@
                 <div id="viewVip3Address">NO. 7F-1, 7TH FLOOR, TOWER 4 @ PFCC, JALAN PUTERI 1/2, BANDAR PUTERI, 47100 PUCHONG, SELANGOR, MALAYSIA</div>
               </div>
             </div>
-
             <div class="vip-footer" id="viewVip3Footer">&copy; 2026 VTALENT BUSINESS SDN. BHD. All Rights Reserved.</div>
           </div>
         </section>
@@ -1128,12 +1568,11 @@
             <!-- SETTING VIP2 -->
             <div class="settings-section active" id="sec-vip2">
               <div class="vip-formula-hint">
-                Kira Automatik Aktif: <strong>PROFIT = CAPITAL (RM) - MODAL &times; COMMISSION (%)</strong> &nbsp;|&nbsp;
-                <strong>WITHDRAWAL = CAPITAL (RM) - MODAL + PROFIT + BONUS</strong>
+                Kira Automatik Aktif: <strong>PROFIT = CAPITAL (RM) - MODAL &times; COMMISSION (%)</strong> &nbsp;|&nbsp; <strong>WITHDRAWAL = CAPITAL (RM) - MODAL + PROFIT + BONUS</strong>
               </div>
               <div class="vip-settings-grid">
                 <div class="vip-field"><label>Tajuk Instruction</label><input type="text" id="cfgVip2Title"></div>
-                <div class="vip-field"><label>Brand Logo</label><input type="text" id="cfgVip2Brand"></div>
+                <div class="vip-field"><label>Teks Brand / Fallback</label><input type="text" id="cfgVip2Brand"></div>
                 <div class="vip-field"><label>Instruction ID</label><input type="text" id="cfgVip2Id"></div>
                 <div class="vip-field"><label>Instruction Requested By</label><input type="text" id="cfgVip2RequestedBy"></div>
                 <div class="vip-field"><label>Instruction Status</label><input type="text" id="cfgVip2Status"></div>
@@ -1150,6 +1589,17 @@
                 <div class="vip-field"><label>Administration Mentor</label><input type="text" id="cfgVip2AdminMentor"></div>
                 <div class="vip-field"><label>Mentor Instructor</label><input type="text" id="cfgVip2MentorInstructor"></div>
                 <div class="vip-field"><label>Seller Instruction ID</label><input type="text" id="cfgVip2SellerId"></div>
+                <div class="vip-field" style="grid-column: 1 / -1;">
+                  <label>Tambah / Tukar Logo VIP2 (URL Gambar atau Upload File)</label>
+                  <div class="vip-logo-controls">
+                    <input type="text" id="cfgVip2LogoUrl" placeholder="Masukkan URL logo (https://...) atau upload file di sebelah" oninput="onLogoUrlChange('vip2', this.value)">
+                    <input type="file" id="cfgVip2LogoFile" accept="image/*" onchange="onLogoFileUpload('vip2', this)">
+                    <button type="button" class="btn-clear-logo" onclick="clearVipLogo('vip2')">Hapus Logo</button>
+                  </div>
+                  <div class="vip-logo-preview" id="cfgVip2LogoPreview">
+                    <span>Menggunakan teks brand default</span>
+                  </div>
+                </div>
                 <div class="vip-field" style="grid-column: span 2;"><label>Teks Noted</label><input type="text" id="cfgVip2Noted"></div>
                 <div class="vip-field" style="grid-column: span 2;"><label>Alamat Syarikat</label><input type="text" id="cfgVip2Address"></div>
               </div>
@@ -1181,12 +1631,11 @@
             <!-- SETTING VIP3 -->
             <div class="settings-section" id="sec-vip3">
               <div class="vip-formula-hint">
-                Kira Automatik Aktif: <strong>PROFIT = CAPITAL (RM) - MODAL &times; COMMISSION (%)</strong> &nbsp;|&nbsp;
-                <strong>WITHDRAWAL = CAPITAL (RM) - MODAL + PROFIT + BONUS</strong>
+                Kira Automatik Aktif: <strong>PROFIT = CAPITAL (RM) - MODAL &times; COMMISSION (%)</strong> &nbsp;|&nbsp; <strong>WITHDRAWAL = CAPITAL (RM) - MODAL + PROFIT + BONUS</strong>
               </div>
               <div class="vip-settings-grid">
                 <div class="vip-field"><label>Tajuk Instruction</label><input type="text" id="cfgVip3Title"></div>
-                <div class="vip-field"><label>Brand Logo</label><input type="text" id="cfgVip3Brand"></div>
+                <div class="vip-field"><label>Teks Brand / Fallback</label><input type="text" id="cfgVip3Brand"></div>
                 <div class="vip-field"><label>Instruction ID</label><input type="text" id="cfgVip3Id"></div>
                 <div class="vip-field"><label>Instruction Requested By</label><input type="text" id="cfgVip3RequestedBy"></div>
                 <div class="vip-field"><label>Instruction Status</label><input type="text" id="cfgVip3Status"></div>
@@ -1203,6 +1652,17 @@
                 <div class="vip-field"><label>Administration Mentor</label><input type="text" id="cfgVip3AdminMentor"></div>
                 <div class="vip-field"><label>Mentor Instructor</label><input type="text" id="cfgVip3MentorInstructor"></div>
                 <div class="vip-field"><label>Seller Instruction ID</label><input type="text" id="cfgVip3SellerId"></div>
+                <div class="vip-field" style="grid-column: 1 / -1;">
+                  <label>Tambah / Tukar Logo VIP3 (URL Gambar atau Upload File)</label>
+                  <div class="vip-logo-controls">
+                    <input type="text" id="cfgVip3LogoUrl" placeholder="Masukkan URL logo (https://...) atau upload file di sebelah" oninput="onLogoUrlChange('vip3', this.value)">
+                    <input type="file" id="cfgVip3LogoFile" accept="image/*" onchange="onLogoFileUpload('vip3', this)">
+                    <button type="button" class="btn-clear-logo" onclick="clearVipLogo('vip3')">Hapus Logo</button>
+                  </div>
+                  <div class="vip-logo-preview" id="cfgVip3LogoPreview">
+                    <span>Menggunakan teks brand default</span>
+                  </div>
+                </div>
                 <div class="vip-field" style="grid-column: span 2;"><label>Teks Noted</label><input type="text" id="cfgVip3Noted"></div>
                 <div class="vip-field" style="grid-column: span 2;"><label>Alamat Syarikat</label><input type="text" id="cfgVip3Address"></div>
               </div>
@@ -1278,7 +1738,6 @@
               <div class="vip-formula-hint">
                 Pilih <strong>Preset Tema</strong> atau ubah warna setiap elemen secara bebas (Sidebar, Header Tabel, Kartu Meta, Latar Belakang, Teks) serta edit <strong>Teks Footer Hak Cipta</strong>.
               </div>
-
               <div class="preset-theme-bar">
                 <button type="button" class="preset-chip" onclick="applyThemePreset('purple')">
                   <span class="preset-dot" style="background:#4a1463;"></span> Ungu Kerajaan (Default)
@@ -1296,7 +1755,6 @@
                   <span class="preset-dot" style="background:#18181b;"></span> Hitam Elegan &amp; Emas
                 </button>
               </div>
-
               <div class="vip-settings-grid">
                 <div class="vip-field">
                   <label>Warna Utama Atas (Sidebar, Tabel, Kartu)</label>
@@ -1305,7 +1763,6 @@
                     <input type="text" id="cfgColPrimaryTopHex" oninput="syncColorPicker('cfgColPrimaryTop')">
                   </div>
                 </div>
-
                 <div class="vip-field">
                   <label>Warna Utama Tengah</label>
                   <div class="color-input-wrap">
@@ -1313,7 +1770,6 @@
                     <input type="text" id="cfgColPrimaryMidHex" oninput="syncColorPicker('cfgColPrimaryMid')">
                   </div>
                 </div>
-
                 <div class="vip-field">
                   <label>Warna Utama Bawah (Gradasi Gelap)</label>
                   <div class="color-input-wrap">
@@ -1321,7 +1777,6 @@
                     <input type="text" id="cfgColPrimaryBotHex" oninput="syncColorPicker('cfgColPrimaryBot')">
                   </div>
                 </div>
-
                 <div class="vip-field">
                   <label>Warna Menu Aktif Sidebar (Kiri)</label>
                   <div class="color-input-wrap">
@@ -1329,7 +1784,6 @@
                     <input type="text" id="cfgColActiveStartHex" oninput="syncColorPicker('cfgColActiveStart')">
                   </div>
                 </div>
-
                 <div class="vip-field">
                   <label>Warna Menu Aktif Sidebar (Kanan)</label>
                   <div class="color-input-wrap">
@@ -1337,7 +1791,6 @@
                     <input type="text" id="cfgColActiveEndHex" oninput="syncColorPicker('cfgColActiveEnd')">
                   </div>
                 </div>
-
                 <div class="vip-field">
                   <label>Warna Latar Belakang 1</label>
                   <div class="color-input-wrap">
@@ -1345,7 +1798,6 @@
                     <input type="text" id="cfgColBg1Hex" oninput="syncColorPicker('cfgColBg1')">
                   </div>
                 </div>
-
                 <div class="vip-field">
                   <label>Warna Latar Belakang 2</label>
                   <div class="color-input-wrap">
@@ -1353,7 +1805,6 @@
                     <input type="text" id="cfgColBg2Hex" oninput="syncColorPicker('cfgColBg2')">
                   </div>
                 </div>
-
                 <div class="vip-field">
                   <label>Warna Tajuk &amp; Logo Brand (vivo)</label>
                   <div class="color-input-wrap">
@@ -1361,7 +1812,6 @@
                     <input type="text" id="cfgColHeadingHex" oninput="syncColorPicker('cfgColHeading')">
                   </div>
                 </div>
-
                 <div class="vip-field">
                   <label>Warna Teks Utama Halaman</label>
                   <div class="color-input-wrap">
@@ -1369,7 +1819,6 @@
                     <input type="text" id="cfgColTextMainHex" oninput="syncColorPicker('cfgColTextMain')">
                   </div>
                 </div>
-
                 <div class="vip-field">
                   <label>Warna Bintang &amp; Aksen</label>
                   <div class="color-input-wrap">
@@ -1377,13 +1826,11 @@
                     <input type="text" id="cfgColStarHex" oninput="syncColorPicker('cfgColStar')">
                   </div>
                 </div>
-
                 <div class="vip-field" style="grid-column: 1 / -1;">
                   <label for="cfgFooterCopyrightText">Teks Footer Bawah (Hak Cipta)</label>
-                  <input type="text" id="cfgFooterCopyrightText" placeholder="© 2026 VTALENT BUSINESS SDN. BHD. All Rights Reserved." oninput="previewThemeSettings()">
+                  <input type="text" id="cfgFooterCopyrightText" placeholder="&copy; 2026 VTALENT BUSINESS SDN. BHD. All Rights Reserved." oninput="previewThemeSettings()">
                 </div>
               </div>
-
               <div class="vip-actions">
                 <button class="btn-purple" onclick="saveThemeSettings()">Simpan Warna &amp; Footer</button>
                 <button class="btn-gray" onclick="resetThemeSettings()">Reset Warna Default</button>
@@ -1396,12 +1843,10 @@
               <div class="vip-formula-hint">
                 Atur <strong>Jenis Font</strong> dan <strong>Ukuran Font</strong> untuk seluruh halaman (Sidebar, Topbar, VIP2, VIP3, Status Bonus, Keep &amp; Lock, Tabel, dan Info).
               </div>
-
               <div class="font-preview-box">
                 <div class="font-preview-title">CONTOH TAMPILAN: INSTRUCTION VIP2 / VIP3</div>
                 <div class="font-preview-sub">CAPITAL (RM) - MODAL: RM5,000 | PROFIT: RM2,250 | STATUS: AVAILABLE</div>
               </div>
-
               <div class="vip-settings-grid">
                 <div class="vip-field">
                   <label for="cfgFontFamily">Jenis Font Utama (Semua Halaman)</label>
@@ -1417,7 +1862,6 @@
                     <option value="'Courier New', Courier, monospace">Courier New (Monospace)</option>
                   </select>
                 </div>
-
                 <div class="vip-field">
                   <label for="cfgFontScale">Skala Ukuran Font Keseluruhan (%)</label>
                   <select id="cfgFontScale" onchange="previewFontSettings()">
@@ -1431,28 +1875,23 @@
                     <option value="1.25">125% (Sangat Besar)</option>
                   </select>
                 </div>
-
                 <div class="vip-field">
                   <label for="cfgVipHeadingSize">Ukuran Tajuk Utama VIP (px)</label>
                   <input type="number" id="cfgVipHeadingSize" min="18" max="48" value="27" oninput="previewFontSettings()">
                 </div>
-
                 <div class="vip-field">
                   <label for="cfgVipLogoSize">Ukuran Logo Brand (px)</label>
                   <input type="number" id="cfgVipLogoSize" min="24" max="72" value="46" oninput="previewFontSettings()">
                 </div>
-
                 <div class="vip-field">
                   <label for="cfgTableFontSize">Ukuran Teks Tabel (px)</label>
                   <input type="number" id="cfgTableFontSize" min="10" max="22" step="0.5" value="12.5" oninput="previewFontSettings()">
                 </div>
-
                 <div class="vip-field">
                   <label for="cfgInfoBarSize">Ukuran Teks Noted &amp; Alamat (px)</label>
                   <input type="number" id="cfgInfoBarSize" min="9" max="18" step="0.5" value="11" oninput="previewFontSettings()">
                 </div>
               </div>
-
               <div class="vip-actions">
                 <button class="btn-purple" onclick="saveFontSettings()">Simpan Pengaturan Font</button>
                 <button class="btn-gray" onclick="resetFontSettings()">Reset Font Default</button>
@@ -1501,9 +1940,9 @@
     const FONT_SETTINGS_STORAGE_KEY = "ppkGlobalFontSettingsV1";
     const THEME_SETTINGS_STORAGE_KEY = "ppkGlobalThemeSettingsV1";
     const SESSION_KEY = "ppkLoggedInUserV1";
-
     const LOGIN_CREDS = { username: "Rdmas", password: "Nyx777" };
     const DEFAULT_ADMIN_NAME = "admin";
+    const MAX_LOGO_BYTES = 1.5 * 1024 * 1024;
 
     const DEFAULT_FONT_SETTINGS = {
       fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
@@ -1605,6 +2044,7 @@
     const DEFAULT_VIP2 = {
       title: "INSTRUCTION VIP2",
       brand: "vivo",
+      logoUrl: "",
       instructionId: "INS-245-168-A",
       requestedBy: "Siti Maryam",
       status: "AVAILABLE",
@@ -1626,6 +2066,7 @@
     const DEFAULT_VIP3 = {
       title: "INSTRUCTION VIP3",
       brand: "vivo",
+      logoUrl: "",
       instructionId: "INS-389-210-B",
       requestedBy: "Siti Maryam",
       status: "AVAILABLE",
@@ -1656,30 +2097,30 @@
     };
 
     function escapeAttr(str) {
-      return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
     }
+
     function escapeHtml(str) {
-      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
     }
+
     function normalizeUnavailableStatus(st) {
       const upper = String(st || "").toUpperCase();
       return (upper === "LOCK" || upper === "LOCKED" || upper === "UNAVAILABLE") ? "UNAVAILABLE" : st;
     }
 
-    let themeSettings = Object.assign(
-      {},
-      DEFAULT_THEME_SETTINGS,
-      JSON.parse(localStorage.getItem(THEME_SETTINGS_STORAGE_KEY) || "null")
-    );
-    let fontSettings = Object.assign(
-      {},
-      DEFAULT_FONT_SETTINGS,
-      JSON.parse(localStorage.getItem(FONT_SETTINGS_STORAGE_KEY) || "null")
-    );
+    let themeSettings = Object.assign({}, DEFAULT_THEME_SETTINGS, JSON.parse(localStorage.getItem(THEME_SETTINGS_STORAGE_KEY) || "null"));
+    let fontSettings = Object.assign({}, DEFAULT_FONT_SETTINGS, JSON.parse(localStorage.getItem(FONT_SETTINGS_STORAGE_KEY) || "null"));
     let adminDisplayName = localStorage.getItem(ADMIN_NAME_STORAGE_KEY) || DEFAULT_ADMIN_NAME;
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_DATA));
     state.rows = state.rows.map(r => ({ ...r, highlight: false, status: normalizeUnavailableStatus(r.status) }));
-
     let keepLockState = JSON.parse(localStorage.getItem(KEEPLOCK_STORAGE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_KEEPLOCK));
     keepLockState.rows = keepLockState.rows.map(r => ({ ...r, highlight: false, status: normalizeUnavailableStatus(r.status) }));
 
@@ -1688,22 +2129,78 @@
         key: VIP2_STORAGE_KEY,
         def: DEFAULT_VIP2,
         prefix: "Vip2",
-        state: JSON.parse(localStorage.getItem(VIP2_STORAGE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_VIP2)),
+        state: Object.assign({}, DEFAULT_VIP2, JSON.parse(localStorage.getItem(VIP2_STORAGE_KEY) || "null")),
         draftOptions: []
       },
       vip3: {
         key: VIP3_STORAGE_KEY,
         def: DEFAULT_VIP3,
         prefix: "Vip3",
-        state: JSON.parse(localStorage.getItem(VIP3_STORAGE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_VIP3)),
+        state: Object.assign({}, DEFAULT_VIP3, JSON.parse(localStorage.getItem(VIP3_STORAGE_KEY) || "null")),
         draftOptions: []
       }
     };
 
     ["vip2", "vip3"].forEach(k => {
-      vipConfigs[k].state.options = vipConfigs[k].state.options.map(o => ({ ...o, status: normalizeUnavailableStatus(o.status) }));
+      vipConfigs[k].state.logoUrl = String(vipConfigs[k].state.logoUrl || "");
+      vipConfigs[k].state.options = (vipConfigs[k].state.options || vipConfigs[k].def.options).map(o => ({
+        ...o,
+        status: normalizeUnavailableStatus(o.status)
+      }));
       vipConfigs[k].draftOptions = JSON.parse(JSON.stringify(vipConfigs[k].state.options));
     });
+
+    /* LOGO UPLOAD, PREVIEW & RENDER FUNCTIONS */
+    function renderLogoPreviewBox(vipKey, rawUrl) {
+      const cfg = vipConfigs[vipKey];
+      const prefix = cfg.prefix;
+      const previewEl = document.getElementById(`cfg${prefix}LogoPreview`);
+      if (!previewEl) return;
+
+      const cleanUrl = String(rawUrl || "").trim();
+      if (!cleanUrl) {
+        previewEl.innerHTML = `<span>Menggunakan teks brand: <strong>${escapeHtml(cfg.state.brand || cfg.def.brand)}</strong></span>`;
+        return;
+      }
+
+      previewEl.innerHTML = `<img src="${escapeAttr(cleanUrl)}" alt="Preview Logo ${escapeAttr(prefix)}" onerror="this.replaceWith(Object.assign(document.createElement('span'), { textContent: 'Gambar tidak dapat dimuat. Periksa URL atau format file.' }))">`;
+    }
+
+    function onLogoUrlChange(vipKey, val) {
+      renderLogoPreviewBox(vipKey, val);
+    }
+
+    function onLogoFileUpload(vipKey, fileInput) {
+      const file = fileInput && fileInput.files && fileInput.files[0];
+      if (!file) return;
+
+      if (file.size > MAX_LOGO_BYTES) {
+        alert("Ukuran file logo maksimal 1.5 MB agar penyimpanan browser tetap lancar.");
+        fileInput.value = "";
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const resultUrl = e.target && e.target.result ? String(e.target.result) : "";
+        const prefix = vipConfigs[vipKey].prefix;
+        const urlInput = document.getElementById(`cfg${prefix}LogoUrl`);
+        if (urlInput) {
+          urlInput.value = resultUrl;
+        }
+        renderLogoPreviewBox(vipKey, resultUrl);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearVipLogo(vipKey) {
+      const prefix = vipConfigs[vipKey].prefix;
+      const urlInput = document.getElementById(`cfg${prefix}LogoUrl`);
+      const fileInput = document.getElementById(`cfg${prefix}LogoFile`);
+      if (urlInput) urlInput.value = "";
+      if (fileInput) fileInput.value = "";
+      renderLogoPreviewBox(vipKey, "");
+    }
 
     /* THEME & FOOTER FUNCTIONS */
     function applyThemeSettingsToDOM(cfg) {
@@ -1719,7 +2216,6 @@
       root.style.setProperty("--theme-heading-color", cfg.headingColor);
       root.style.setProperty("--theme-text-main", cfg.textMain);
       root.style.setProperty("--theme-star-color", cfg.starColor);
-
       const footerText = cfg.footerText || DEFAULT_THEME_SETTINGS.footerText;
       const f2 = document.getElementById("viewVip2Footer");
       const f3 = document.getElementById("viewVip3Footer");
@@ -1863,6 +2359,7 @@
     function renderAdminHeaderName() {
       document.getElementById("topAdminName").textContent = adminDisplayName;
     }
+
     function handleLogin(event) {
       event.preventDefault();
       const inputUser = document.getElementById("loginUsername").value.trim();
@@ -1877,10 +2374,12 @@
         errorBox.style.display = "block";
       }
     }
+
     function handleLogout() {
       sessionStorage.removeItem(SESSION_KEY);
       syncAuthView();
     }
+
     function syncAuthView() {
       const loggedUser = sessionStorage.getItem(SESSION_KEY);
       const loginScreen = document.getElementById("loginScreen");
@@ -1895,9 +2394,11 @@
         appContainer.classList.remove("authenticated");
       }
     }
+
     function populateAdminNameForm() {
       document.getElementById("cfgAdminDisplayName").value = adminDisplayName;
     }
+
     function saveAdminNameSettings() {
       const newAdminName = document.getElementById("cfgAdminDisplayName").value.trim();
       if (!newAdminName) return;
@@ -1906,6 +2407,7 @@
       renderAdminHeaderName();
       document.getElementById("adminSavedMsg").textContent = "Nama admin tersimpan!";
     }
+
     function resetAdminNameSettings() {
       adminDisplayName = DEFAULT_ADMIN_NAME;
       localStorage.setItem(ADMIN_NAME_STORAGE_KEY, adminDisplayName);
@@ -1919,12 +2421,14 @@
       const num = parseFloat(cleaned);
       return Number.isFinite(num) ? num : 0;
     }
+
     function formatRM(val) {
       const rounded = Math.round(val * 100) / 100;
       const parts = rounded.toString().split(".");
       parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
       return "RM" + parts.join(".");
     }
+
     function formatPercent(val) {
       const rounded = Math.round(val * 100) / 100;
       return rounded + "%";
@@ -1965,10 +2469,12 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       renderBonusTableAndSummary();
     }
+
     function saveKeepLockState() {
       localStorage.setItem(KEEPLOCK_STORAGE_KEY, JSON.stringify(keepLockState));
       renderKeepLockTable();
     }
+
     function statusClass(st) {
       const norm = normalizeUnavailableStatus(st);
       if (norm === "WITHDRAWAL") return "st-withdrawal";
@@ -1976,6 +2482,7 @@
       if (norm === "UNAVAILABLE") return "st-lock";
       return "st-process";
     }
+
     function vipStatusBadge(st) {
       const upper = String(normalizeUnavailableStatus(st) || "").toUpperCase();
       if (upper === "AVAILABLE" || upper === "COMPLETED") {
@@ -2082,7 +2589,21 @@
       const p = cfg.prefix;
       const st = cfg.state;
       document.getElementById(`view${p}Title`).textContent = st.title;
-      document.getElementById(`view${p}Brand`).textContent = st.brand;
+
+      const brandEl = document.getElementById(`view${p}Brand`);
+      const logoUrl = String(st.logoUrl || "").trim();
+      if (logoUrl) {
+        brandEl.innerHTML = `<img src="${escapeAttr(logoUrl)}" alt="${escapeAttr(st.brand || p)}" class="vip-logo-img">`;
+        const imgEl = brandEl.querySelector("img");
+        if (imgEl) {
+          imgEl.addEventListener("error", function () {
+            brandEl.textContent = st.brand || "";
+          });
+        }
+      } else {
+        brandEl.textContent = st.brand || "";
+      }
+
       document.getElementById(`view${p}Id`).textContent = st.instructionId;
       document.getElementById(`view${p}RequestedBy`).textContent = st.requestedBy;
       document.getElementById(`view${p}Status`).textContent = normalizeUnavailableStatus(st.status);
@@ -2093,7 +2614,6 @@
       document.getElementById(`view${p}SellerId`).textContent = st.sellerId;
       document.getElementById(`view${p}Noted`).textContent = st.noted;
       document.getElementById(`view${p}Address`).textContent = st.address;
-
       document.getElementById(`view${p}TableBody`).innerHTML = st.options.map(item => {
         const optStatus = normalizeUnavailableStatus(item.status);
         return `
@@ -2116,6 +2636,13 @@
       const st = cfg.state;
       document.getElementById(`cfg${p}Title`).value = st.title;
       document.getElementById(`cfg${p}Brand`).value = st.brand;
+
+      const logoUrlInput = document.getElementById(`cfg${p}LogoUrl`);
+      const logoFileInput = document.getElementById(`cfg${p}LogoFile`);
+      if (logoUrlInput) logoUrlInput.value = st.logoUrl || "";
+      if (logoFileInput) logoFileInput.value = "";
+      renderLogoPreviewBox(vipKey, st.logoUrl || "");
+
       document.getElementById(`cfg${p}Id`).value = st.instructionId;
       document.getElementById(`cfg${p}RequestedBy`).value = st.requestedBy;
       document.getElementById(`cfg${p}Status`).value = normalizeUnavailableStatus(st.status);
@@ -2174,9 +2701,13 @@
     function applyVipSettings(vipKey) {
       const cfg = vipConfigs[vipKey];
       const p = cfg.prefix;
+      const logoUrlInput = document.getElementById(`cfg${p}LogoUrl`);
+      const nextLogoUrl = logoUrlInput ? logoUrlInput.value.trim() : (cfg.state.logoUrl || "");
+
       cfg.state = {
         title: document.getElementById(`cfg${p}Title`).value.trim() || cfg.def.title,
         brand: document.getElementById(`cfg${p}Brand`).value.trim() || "vivo",
+        logoUrl: nextLogoUrl,
         instructionId: document.getElementById(`cfg${p}Id`).value.trim() || cfg.def.instructionId,
         requestedBy: document.getElementById(`cfg${p}RequestedBy`).value.trim() || "Siti Maryam",
         status: normalizeUnavailableStatus(document.getElementById(`cfg${p}Status`).value.trim() || "AVAILABLE"),
@@ -2190,6 +2721,7 @@
       };
       localStorage.setItem(cfg.key, JSON.stringify(cfg.state));
       renderVip(vipKey);
+      renderLogoPreviewBox(vipKey, cfg.state.logoUrl);
       document.getElementById(`${vipKey}SavedMsg`).textContent = "Perubahan tersimpan!";
     }
 
@@ -2251,15 +2783,21 @@
       localStorage.setItem(KEEPLOCK_STORAGE_KEY, JSON.stringify(keepLockState));
       renderKeepLockTable();
     }
+
     function saveKeepLockTitle() {
       const val = document.getElementById("inputKeepLockTitle").value.trim();
-      if (val) { keepLockState.bannerTitle = val; saveKeepLockState(); }
+      if (val) {
+        keepLockState.bannerTitle = val;
+        saveKeepLockState();
+      }
     }
+
     function changeKeepLockStatus(idx, val) {
       keepLockState.rows[idx].status = normalizeUnavailableStatus(val);
       saveKeepLockState();
       renderKeepLockManageList();
     }
+
     function addKeepLockRow() {
       const nama = document.getElementById("klAddNama").value.trim();
       const noId = document.getElementById("klAddNoId").value.trim();
@@ -2274,6 +2812,7 @@
       renderKeepLockTable();
       renderKeepLockManageList();
     }
+
     function deleteKeepLockRow(idx) {
       keepLockState.rows.splice(idx, 1);
       localStorage.setItem(KEEPLOCK_STORAGE_KEY, JSON.stringify(keepLockState));
@@ -2287,10 +2826,15 @@
       saveState();
       renderBonusManageList();
     }
+
     function saveBannerTitle() {
       const val = document.getElementById("inputBannerTitle").value.trim();
-      if (val) { state.bannerTitle = val; saveState(); }
+      if (val) {
+        state.bannerTitle = val;
+        saveState();
+      }
     }
+
     function addBonusRow() {
       const nama = document.getElementById("addNama").value.trim();
       const noId = document.getElementById("addNoId").value.trim();
@@ -2303,6 +2847,7 @@
       renderBonusTableAndSummary();
       renderBonusManageList();
     }
+
     function deleteRow(idx) {
       state.rows.splice(idx, 1);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
