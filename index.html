@@ -14,6 +14,8 @@
       --app-font-scale: 1;
       --vip-heading-size: 27px;
       --vip-logo-size: 46px;
+      --vip2-logo-size: 46px;
+      --vip3-logo-size: 46px;
       --table-font-size: 12.5px;
       --info-bar-size: 11px;
       /* THEME COLOR VARIABLES */
@@ -755,18 +757,26 @@
     }
 
     .vip-logo-preview img {
-      max-height: 36px;
-      max-width: 140px;
+      max-width: 220px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      transition: max-height 0.15s ease;
+    }
+
+    .vip-logo-img {
+      max-width: 240px;
+      width: auto;
       object-fit: contain;
       display: block;
     }
 
-    .vip-logo-img {
-      max-height: calc(var(--vip-logo-size) * var(--app-font-scale));
-      max-width: 170px;
-      width: auto;
-      object-fit: contain;
-      display: block;
+    #viewVip2Brand .vip-logo-img {
+      max-height: calc(var(--vip2-logo-size) * var(--app-font-scale));
+    }
+
+    #viewVip3Brand .vip-logo-img {
+      max-height: calc(var(--vip3-logo-size) * var(--app-font-scale));
     }
 
     .vip-field input[type="color"] {
@@ -977,6 +987,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    #viewVip2Brand {
+      font-size: calc(var(--vip2-logo-size) * var(--app-font-scale));
+    }
+
+    #viewVip3Brand {
+      font-size: calc(var(--vip3-logo-size) * var(--app-font-scale));
     }
 
     .vip-id-card {
@@ -1573,6 +1591,10 @@
               <div class="vip-settings-grid">
                 <div class="vip-field"><label>Tajuk Instruction</label><input type="text" id="cfgVip2Title"></div>
                 <div class="vip-field"><label>Teks Brand / Fallback</label><input type="text" id="cfgVip2Brand"></div>
+                <div class="vip-field">
+                  <label for="cfgVip2LogoSize">Ukuran Logo VIP2 (px)</label>
+                  <input type="number" id="cfgVip2LogoSize" min="20" max="140" step="1" value="46" oninput="onVipLogoSizeChange('vip2', this.value)">
+                </div>
                 <div class="vip-field"><label>Instruction ID</label><input type="text" id="cfgVip2Id"></div>
                 <div class="vip-field"><label>Instruction Requested By</label><input type="text" id="cfgVip2RequestedBy"></div>
                 <div class="vip-field"><label>Instruction Status</label><input type="text" id="cfgVip2Status"></div>
@@ -1636,6 +1658,10 @@
               <div class="vip-settings-grid">
                 <div class="vip-field"><label>Tajuk Instruction</label><input type="text" id="cfgVip3Title"></div>
                 <div class="vip-field"><label>Teks Brand / Fallback</label><input type="text" id="cfgVip3Brand"></div>
+                <div class="vip-field">
+                  <label for="cfgVip3LogoSize">Ukuran Logo VIP3 (px)</label>
+                  <input type="number" id="cfgVip3LogoSize" min="20" max="140" step="1" value="46" oninput="onVipLogoSizeChange('vip3', this.value)">
+                </div>
                 <div class="vip-field"><label>Instruction ID</label><input type="text" id="cfgVip3Id"></div>
                 <div class="vip-field"><label>Instruction Requested By</label><input type="text" id="cfgVip3RequestedBy"></div>
                 <div class="vip-field"><label>Instruction Status</label><input type="text" id="cfgVip3Status"></div>
@@ -1880,8 +1906,8 @@
                   <input type="number" id="cfgVipHeadingSize" min="18" max="48" value="27" oninput="previewFontSettings()">
                 </div>
                 <div class="vip-field">
-                  <label for="cfgVipLogoSize">Ukuran Logo Brand (px)</label>
-                  <input type="number" id="cfgVipLogoSize" min="24" max="72" value="46" oninput="previewFontSettings()">
+                  <label for="cfgVipLogoSize">Ukuran Logo Brand Global (px)</label>
+                  <input type="number" id="cfgVipLogoSize" min="20" max="140" value="46" oninput="previewFontSettings()">
                 </div>
                 <div class="vip-field">
                   <label for="cfgTableFontSize">Ukuran Teks Tabel (px)</label>
@@ -2045,6 +2071,7 @@
       title: "INSTRUCTION VIP2",
       brand: "vivo",
       logoUrl: "",
+      logoSize: 46,
       instructionId: "INS-245-168-A",
       requestedBy: "Siti Maryam",
       status: "AVAILABLE",
@@ -2067,6 +2094,7 @@
       title: "INSTRUCTION VIP3",
       brand: "vivo",
       logoUrl: "",
+      logoSize: 46,
       instructionId: "INS-389-210-B",
       requestedBy: "Siti Maryam",
       status: "AVAILABLE",
@@ -2116,6 +2144,12 @@
       return (upper === "LOCK" || upper === "LOCKED" || upper === "UNAVAILABLE") ? "UNAVAILABLE" : st;
     }
 
+    function clampLogoSize(val, fallback) {
+      const num = parseFloat(val);
+      if (!Number.isFinite(num)) return fallback;
+      return Math.max(20, Math.min(140, num));
+    }
+
     let themeSettings = Object.assign({}, DEFAULT_THEME_SETTINGS, JSON.parse(localStorage.getItem(THEME_SETTINGS_STORAGE_KEY) || "null"));
     let fontSettings = Object.assign({}, DEFAULT_FONT_SETTINGS, JSON.parse(localStorage.getItem(FONT_SETTINGS_STORAGE_KEY) || "null"));
     let adminDisplayName = localStorage.getItem(ADMIN_NAME_STORAGE_KEY) || DEFAULT_ADMIN_NAME;
@@ -2129,6 +2163,7 @@
         key: VIP2_STORAGE_KEY,
         def: DEFAULT_VIP2,
         prefix: "Vip2",
+        cssVar: "--vip2-logo-size",
         state: Object.assign({}, DEFAULT_VIP2, JSON.parse(localStorage.getItem(VIP2_STORAGE_KEY) || "null")),
         draftOptions: []
       },
@@ -2136,6 +2171,7 @@
         key: VIP3_STORAGE_KEY,
         def: DEFAULT_VIP3,
         prefix: "Vip3",
+        cssVar: "--vip3-logo-size",
         state: Object.assign({}, DEFAULT_VIP3, JSON.parse(localStorage.getItem(VIP3_STORAGE_KEY) || "null")),
         draftOptions: []
       }
@@ -2143,6 +2179,7 @@
 
     ["vip2", "vip3"].forEach(k => {
       vipConfigs[k].state.logoUrl = String(vipConfigs[k].state.logoUrl || "");
+      vipConfigs[k].state.logoSize = clampLogoSize(vipConfigs[k].state.logoSize, vipConfigs[k].def.logoSize);
       vipConfigs[k].state.options = (vipConfigs[k].state.options || vipConfigs[k].def.options).map(o => ({
         ...o,
         status: normalizeUnavailableStatus(o.status)
@@ -2150,20 +2187,41 @@
       vipConfigs[k].draftOptions = JSON.parse(JSON.stringify(vipConfigs[k].state.options));
     });
 
+    function applyVipLogoSizeToDOM(vipKey, sizePx) {
+      const cfg = vipConfigs[vipKey];
+      const clamped = clampLogoSize(sizePx, cfg.def.logoSize);
+      document.documentElement.style.setProperty(cfg.cssVar, clamped + "px");
+      const previewImg = document.querySelector(`#cfg${cfg.prefix}LogoPreview img`);
+      if (previewImg) {
+        previewImg.style.maxHeight = Math.min(clamped, 72) + "px";
+      }
+    }
+
+    function onVipLogoSizeChange(vipKey, val) {
+      applyVipLogoSizeToDOM(vipKey, val);
+    }
+
     /* LOGO UPLOAD, PREVIEW & RENDER FUNCTIONS */
-    function renderLogoPreviewBox(vipKey, rawUrl) {
+    function renderLogoPreviewBox(vipKey, rawUrl, customSize) {
       const cfg = vipConfigs[vipKey];
       const prefix = cfg.prefix;
       const previewEl = document.getElementById(`cfg${prefix}LogoPreview`);
       if (!previewEl) return;
 
+      const sizeInput = document.getElementById(`cfg${prefix}LogoSize`);
+      const activeSize = clampLogoSize(
+        customSize !== undefined ? customSize : (sizeInput ? sizeInput.value : cfg.state.logoSize),
+        cfg.def.logoSize
+      );
+
       const cleanUrl = String(rawUrl || "").trim();
       if (!cleanUrl) {
-        previewEl.innerHTML = `<span>Menggunakan teks brand: <strong>${escapeHtml(cfg.state.brand || cfg.def.brand)}</strong></span>`;
+        previewEl.innerHTML = `<span>Menggunakan teks brand: <strong>${escapeHtml(cfg.state.brand || cfg.def.brand)}</strong> (${activeSize}px)</span>`;
         return;
       }
 
-      previewEl.innerHTML = `<img src="${escapeAttr(cleanUrl)}" alt="Preview Logo ${escapeAttr(prefix)}" onerror="this.replaceWith(Object.assign(document.createElement('span'), { textContent: 'Gambar tidak dapat dimuat. Periksa URL atau format file.' }))">`;
+      const previewHeight = Math.min(activeSize, 72);
+      previewEl.innerHTML = `<img src="${escapeAttr(cleanUrl)}" alt="Preview Logo ${escapeAttr(prefix)}" style="max-height:${previewHeight}px;" onerror="this.replaceWith(Object.assign(document.createElement('span'), { textContent: 'Gambar tidak dapat dimuat. Periksa URL atau format file.' }))"><span>${activeSize}px</span>`;
     }
 
     function onLogoUrlChange(vipKey, val) {
@@ -2330,20 +2388,35 @@
         fontFamily: document.getElementById("cfgFontFamily").value || DEFAULT_FONT_SETTINGS.fontFamily,
         fontScale: parseFloat(document.getElementById("cfgFontScale").value) || 1,
         vipHeadingSize: Math.max(16, Math.min(60, parseFloat(document.getElementById("cfgVipHeadingSize").value) || 27)),
-        vipLogoSize: Math.max(20, Math.min(80, parseFloat(document.getElementById("cfgVipLogoSize").value) || 46)),
+        vipLogoSize: clampLogoSize(document.getElementById("cfgVipLogoSize").value, 46),
         tableFontSize: Math.max(9, Math.min(26, parseFloat(document.getElementById("cfgTableFontSize").value) || 12.5)),
         infoBarSize: Math.max(8, Math.min(22, parseFloat(document.getElementById("cfgInfoBarSize").value) || 11))
       };
     }
 
     function previewFontSettings() {
-      applyFontSettingsToDOM(getFontSettingsFromForm());
+      const formCfg = getFontSettingsFromForm();
+      applyFontSettingsToDOM(formCfg);
+      ["vip2", "vip3"].forEach(k => {
+        vipConfigs[k].state.logoSize = formCfg.vipLogoSize;
+        applyVipLogoSizeToDOM(k, formCfg.vipLogoSize);
+        const p = vipConfigs[k].prefix;
+        const sizeEl = document.getElementById(`cfg${p}LogoSize`);
+        if (sizeEl) sizeEl.value = formCfg.vipLogoSize;
+        const urlEl = document.getElementById(`cfg${p}LogoUrl`);
+        renderLogoPreviewBox(k, urlEl ? urlEl.value : vipConfigs[k].state.logoUrl, formCfg.vipLogoSize);
+      });
     }
 
     function saveFontSettings() {
       fontSettings = getFontSettingsFromForm();
       localStorage.setItem(FONT_SETTINGS_STORAGE_KEY, JSON.stringify(fontSettings));
       applyFontSettingsToDOM(fontSettings);
+      ["vip2", "vip3"].forEach(k => {
+        vipConfigs[k].state.logoSize = fontSettings.vipLogoSize;
+        localStorage.setItem(vipConfigs[k].key, JSON.stringify(vipConfigs[k].state));
+        applyVipLogoSizeToDOM(k, fontSettings.vipLogoSize);
+      });
       document.getElementById("fontSavedMsg").textContent = "Pengaturan font & ukuran disimpan!";
     }
 
@@ -2352,6 +2425,12 @@
       localStorage.setItem(FONT_SETTINGS_STORAGE_KEY, JSON.stringify(fontSettings));
       populateFontSettingsForm();
       applyFontSettingsToDOM(fontSettings);
+      ["vip2", "vip3"].forEach(k => {
+        vipConfigs[k].state.logoSize = DEFAULT_FONT_SETTINGS.vipLogoSize;
+        localStorage.setItem(vipConfigs[k].key, JSON.stringify(vipConfigs[k].state));
+        applyVipLogoSizeToDOM(k, DEFAULT_FONT_SETTINGS.vipLogoSize);
+        populateVipForm(k);
+      });
       document.getElementById("fontSavedMsg").textContent = "Font & ukuran direset ke default.";
     }
 
@@ -2588,6 +2667,7 @@
       const cfg = vipConfigs[vipKey];
       const p = cfg.prefix;
       const st = cfg.state;
+      applyVipLogoSizeToDOM(vipKey, st.logoSize);
       document.getElementById(`view${p}Title`).textContent = st.title;
 
       const brandEl = document.getElementById(`view${p}Brand`);
@@ -2634,14 +2714,19 @@
       const cfg = vipConfigs[vipKey];
       const p = cfg.prefix;
       const st = cfg.state;
+      const activeLogoSize = clampLogoSize(st.logoSize, cfg.def.logoSize);
       document.getElementById(`cfg${p}Title`).value = st.title;
       document.getElementById(`cfg${p}Brand`).value = st.brand;
+
+      const sizeInput = document.getElementById(`cfg${p}LogoSize`);
+      if (sizeInput) sizeInput.value = activeLogoSize;
+      applyVipLogoSizeToDOM(vipKey, activeLogoSize);
 
       const logoUrlInput = document.getElementById(`cfg${p}LogoUrl`);
       const logoFileInput = document.getElementById(`cfg${p}LogoFile`);
       if (logoUrlInput) logoUrlInput.value = st.logoUrl || "";
       if (logoFileInput) logoFileInput.value = "";
-      renderLogoPreviewBox(vipKey, st.logoUrl || "");
+      renderLogoPreviewBox(vipKey, st.logoUrl || "", activeLogoSize);
 
       document.getElementById(`cfg${p}Id`).value = st.instructionId;
       document.getElementById(`cfg${p}RequestedBy`).value = st.requestedBy;
@@ -2702,12 +2787,15 @@
       const cfg = vipConfigs[vipKey];
       const p = cfg.prefix;
       const logoUrlInput = document.getElementById(`cfg${p}LogoUrl`);
+      const sizeInput = document.getElementById(`cfg${p}LogoSize`);
       const nextLogoUrl = logoUrlInput ? logoUrlInput.value.trim() : (cfg.state.logoUrl || "");
+      const nextLogoSize = clampLogoSize(sizeInput ? sizeInput.value : cfg.state.logoSize, cfg.def.logoSize);
 
       cfg.state = {
         title: document.getElementById(`cfg${p}Title`).value.trim() || cfg.def.title,
         brand: document.getElementById(`cfg${p}Brand`).value.trim() || "vivo",
         logoUrl: nextLogoUrl,
+        logoSize: nextLogoSize,
         instructionId: document.getElementById(`cfg${p}Id`).value.trim() || cfg.def.instructionId,
         requestedBy: document.getElementById(`cfg${p}RequestedBy`).value.trim() || "Siti Maryam",
         status: normalizeUnavailableStatus(document.getElementById(`cfg${p}Status`).value.trim() || "AVAILABLE"),
@@ -2721,7 +2809,7 @@
       };
       localStorage.setItem(cfg.key, JSON.stringify(cfg.state));
       renderVip(vipKey);
-      renderLogoPreviewBox(vipKey, cfg.state.logoUrl);
+      renderLogoPreviewBox(vipKey, cfg.state.logoUrl, nextLogoSize);
       document.getElementById(`${vipKey}SavedMsg`).textContent = "Perubahan tersimpan!";
     }
 
