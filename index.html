@@ -3183,5 +3183,62 @@
   window.addEventListener("DOMContentLoaded", ensureRequestUI);
 })();
 </script>
+  <script>
+(() => {
+  const OWNER_USER = "Rdmas";
+  const params = new URLSearchParams(window.location.search);
+  const isAdminMode = params.get("admin") === "1";
+
+  const loginForm = document.getElementById("loginForm");
+  const userInput = document.getElementById("loginUsername");
+  const passInput = document.getElementById("loginPassword");
+  if (!loginForm || !userInput || !passInput) return;
+
+  const passGroup = passInput.closest(".login-group");
+  const submitBtn = loginForm.querySelector('button[type="submit"]');
+
+  function applyRequestOnlyMode(enable) {
+    if (passGroup) passGroup.style.display = enable ? "none" : "";
+    if (submitBtn) submitBtn.style.display = enable ? "none" : "";
+    passInput.required = !enable;
+    if (enable) passInput.value = "";
+  }
+
+  // Default untuk orang-orang (user): hanya Username + Minta Akses Login
+  applyRequestOnlyMode(!isAdminMode);
+
+  // Jika user mengetik username owner (Rdmas), kembalikan Password & Log In
+  userInput.addEventListener("input", () => {
+    const val = userInput.value.trim().toLowerCase();
+    if (val === OWNER_USER.toLowerCase()) {
+      applyRequestOnlyMode(false);
+    } else if (!isAdminMode) {
+      applyRequestOnlyMode(true);
+    }
+  });
+
+  // Jika sudah di-APPROVE di server/control-panel (saat pakai localhost API), auto-masuk
+  const reqBtn = document.getElementById("apiRequestAccessBtn") || document.getElementById("requestAccessBtn");
+  if (reqBtn) {
+    reqBtn.addEventListener("click", async () => {
+      const username = userInput.value.trim();
+      if (!username) return;
+      try {
+        const res = await fetch(`/api/auth/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password: "" })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok && data.token) {
+          sessionStorage.setItem("ppkSessionToken", data.token);
+          sessionStorage.setItem("ppkLoggedInUserV1", data.username);
+          if (typeof syncAuthView === "function") syncAuthView();
+        }
+      } catch (_) {}
+    });
+  }
+})();
+</script>
 </body>
 </html>
