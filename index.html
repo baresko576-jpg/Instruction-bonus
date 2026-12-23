@@ -3240,5 +3240,155 @@
   }
 })();
 </script>
+  <script>
+(() => {
+  const OWNER_USER = "Rdmas";
+  const TOKEN_KEY = "ppkSessionToken";
+  const REQ_USER_KEY = "ppkPendingRequestUser";
+  const isAdminMode = new URLSearchParams(window.location.search).get("admin") === "1";
+
+  const loginForm = document.getElementById("loginForm");
+  const userInput = document.getElementById("loginUsername");
+  const passInput = document.getElementById("loginPassword");
+  const errBox = document.getElementById("loginError");
+  if (!loginForm || !userInput || !passInput) return;
+
+  // Hapus tombol duplikat lama jika ada
+  document.getElementById("requestAccessBtn")?.remove();
+
+  const passGroup = passInput.closest(".login-group");
+  const submitBtn = loginForm.querySelector('button[type="submit"]');
+
+  function showMsg(text, type = "warn") {
+    if (!errBox) return;
+    if (type === "ok") {
+      errBox.style.background = "#dcfce7";
+      errBox.style.color = "#166534";
+      errBox.style.borderColor = "#86efac";
+    } else if (type === "err") {
+      errBox.style.background = "#fee2e2";
+      errBox.style.color = "#b91c1c";
+      errBox.style.borderColor = "#fca5a5";
+    } else {
+      errBox.style.background = "#fef3c7";
+      errBox.style.color = "#92400e";
+      errBox.style.borderColor = "#fcd34d";
+    }
+    errBox.textContent = text;
+    errBox.style.display = "block";
+  }
+
+  function setUserRequestOnlyUI(enable) {
+    if (passGroup) passGroup.style.display = enable ? "none" : "";
+    if (submitBtn) submitBtn.style.display = enable ? "none" : "";
+    passInput.required = !enable;
+    if (enable) passInput.value = "";
+  }
+
+  function enterApp(username, token) {
+    if (token) sessionStorage.setItem(TOKEN_KEY, token);
+    sessionStorage.setItem("ppkLoggedInUserV1", username);
+    if (typeof LOGIN_CREDS !== "undefined" && username.toLowerCase() === OWNER_USER.toLowerCase()) {
+      sessionStorage.setItem("ppkLoggedInUserV1", LOGIN_CREDS.username);
+    }
+    const loginScreen = document.getElementById("loginScreen");
+    const appContainer = document.getElementById("appContainer");
+    if (loginScreen) loginScreen.style.display = "none";
+    if (appContainer) appContainer.classList.add("authenticated");
+    if (typeof renderAdminHeaderName === "function") renderAdminHeaderName();
+    if (errBox) errBox.style.display = "none";
+  }
+
+  // Buat 1 tombol saja: Minta Akses Login
+  let reqBtn = document.getElementById("apiRequestAccessBtn");
+  if (!reqBtn) {
+    reqBtn = document.createElement("button");
+    reqBtn.type = "button";
+    reqBtn.id = "apiRequestAccessBtn";
+    reqBtn.className = "login-btn";
+    reqBtn.textContent = "Minta Akses Login";
+    reqBtn.style.marginTop = "6px";
+    loginForm.appendChild(reqBtn);
+  }
+
+  setUserRequestOnlyUI(!isAdminMode);
+
+  userInput.addEventListener("input", () => {
+    const isOwner = userInput.value.trim().toLowerCase() === OWNER_USER.toLowerCase();
+    setUserRequestOnlyUI(!isAdminMode && !isOwner);
+  });
+
+  async function tryLoginByUsername(username) {
+    const res = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username, password: "" })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.ok && data.token) {
+      localStorage.removeItem(REQ_USER_KEY);
+      enterApp(data.username, data.token);
+      return true;
+    }
+    return { ok: false, data };
+  }
+
+  reqBtn.addEventListener("click", async () => {
+    const username = userInput.value.trim();
+    if (!username) {
+      showMsg("Isi username dulu untuk minta akses.", "err");
+      return;
+    }
+
+    // Jika sudah di-approve sebelumnya, langsung masuk
+    const check = await tryLoginByUsername(username);
+    if (check === true) return;
+
+    const res = await fetch("/api/auth/request", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username, note: "Request akses dari localhost" })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+      showMsg(data.error || "Gagal mengirim permintaan akses.", "err");
+      return;
+    }
+
+    localStorage.setItem(REQ_USER_KEY, username);
+    showMsg("Permintaan terkirim ke Control Panel. Menunggu Approve (otomatis masuk)...", "warn");
+  });
+
+  // Auto-masuk setelah di-Approve + auto-logout jika di-Kick
+  setInterval(async () => {
+    const token = sessionStorage.getItem(TOKEN_KEY);
+    if (token) {
+      try {
+        const res = await fetch(`/api/auth/status?token=${encodeURIComponent(token)}`);
+        const data = await res.json();
+        if (!data.active) {
+          sessionStorage.removeItem(TOKEN_KEY);
+          sessionStorage.removeItem("ppkLoggedInUserV1");
+          if (typeof syncAuthView === "function") syncAuthView();
+          showMsg("Sesi Anda telah di-kick / dicabut oleh admin.", "err");
+        }
+      } catch (_) {}
+      return;
+    }
+
+    const pendingUser = (localStorage.getItem(REQ_USER_KEY) || userInput.value || "").trim();
+    if (!pendingUser || pendingUser.toLowerCase() === OWNER_USER.toLowerCase()) return;
+    if (!localStorage.getItem(REQ_USER_KEY)) return;
+
+    try {
+      const check = await tryLoginByUsername(pendingUser);
+      if (check === true) return;
+      if (check?.data?.status === "REJECTED") {
+        showMsg("Permintaan akses ditolak (REJECTED).", "err");
+      }
+    } catch (_) {}
+  }, 2000);
+})();
+</script>
 </body>
 </html>
