@@ -1259,6 +1259,49 @@
         flex-direction: column;
       }
     }
+    .shell {
+        flex-direction: column;
+      }
+    }
+
+    /* Tambahan CSS Login Request & Approve/Reject */
+    .auth-queue-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 16px;
+    }
+    .auth-queue-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .auth-queue-row:last-child { border-bottom: none; }
+    .auth-badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .auth-PENDING  { background: #fef3c7; color: #92400e; }
+    .auth-APPROVED { background: #dcfce7; color: #166534; }
+    .auth-REJECTED { background: #fee2e2; color: #991b1b; }
+    .auth-btn {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .auth-approve { background: #16a34a; color: #fff; }
+    .auth-reject  { background: #dc2626; color: #fff; }
+    
   </style>
 </head>
 <body>
@@ -3010,5 +3053,135 @@
     populateVipForm("vip3");
     syncAuthView();
   </script>
+  <script>
+(() => {
+  const REQ_KEY = "loginAccessRequestsV1";
+  const OWNER_USER = "Rdmas";
+
+  function loadRequests() {
+    try { return JSON.parse(localStorage.getItem(REQ_KEY) || "[]"); }
+    catch { return []; }
+  }
+  function saveRequests(list) {
+    localStorage.setItem(REQ_KEY, JSON.stringify(list));
+  }
+
+  window.requestLoginAccess = function(username, note = "") {
+    const cleanUser = (username || "").trim();
+    if (!cleanUser) return;
+    const list = loadRequests();
+    const existing = list.find(item => item.username.toLowerCase() === cleanUser.toLowerCase());
+    if (existing) {
+      existing.status = "PENDING";
+      existing.note = note;
+      existing.updatedAt = new Date().toLocaleString();
+    } else {
+      list.unshift({
+        id: "REQ-" + Date.now().toString().slice(-5),
+        username: cleanUser,
+        note,
+        status: "PENDING",
+        updatedAt: new Date().toLocaleString()
+      });
+    }
+    saveRequests(list);
+    renderAccessQueue();
+  };
+
+  window.decideLoginAccess = function(id, decision) {
+    const list = loadRequests().map(item =>
+      item.id === id ? { ...item, status: decision, updatedAt: new Date().toLocaleString() } : item
+    );
+    saveRequests(list);
+    renderAccessQueue();
+  };
+
+  function ensureRequestUI() {
+    const loginForm = document.getElementById("loginForm");
+    if (loginForm && !document.getElementById("requestAccessBtn")) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "requestAccessBtn";
+      btn.textContent = "Minta Akses Login (Pending)";
+      btn.style.cssText = "width:100%;margin-top:8px;padding:9px 12px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-weight:700;cursor:pointer;";
+      btn.onclick = () => {
+        const u = document.getElementById("loginUsername")?.value || "";
+        const err = document.getElementById("loginError");
+        if (!u.trim()) {
+          if (err) { err.textContent = "Isi username dulu untuk minta akses."; err.style.display = "block"; }
+          return;
+        }
+        requestLoginAccess(u, "Permintaan dari form login");
+        if (err) {
+          err.style.background = "#fef3c7";
+          err.style.color = "#92400e";
+          err.style.borderColor = "#fcd34d";
+          err.textContent = "Permintaan akses terkirim. Menunggu Approve.";
+          err.style.display = "block";
+        }
+      };
+      loginForm.appendChild(btn);
+
+      loginForm.addEventListener("submit", (e) => {
+        const u = (document.getElementById("loginUsername")?.value || "").trim();
+        if (u.toLowerCase() === OWNER_USER.toLowerCase()) return;
+        const req = loadRequests().find(item => item.username.toLowerCase() === u.toLowerCase());
+        const err = document.getElementById("loginError");
+        if (!req || req.status !== "APPROVED") {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          if (err) {
+            err.style.background = "#fee2e2";
+            err.style.color = "#b91c1c";
+            err.style.borderColor = "#fca5a5";
+            err.textContent = req?.status === "REJECTED"
+              ? "Akses login ditolak (REJECTED)."
+              : "Akses login belum di-approve (PENDING).";
+            err.style.display = "block";
+          }
+        }
+      }, true);
+    }
+
+    const host = document.getElementById("view-tetapan") || document.getElementById("appContainer");
+    if (host && !document.getElementById("loginAccessQueueCard")) {
+      const card = document.createElement("div");
+      card.id = "loginAccessQueueCard";
+      card.className = "auth-queue-card";
+      card.innerHTML = `
+        <h3 style="font-size:15px;margin-bottom:8px;">Persetujuan Akses Login</h3>
+        <div id="loginAccessQueueList"></div>
+      `;
+      host.prepend(card);
+    }
+    renderAccessQueue();
+  }
+
+  function renderAccessQueue() {
+    const container = document.getElementById("loginAccessQueueList");
+    if (!container) return;
+    const list = loadRequests();
+    if (!list.length) {
+      container.innerHTML = `<p style="font-size:13px;color:#64748b;">Belum ada permintaan akses login.</p>`;
+      return;
+    }
+    container.innerHTML = list.map(item => `
+      <div class="auth-queue-row">
+        <div>
+          <strong>${item.username}</strong>
+          <span class="auth-badge auth-${item.status}">${item.status}</span>
+          <div style="font-size:12px;color:#64748b;">${item.id} • ${item.updatedAt}</div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="auth-btn auth-approve" onclick="decideLoginAccess('${item.id}', 'APPROVED')">Approve</button>
+          <button type="button" class="auth-btn auth-reject" onclick="decideLoginAccess('${item.id}', 'REJECTED')">Reject</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  window.addEventListener("DOMContentLoaded", ensureRequestUI);
+})();
+</script>
 </body>
 </html>
